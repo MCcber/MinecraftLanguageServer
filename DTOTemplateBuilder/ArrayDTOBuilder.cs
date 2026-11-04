@@ -1,4 +1,4 @@
-﻿using MinecraftLanguageModelLibrary.Data;
+using MinecraftLanguageModelLibrary.Data;
 using MinecraftLanguageServer.Interface;
 using MinecraftLanguageServer.Utility;
 
@@ -15,7 +15,10 @@ namespace MinecraftLanguageServer.DTOTemplateBuilder
             {
                 int lengthFromValue = 0;
                 string elementType = "";
-                if (schema.AttributeList.TryGetValue("LengthFrom", out MetaValue? lengthFrom) && lengthFrom is not null && lengthFrom.LiteralValue is not null)
+                //只有精确长度（上下界相同）才预置元素：最小长度（@ 1..）不替用户先塞，交给 UI 提示
+                if (schema.AttributeList.TryGetValue("LengthFrom", out MetaValue? lengthFrom) && lengthFrom is not null && lengthFrom.LiteralValue is not null
+                    && schema.AttributeList.TryGetValue("LengthTo", out MetaValue? lengthTo) && lengthTo is not null
+                    && lengthTo.LiteralValue?.ToString() == lengthFrom.LiteralValue.ToString())
                 {
                     _ = int.TryParse(lengthFrom.LiteralValue.ToString(), out lengthFromValue);
                 }

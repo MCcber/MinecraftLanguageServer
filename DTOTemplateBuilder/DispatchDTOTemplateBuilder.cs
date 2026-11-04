@@ -89,6 +89,15 @@ namespace MinecraftLanguageServer.DTOTemplateBuilder
                         currentDTO.ElementType = baseDto.ElementType;
                     }
 
+                    //在FeatureMap里记录目标已解析：目标可能是空结构（to struct {}），
+                    //此时 Children/Value 都是空的，下游需要一个标记才能与"调度器引用没解析出来"区分开
+                    currentDTO.FeatureMap ??= [];
+                    currentDTO.FeatureMap["DispatchTarget"] = new MetaValue
+                    {
+                        Kind = MetaValueKind.Literal,
+                        LiteralValue = effectiveType.Kind.ToString()
+                    };
+
                     //在FeatureMap中记录原始泛型信息，便于调试，后续可删
                     if (schema.BaseType.Kind is MetaTypeKind.Generic)
                     {

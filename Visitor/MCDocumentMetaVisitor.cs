@@ -12,9 +12,20 @@ namespace MinecraftLanguageServer.Visitor
         public List<string> UsePathList { get; private set; } = [];
 
         /// <summary>
+        /// 一层属性收集器：有值属性 + 裸属性名。
+        /// 裸写（#[id] 没有值）过去在 VisitAttribute 里被整个丢掉，客户端拿不到"曾有这个属性"，
+        /// 于是 #[id] 的 mapType（literal/enum 值补 minecraft:）在界面上永远不生效。
+        /// </summary>
+        private sealed class AttributeFrame
+        {
+            public Dictionary<string, MetaValue> Values { get; } = [];
+            public List<string> Bare { get; } = [];
+        }
+
+        /// <summary>
         /// 属性栈，隔离每一层的作用域
         /// </summary>
-        private readonly Stack<Dictionary<string, MetaValue>> AttributeStack = [];
+        private readonly Stack<AttributeFrame> AttributeStack = [];
         /// <summary>
         /// 文档注释栈，隔离每一层的作用域
         /// </summary>
@@ -38,6 +49,19 @@ namespace MinecraftLanguageServer.Visitor
         /// <param name="node"></param>
         /// <returns></returns>
         private static string GetText(StructKeyContext node) => node.GetText() ?? "";
+
+        /// <summary>
+        /// 辅助：取 "::a::b::C" 的末段 "C"（注入语句用它当类型名）
+        /// </summary>
+        private static string? LastPathSegment(string? path)
+        {
+            if (string.IsNullOrEmpty(path))
+            {
+                return null;
+            }
+            int index = path.LastIndexOf("::", StringComparison.Ordinal);
+            return index < 0 ? path.TrimStart(':') : path[(index + 2)..];
+        }
 
         /// <summary>
         ///解析别名指向的实际类型
@@ -157,6 +181,11 @@ namespace MinecraftLanguageServer.Visitor
                     {
                         valueTo = valueRange.Int()[1].GetText();
                     }
+                    else if (!valueRange.GetText().Contains(".."))
+                    {
+                        // @ 4 是精确值（上下界相同的区间）；只记下界会让下游当成开区间
+                        valueTo = valueFrom;
+                    }
                 }
                 if (lengthRange is not null)
                 {
@@ -164,6 +193,11 @@ namespace MinecraftLanguageServer.Visitor
                     if (lengthRange.Int().Length > 1)
                     {
                         lengthTo = lengthRange.Int()[1].GetText();
+                    }
+                    else if (!lengthRange.GetText().Contains(".."))
+                    {
+                        // 同上：@ 3 是精确长度，与 ListType 分支保持同一规则
+                        lengthTo = lengthFrom;
                     }
                 }
             }
@@ -178,6 +212,12 @@ namespace MinecraftLanguageServer.Visitor
                 if (integerRangeContext.Int().Length > 1)
                 {
                     lengthTo = integerRangeContext.Int()[1].GetText();
+                }
+                else if (!integerRangeContext.GetText().Contains(".."))
+                {
+                    //单个数字、且语法里没有 ".." 才是精确长度（@ 3）：上下界都记一份，
+                    //下游据此区分"精确长度"与"最小长度（@ 1..，只有下界）"
+                    lengthTo = lengthFrom;
                 }
             }
 
@@ -252,13 +292,62 @@ namespace MinecraftLanguageServer.Visitor
             return 0;
         }
 
+        /// <summary>
+        /// 把裸属性名并到目标模型上。成员（FeatureMap）没有裸写形态，直接忽略。
+        /// </summary>
+        /// <summary>把 a 的裸属性并到 b（去重）。MetaType/MetaField 都支持。</summary>
+        private static void CopyBareAttributes(MetaType source, MetaType target)
+        {
+            if (source?.BareAttributeList is not { Count: > 0 } bare || target is null) return;
+            target.BareAttributeList ??= [];
+            foreach (var name in bare)
+            {
+                if (!target.BareAttributeList.Contains(name)) target.BareAttributeList.Add(name);
+            }
+        }
+
+        private static void CopyBareAttributes(MetaField source, MetaType target)
+        {
+            if (source?.BareAttributeList is not { Count: > 0 } bare || target is null) return;
+            target.BareAttributeList ??= [];
+            foreach (var name in bare)
+            {
+                if (!target.BareAttributeList.Contains(name)) target.BareAttributeList.Add(name);
+            }
+        }
+
+        private static void AttachBareAttributes(List<string> bare, object target)
+        {
+            if (bare is not { Count: > 0 } || target is null)
+            {
+                return;
+            }
+            switch (target)
+            {
+                case MetaType type:
+                    type.BareAttributeList ??= [];
+                    foreach (var name in bare)
+                    {
+                        if (!type.BareAttributeList.Contains(name)) type.BareAttributeList.Add(name);
+                    }
+                    break;
+                case MetaField field:
+                    field.BareAttributeList ??= [];
+                    foreach (var name in bare)
+                    {
+                        if (!field.BareAttributeList.Contains(name)) field.BareAttributeList.Add(name);
+                    }
+                    break;
+            }
+        }
+
         public override object VisitAttribute(AttributeContext context)
         {
             if (AttributeStack.Count == 0 || context is null)
             {
                 return 0;
             }
-            var target = AttributeStack.Peek();
+            var frame = AttributeStack.Peek();
 
             var key = context.identifier()?.GetText();
             if (key is null)
@@ -278,7 +367,12 @@ namespace MinecraftLanguageServer.Visitor
 
             if (value is not null)
             {
-                target[key] = value;
+                frame.Values[key] = value;
+            }
+            else if (!frame.Bare.Contains(key))
+            {
+                // 裸属性：只留名字（语义由客户端按属性名决定，例如 #[id] 的 mapType）
+                frame.Bare.Add(key);
             }
 
             //返回任意值，不会使用
@@ -326,7 +420,9 @@ namespace MinecraftLanguageServer.Visitor
                     var path = useContext.path()?.GetText();
                     if (!string.IsNullOrEmpty(path))
                     {
-                        UsePathList.Add(path);
+                        // use a::b as Alias：别名要一起带上，否则客户端只知道路径、不知道新名字
+                        var alias = useContext.identifier()?.GetText();
+                        UsePathList.Add(string.IsNullOrEmpty(alias) ? path : path + " as " + alias);
                     }
                 }
                 else if (child is TypeAliasContext aliasContext)
@@ -364,14 +460,15 @@ namespace MinecraftLanguageServer.Visitor
             if (prelimContext is not null)
             {
                 DocumentCommentStack.Push([]);
-                AttributeStack.Push([]);
+                AttributeStack.Push(new AttributeFrame());
                 Visit(prelimContext);
 
                 meta.DocumentComments ??= "";
                 meta.DocumentComments += string.Join(',', DocumentCommentStack.Pop());
 
                 // 提取当前层级的注解属性
-                var typeAttributes = AttributeStack.Pop();
+                var frame = AttributeStack.Pop();
+                var typeAttributes = frame.Values;
                 if (typeAttributes.Count > 0)
                 {
                     meta.AttributeList ??= [];
@@ -381,6 +478,7 @@ namespace MinecraftLanguageServer.Visitor
                         meta.AttributeList[pair.Key] = pair.Value;
                     }
                 }
+                AttachBareAttributes(frame.Bare, meta);
             }
 
             // 获取 structBlock
@@ -423,7 +521,10 @@ namespace MinecraftLanguageServer.Visitor
                                 field.Type.AttributeList[pair.Key] = pair.Value;
                             }
                         }
-                        else if (keyMetaType.Kind is MetaTypeKind.Literal && keyMetaType.LiteralValue is string keyMetaTypeString && !string.IsNullOrEmpty(keyMetaTypeString))
+                        // [Code] 里的 Code 是"标识符引用"（指向 enum Code），不是字面量键名；
+                        // 只有 ["literal"] 这种字符串字面量才是静态字段名，靠 IsIdentifierReference 区分
+                        else if (keyMetaType.Kind is MetaTypeKind.Literal && !keyMetaType.IsIdentifierReference
+                            && keyMetaType.LiteralValue is string keyMetaTypeString && !string.IsNullOrEmpty(keyMetaTypeString))
                         {
                             field.Name = keyMetaTypeString;
                             field.Type.MetaTypeName = keyMetaTypeString;
@@ -449,14 +550,15 @@ namespace MinecraftLanguageServer.Visitor
             if (prelimContext is not null)
             {
                 DocumentCommentStack.Push([]);
-                AttributeStack.Push([]);
+                AttributeStack.Push(new AttributeFrame());
                 Visit(prelimContext);
 
                 field.DocumentComments ??= "";
                 field.DocumentComments += string.Join(',', DocumentCommentStack.Pop());
 
                 // 提取当前层级的注解属性
-                var typeAttributes = AttributeStack.Pop();
+                var frame = AttributeStack.Pop();
+                var typeAttributes = frame.Values;
                 if (typeAttributes.Count > 0)
                 {
                     field.AttributeList ??= [];
@@ -466,6 +568,7 @@ namespace MinecraftLanguageServer.Visitor
                         field.AttributeList[pair.Key] = pair.Value;
                     }
                 }
+                AttachBareAttributes(frame.Bare, field);
             }
 
             if (context.typeSentence() is not null)
@@ -480,6 +583,9 @@ namespace MinecraftLanguageServer.Visitor
                     field.Type.BaseType ??= metaType.BaseType;
                     field.Type.ElementType ??= metaType.ElementType;
                     field.Type.Kind = metaType.Kind;
+                    //类型位置的裸标识符（如 AdvancementDisplay）在这里被逐属性拷过来，
+                    //漏掉这个标记就会在客户端退化成字面量，跨模块引用解析不出来
+                    field.Type.IsIdentifierReference |= metaType.IsIdentifierReference;
                     field.Type.Name ??= metaType.Name;
                     field.Type.MetaTypeName ??= metaType.MetaTypeName;
                     field.Type.ReferencePath ??= metaType.ReferencePath;
@@ -515,6 +621,10 @@ namespace MinecraftLanguageServer.Visitor
                             keyValuePairs[pair.Key] = pair.Value;
                         }
                     }
+                    // 裸属性（#[id] 这种没写值的写法）要和 AttributeList 一样逐节点拷过来：
+                    // field.Type 是新建对象，不拷就等于在客户端丢掉这个属性（mapType 也就不会跑）
+                    CopyBareAttributes(metaType, field.Type);
+                    CopyBareAttributes(field, field.Type);
 
                     if (metaType.EnumMemberList is not null)
                     {
@@ -555,13 +665,14 @@ namespace MinecraftLanguageServer.Visitor
                 }
             }
 
-            //方括号计算键：字段类型标记为 Tuple，供验证器管线识别动态 Key Map
-            if (keyElementType is not null && valueElementType is not null)
+            //方括号计算键：字段类型标记为 Tuple，供验证器管线识别动态 Key Map。
+            //值类型解析不出来时也要保留键：少了键就认不出这是动态键 map，界面上只剩一个 any 桩
+            if (keyElementType is not null)
             {
                 field.Type.Kind = MetaTypeKind.Tuple;
-                field.Type.TupleElementTypeList = [keyElementType, valueElementType];
+                // 值类型解析失败时不能回退成 field.Type：那会让类型图自引用，下游递归构建时栈溢出
+                field.Type.TupleElementTypeList = [keyElementType, valueElementType ?? new MetaType { Kind = MetaTypeKind.Any }];
             }
-
             if (field.IsSpread)
             {
                 field.Name = string.Empty;
@@ -587,14 +698,15 @@ namespace MinecraftLanguageServer.Visitor
             if (prelim is not null)
             {
                 DocumentCommentStack.Push([]);
-                AttributeStack.Push([]);
+                AttributeStack.Push(new AttributeFrame());
                 Visit(prelim);
 
                 meta.DocumentComments ??= "";
                 meta.DocumentComments = string.Join(',', DocumentCommentStack.Pop());
 
                 // 提取当前层级的注解属性
-                var typeAttributes = AttributeStack.Pop();
+                var frame = AttributeStack.Pop();
+                var typeAttributes = frame.Values;
                 if (typeAttributes.Count > 0)
                 {
                     meta.AttributeList ??= [];
@@ -604,6 +716,7 @@ namespace MinecraftLanguageServer.Visitor
                         meta.AttributeList[pair.Key] = pair.Value;
                     }
                 }
+                AttachBareAttributes(frame.Bare, meta);
             }
 
             // 底层类型
@@ -647,14 +760,15 @@ namespace MinecraftLanguageServer.Visitor
             if (prelimContext is not null)
             {
                 DocumentCommentStack.Push([]);
-                AttributeStack.Push([]);
+                AttributeStack.Push(new AttributeFrame());
                 Visit(prelimContext);
 
                 member.Documentation ??= "";
                 member.Documentation += string.Join(',', DocumentCommentStack.Pop());
 
                 // 提取当前层级的注解属性
-                var typeAttributes = AttributeStack.Pop();
+                var frame = AttributeStack.Pop();
+                var typeAttributes = frame.Values;
                 if (typeAttributes.Count > 0)
                 {
                     member.FeatureMap ??= [];
@@ -785,14 +899,15 @@ namespace MinecraftLanguageServer.Visitor
             if (prelim is not null)
             {
                 DocumentCommentStack.Push([]);
-                AttributeStack.Push([]);
+                AttributeStack.Push(new AttributeFrame());
                 Visit(prelim);
 
                 meta.DocumentComments ??= "";
                 meta.DocumentComments += string.Join(',', DocumentCommentStack.Pop());
 
                 // 提取当前层级的注解属性
-                var typeAttributes = AttributeStack.Pop();
+                var frame = AttributeStack.Pop();
+                var typeAttributes = frame.Values;
                 if (typeAttributes.Count > 0)
                 {
                     // 将外层属性追加/合并到现有的属性集合中，而不是覆盖它
@@ -801,6 +916,7 @@ namespace MinecraftLanguageServer.Visitor
                         meta.AttributeList[pair.Key] = pair.Value;
                     }
                 }
+                AttachBareAttributes(frame.Bare, meta);
             }
             #endregion
 
@@ -906,13 +1022,14 @@ namespace MinecraftLanguageServer.Visitor
             AttributeContext[] attributeArray = context.attribute();
             if (attributeArray is not null)
             {
-                AttributeStack.Push([]);
+                AttributeStack.Push(new AttributeFrame());
                 for (int i = 0; i < attributeArray.Length; i++)
                 {
                     Visit(attributeArray[i]);
                 }
                 // 提取当前层级的注解属性
-                var typeAttributes = AttributeStack.Pop();
+                var frame = AttributeStack.Pop();
+                var typeAttributes = frame.Values;
                 if (typeAttributes.Count > 0)
                 {
                     result.AttributeList ??= [];
@@ -922,6 +1039,7 @@ namespace MinecraftLanguageServer.Visitor
                         result.AttributeList[pair.Key] = pair.Value;
                     }
                 }
+                AttachBareAttributes(frame.Bare, result);
             }
 
             foreach (var ib in indexes)
@@ -1052,6 +1170,9 @@ namespace MinecraftLanguageServer.Visitor
             else if (context.identifier() is not null)
             {
                 meta.LiteralValue = context.identifier().GetText();
+                //类型位置的裸标识符在 mcdoc 里是"引用"：标出来供新求值管线还原成 Reference，
+                //旧 DTO 管线仍只从 Value 取名字，行为不变
+                meta.IsIdentifierReference = true;
             }
             return meta;
         }
@@ -1190,23 +1311,32 @@ namespace MinecraftLanguageServer.Visitor
 
         public override object VisitEnumInjection(EnumInjectionContext context)
         {
-            var injectedEnum = (MetaType)Visit(context.enumBlock()); // 你已经能解析 enumBlock
-            if (injectedEnum is null)
+            // Visit(enumBlock) 返回的是最后一个枚举成员而不是类型，强转会抛 InvalidCastException；
+            // 注入体必须先经 enumType 才能拿到 MetaType
+            if (context.enumType() is null)
             {
                 return 0;
             }
-            // 确保 injectedEnum 的 Kind 是 Enum
+            if (Visit(context.enumType()) is not MetaType injectedEnum)
+            {
+                return 0;
+            }
+            // 注入目标路径的末段作为类型名，文档内的 use 才能寻址
+            injectedEnum.Name ??= LastPathSegment(context.path()?.GetText());
             return injectedEnum;
         }
 
         public override object VisitStructInjection(StructInjectionContext context)
         {
-            var injectedStruct = (MetaType)Visit(context.structBlock()); // 解析注入的 structBlock
-            if (injectedStruct == null)
+            // 同上：structBlock 的 Visit 返回字段而非类型，这里自己组装结构体
+            MetaType injectedStruct = new()
             {
-                return 0;
-            }
-
+                Kind = MetaTypeKind.Struct,
+                Name = LastPathSegment(context.path()?.GetText())
+            };
+            injectedStruct.FieldList = context.structBlock()?.structField()?
+                .Select(field => (MetaField)Visit(field))
+                .ToList() ?? [];
             return injectedStruct;
         }
 
@@ -1247,7 +1377,8 @@ namespace MinecraftLanguageServer.Visitor
                     string literalValue = "";
                     if (indexList[i].dynamicIndex() is not null)
                     {
-                        literalValue += indexList[i].dynamicIndex().GetText().TrimStart('[').TrimEnd(']');
+                        //动态索引保留 [[...]] 原文：抹掉方括号后就和静态索引分不出来了
+                        literalValue += indexList[i].dynamicIndex().GetText();
                     }
                     if (indexList[i].staticIndexKey() is not null)
                     {
@@ -1258,7 +1389,11 @@ namespace MinecraftLanguageServer.Visitor
             }
             else
             {
-                meta.AttributeList["Index"] = new MetaValue() { Kind = MetaValueKind.Literal, LiteralValue = indexBodyString.TrimStart('[').TrimEnd(']') };
+                //单个索引同样要区分动态（[[x]]）与静态（[x]）
+                string singleIndex = indexBodyString.StartsWith("[[", StringComparison.Ordinal)
+                    ? indexBodyString
+                    : indexBodyString.TrimStart('[').TrimEnd(']');
+                meta.AttributeList["Index"] = new MetaValue() { Kind = MetaValueKind.Literal, LiteralValue = singleIndex };
             }
             return meta;
         }
