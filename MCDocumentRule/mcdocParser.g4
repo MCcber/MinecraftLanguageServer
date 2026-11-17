@@ -40,13 +40,12 @@ floatRange
     | DoubleDot LeftAngleBracket? (Int|Float)
     ;
 
-identifier: Identifier | IntTypedUnit | FloatTypedUnit
-          | To | As | Use | Inject;
+identifier: Identifier | To | As | Use | Inject;
 
 boolValue:BoolValue;
 commentary:Commentary;
 docCommentary:DocCommentary;
-typedNumber:(integer IntTypedUnit?)|(float FloatTypedUnit?);
+typedNumber:(integer|float);
 
 stringType:StringKeyType (at integerRange)?;
 

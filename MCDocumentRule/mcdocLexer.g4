@@ -67,9 +67,11 @@ ShortKeyType : 'short';
 FloatKeyType : 'float';
 DoubleKeyType : 'double';
 
-// ========== 数值单位（必须在 Identifier 之前） ==========
-IntTypedUnit : [bBsSlL];
-FloatTypedUnit : [dDfF];
+// ========== 数值单位（折进数字字面量里，不能单独成 token） ==========
+// 以前 IntTypedUnit/FloatTypedUnit 是独立 token，[bBsSlL] / [dDfF] 会把单字母标识符
+// 抢成单位（type AggregateProvider<S> 里的 S 就解析不了）。
+fragment IntTypedUnit : [bBsSlL];
+fragment FloatTypedUnit : [dDfF];
 
 // ========== 标识符（最后匹配） ==========
 fragment IdentStart : [\p{L}\p{Nl}_%];
@@ -85,9 +87,9 @@ DocCommentary : '///' ~[\r\n]* ('\r'? '\n')?;
 Commentary : '//' ~[/] ~[\r\n]* ('\r'? '\n')? -> skip;
 DoubleQuotes : '"';
 
-Int : '0' | ([-+]?[1-9][0-9]*);
+Int : ('0' | ([-+]?[1-9][0-9]*)) IntTypedUnit?;
 fragment FloatExponent : [eE]([-+])?[0-9]+;
-Float : (([-+])?[0-9]+ FloatExponent?) | (([-+])?[0-9]* Dot [0-9]+ FloatExponent?);
+Float : ((([-+])?[0-9]+ FloatExponent?) | (([-+])?[0-9]* Dot [0-9]+ FloatExponent?)) FloatTypedUnit?;
 PositiveInteger : [0-9]+;
 
 fragment SingleStringValue : ~["\p{Cc}] | EscapeChar;
