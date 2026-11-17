@@ -117,6 +117,23 @@ namespace MinecraftLanguageServer.Service
             await stream.WriteAsync(jsonBytes, timeout.Token);
         }
 
+        /// <summary>
+        /// 单个类型建 DTO 失败不许拖垮整份文档：跳过它并记日志，其余类型照常返回。
+        /// 空成员表的开放枚举曾在这里抛 ArgumentOutOfRangeException，整份 attribute 文档因此丢失。
+        /// </summary>
+        private static MetaTypeEditorFieldDTO? TryBuildDTO(MetaType type, string name)
+        {
+            try
+            {
+                return MetaTypeDataViewModelGenerator.StartBuildDTO(type, name);
+            }
+            catch (Exception error)
+            {
+                Log("类型 DTO 构建失败：" + name + "：" + error.GetType().Name + "：" + error.Message);
+                return null;
+            }
+        }
+
         private static void Log(string message)
         {
             try
@@ -172,7 +189,11 @@ namespace MinecraftLanguageServer.Service
                     continue;
                 }
 
-                MetaTypeEditorFieldDTO result = MetaTypeDataViewModelGenerator.StartBuildDTO(metaTypes[i], name);
+                MetaTypeEditorFieldDTO? result = TryBuildDTO(metaTypes[i], name);
+                if (result is null)
+                {
+                    continue;
+                }
                 metaTypeEditorList.Add(result);
             }
             //字段里内联声明的具名结构体也随文档返回：它们能被文档内的 use 引用到，客户端需要能寻址
@@ -183,7 +204,11 @@ namespace MinecraftLanguageServer.Service
                 {
                     continue;
                 }
-                MetaTypeEditorFieldDTO namedStructDTO = MetaTypeDataViewModelGenerator.StartBuildDTO(namedStruct.Value, namedStruct.Key);
+                MetaTypeEditorFieldDTO? namedStructDTO = TryBuildDTO(namedStruct.Value, namedStruct.Key);
+                if (namedStructDTO is null)
+                {
+                    continue;
+                }
                 //声明所在字段的版本门控属于那个字段，不属于类型本身；否则别处引用该类型会被误判为不可见
                 namedStructDTO.FeatureMap?.Remove("since");
                 namedStructDTO.FeatureMap?.Remove("until");
