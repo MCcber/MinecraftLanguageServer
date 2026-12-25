@@ -1,2 +1,2 @@
-# MCFunctionSyntaxCompletionServer
-Syntax completion service for the MCFunction language developed based on Antlr4.13
+# MinecraftLanguageServer
+Language completion and document service for Minecraft functions, built on ANTLR 4.13.

@@ -402,3 +402,7 @@ FodyWeavers.xsd
 
 # ANTLR generated interpreter tables
 MCDocumentRule/.antlr/*.interp
+
+# Java target outputs
+*.java
+*.class

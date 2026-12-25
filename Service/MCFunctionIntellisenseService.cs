@@ -1,122 +1,119 @@
-﻿using Antlr4.Runtime;
-using Antlr4.Runtime.Tree;
-using MinecraftLanguageServer.Listener;
+using MinecraftLanguageServer.Completion;
 using System.IO.Pipes;
 using System.Text;
-using System.Text.RegularExpressions;
+using System.Text.Json;
 
 namespace MinecraftLanguageServer.Service
 {
-    public partial class MCFunctionIntellisenseService
+    public sealed class MCFunctionIntellisenseService
     {
-        #region Field
-        private readonly NamedPipeServerStream mcfunctionPiperServerStream = new("MCFunctionLanguageServerPipe", PipeDirection.InOut);
-        AntlrInputStream? mcfInputStream;
-        MCCommandLexer? mcfLexer;
-        CommonTokenStream? mcfTokenStream;
+        private const string PipeName = "MCFunctionLanguageServerPipe";
+        private readonly JsonSerializerOptions jsonOptions = McFunctionCompletionJson.Options;
+        private Task listenTask = Task.CompletedTask;
 
-        /// <summary>
-        /// 命令路径
-        /// </summary>
-        public StringBuilder CommandPath = new();
-
-        #region 正则属性
-        [GeneratedRegex(@"executeOptions")]
-        private static partial Regex executeOptionsCount();
-
-        [GeneratedRegex(@"(?<={)[a-zA-Z]+(?=})")]
-        private static partial Regex ScoreboardInlineType();
-
-        [GeneratedRegex(@"[a-zA-Z{}0-9$*]+")]
-        private static partial Regex InputContent();
-
-        [GeneratedRegex(@"[a-zA-Z0-9\:\._\-+]")]
-        private static partial Regex IsWord();
-
-        [GeneratedRegex(@"(?<={)[0-9\-]+(?=})")]
-        private static partial Regex ItemSlotMatcher();
-        #endregion
-
-        #endregion
-
-        #region Method
         public MCFunctionIntellisenseService()
         {
-            Task.Run(ReceiveClient);
+            listenTask = Task.Run(ListenLoopAsync);
         }
 
-        /// <summary>
-        /// 接收数据
-        /// </summary>
-        private async void ReceiveClient()
+        private async Task ListenLoopAsync()
         {
-            try
+            while (true)
             {
-                byte[] dataArray = new byte[2048];
-                await mcfunctionPiperServerStream.WaitForConnectionAsync();
-                await mcfunctionPiperServerStream.ReadAsync(dataArray);
-                string filePath = Encoding.UTF8.GetString(dataArray);
-                filePath = filePath.TrimEnd('\0');
-                string fileContent = filePath;
-                if (File.Exists(filePath))
+                NamedPipeServerStream? listener = null;
+                try
                 {
-                    fileContent = File.ReadAllText(filePath);
+                    listener = new NamedPipeServerStream(
+                        PipeName,
+                        PipeDirection.InOut,
+                        NamedPipeServerStream.MaxAllowedServerInstances,
+                        PipeTransmissionMode.Byte,
+                        PipeOptions.Asynchronous);
+                    await listener.WaitForConnectionAsync();
                 }
-                await Service(new(fileContent));
-            }
-            catch (Exception e)
-            {
-                Console.WriteLine(e.Message);
+                catch (Exception error)
+                {
+                    Console.Error.WriteLine("MCFunction 管道等待连接失败：" + error.Message);
+                    listener?.Dispose();
+                    await Task.Delay(200);
+                    continue;
+                }
+
+                NamedPipeServerStream connection = listener;
+                _ = Task.Run(async () =>
+                {
+                    try
+                    {
+                        await HandleConnectionAsync(connection);
+                    }
+                    catch (EndOfStreamException)
+                    {
+                    }
+                    catch (IOException)
+                    {
+                    }
+                    catch (Exception error)
+                    {
+                        Console.Error.WriteLine("MCFunction 客户端处理异常：" + error.Message);
+                    }
+                    finally
+                    {
+                        connection.Dispose();
+                    }
+                });
             }
         }
 
-        /// <summary>
-        /// 执行语法分析
-        /// </summary>
-        /// <returns></returns>
-        private async Task Service(StringBuilder CurrentCode)
+        private async Task HandleConnectionAsync(NamedPipeServerStream stream)
         {
-            #region Field
-            //初始化监听器
-            MCFunctionListener mcfunctionListener = new();
-            #endregion
-
-            #region 创建主语法树的词法语法分析器
-            //清空命令路径
-            CommandPath.Clear();
-            // 创建词法分析器
-            mcfInputStream = new AntlrInputStream(CurrentCode.ToString());
-            mcfLexer = new MCCommandLexer(mcfInputStream);
-            mcfTokenStream = new CommonTokenStream(mcfLexer);
-            // 创建语法分析器
-            MCCommandParser parser = new(mcfTokenStream);
-            // 重新执行语法分析器以获取更新后的上下文
-            MCCommandParser.CommandsContext context = parser.commands();
-            #endregion
-
-            #region 根据当前键入内容生成抽象语法树
-            await Task.Run(() =>
+            while (true)
             {
-                ParseTreeWalker.Default.Walk(mcfunctionListener, context);
-            });
-            CommandPath = mcfunctionListener.CommandPath;
-            #endregion
+                byte[]? frame = await FramedPipeIO.ReadFrameAsync(stream, CancellationToken.None);
+                if (frame == null)
+                {
+                    return;
+                }
 
-            #region 处理execute命令的重定向
-            string commandPathString = CommandPath.ToString();
-            int lastCommandIndex = commandPathString.LastIndexOf("commands");
-            if (lastCommandIndex >= 0)
-                commandPathString = commandPathString[lastCommandIndex..];
-            if (commandPathString.StartsWith("commands.execute") && Regex.Matches(commandPathString, @"executeOptions").Count > 1)
-                CommandPath = new("commands.execute." + commandPathString[commandPathString.LastIndexOf("executeOptions")..]);
-            #endregion
+                McFunctionCompletionResponse response;
+                try
+                {
+                    string json = Encoding.UTF8.GetString(frame);
+                    McFunctionCompletionRequest? request = JsonSerializer.Deserialize<McFunctionCompletionRequest>(json, jsonOptions);
+                    if (request == null)
+                    {
+                        response = new McFunctionCompletionResponse
+                        {
+                            Status = McFunctionCompletionStatus.Error,
+                            Message = "请求内容为空"
+                        };
+                    }
+                    else
+                    {
+                        string prefix = request.Prefix ?? string.Empty;
+                        string? version = request.Version;
+                        response = await Task.Run(() => McFunctionCompletionAnalyzer.Analyze(prefix, version));
+                    }
+                }
+                catch (JsonException error)
+                {
+                    response = new McFunctionCompletionResponse
+                    {
+                        Status = McFunctionCompletionStatus.Error,
+                        Message = "请求 JSON 无效：" + error.Message
+                    };
+                }
+                catch (Exception error)
+                {
+                    response = new McFunctionCompletionResponse
+                    {
+                        Status = McFunctionCompletionStatus.Error,
+                        Message = error.Message
+                    };
+                }
 
-            #region 将结果发送回客户端
-            byte[] resultArray = new byte[2048];
-            resultArray = Encoding.UTF8.GetBytes(CommandPath.ToString());
-            await mcfunctionPiperServerStream.WriteAsync(resultArray);
-            #endregion
+                byte[] payload = JsonSerializer.SerializeToUtf8Bytes(response, jsonOptions);
+                await FramedPipeIO.WriteFrameAsync(stream, payload, CancellationToken.None);
+            }
         }
-        #endregion
     }
 }

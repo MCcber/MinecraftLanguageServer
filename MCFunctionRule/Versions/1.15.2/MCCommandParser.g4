@@ -1,0 +1,818 @@
+parser grammar MCCommandParser;
+options {
+    language = CSharp;
+    tokenVocab = MCCommandLexer;
+}
+
+commands
+    : (advancementRadical | banRadical | banIpRadical | banlistRadical | bossbarRadical | clearRadical | cloneRadical | dataRadical | datapackRadical | debugRadical | defaultgamemodeRadical | deopRadical | difficultyRadical | effectRadical | enchantRadical | executeRadical | experienceRadical | fillRadical | forceloadRadical | functionRadical | gamemodeRadical | gameruleRadical | giveRadical | helpRadical | kickRadical | killRadical | listRadical | locateRadical | lootRadical | meRadical | msgRadical | opRadical | pardonRadical | pardonIpRadical | particleRadical | playsoundRadical | publishRadical | recipeRadical | reloadRadical | replaceitemRadical | saveAllRadical | saveOffRadical | saveOnRadical | sayRadical | scheduleRadical | scoreboardRadical | seedRadical | setblockRadical | setidletimeoutRadical | setworldspawnRadical | spawnpointRadical | spectateRadical | spreadplayersRadical | stopRadical | stopsoundRadical | summonRadical | tagRadical | teamRadical | teammsgRadical | teleportRadical | tellRadical | tellrawRadical | timeRadical | titleRadical | tmRadical | tpRadical | triggerRadical | wRadical | weatherRadical | whitelistRadical | worldborderRadical | xpRadical) EOF
+    ;
+
+commandLine
+    : (advancementRadical | banRadical | banIpRadical | banlistRadical | bossbarRadical | clearRadical | cloneRadical | dataRadical | datapackRadical | debugRadical | defaultgamemodeRadical | deopRadical | difficultyRadical | effectRadical | enchantRadical | executeRadical | experienceRadical | fillRadical | forceloadRadical | functionRadical | gamemodeRadical | gameruleRadical | giveRadical | helpRadical | kickRadical | killRadical | listRadical | locateRadical | lootRadical | meRadical | msgRadical | opRadical | pardonRadical | pardonIpRadical | particleRadical | playsoundRadical | publishRadical | recipeRadical | reloadRadical | replaceitemRadical | saveAllRadical | saveOffRadical | saveOnRadical | sayRadical | scheduleRadical | scoreboardRadical | seedRadical | setblockRadical | setidletimeoutRadical | setworldspawnRadical | spawnpointRadical | spectateRadical | spreadplayersRadical | stopRadical | stopsoundRadical | summonRadical | tagRadical | teamRadical | teammsgRadical | teleportRadical | tellRadical | tellrawRadical | timeRadical | titleRadical | tmRadical | tpRadical | triggerRadical | wRadical | weatherRadical | whitelistRadical | worldborderRadical | xpRadical)
+    ;
+
+// Literal keyword rules generated from 1.15.2.json
+advancement : AdvancementKey ;
+grant : Grant ;
+everything : Everything ;
+from : From ;
+only : Only ;
+through : Through ;
+until : Until ;
+revoke : Revoke ;
+ban : BanKey ;
+banIp : BanIpKey ;
+banlist : BanlistKey ;
+ips : Ips ;
+players : Players ;
+bossbar : BossbarKey ;
+add : Add ;
+get : Get ;
+max : Max ;
+value : Value ;
+visible : Visible ;
+list : ListKey ;
+remove : Remove ;
+set : Set ;
+color : Color ;
+blue : Blue ;
+green : Green ;
+pink : Pink ;
+purple : Purple ;
+red : Red ;
+white : White ;
+yellow : Yellow ;
+name : Name ;
+style : Style ;
+notched_10 : Notched10 ;
+notched_12 : Notched12 ;
+notched_20 : Notched20 ;
+notched_6 : Notched6 ;
+progress : Progress ;
+clear : ClearKey ;
+clone : CloneKey ;
+filtered : Filtered ;
+force : Force ;
+move : Move ;
+normal : Normal ;
+masked : Masked ;
+replace : Replace ;
+data : DataKey ;
+block : Block ;
+entity : Entity ;
+storage : Storage ;
+merge : Merge ;
+modify : Modify ;
+append : Append ;
+insert : Insert ;
+prepend : Prepend ;
+datapack : DatapackKey ;
+disable : Disable ;
+enable : Enable ;
+after : After ;
+before : Before ;
+first : First ;
+last : Last ;
+available : Available ;
+enabled : Enabled ;
+debug : DebugKey ;
+report : Report ;
+start : Start ;
+stop : Stop ;
+defaultgamemode : DefaultgamemodeKey ;
+adventure : Adventure ;
+creative : Creative ;
+spectator : Spectator ;
+survival : Survival ;
+deop : DeopKey ;
+difficulty : DifficultyKey ;
+easy : Easy ;
+hard : Hard ;
+peaceful : Peaceful ;
+effect : EffectKey ;
+give : GiveKey ;
+enchant : EnchantKey ;
+execute : ExecuteKey ;
+align : Align ;
+anchored : Anchored ;
+keywordAs : As ;
+atLetter : AtLetter ;
+facing : Facing ;
+keywordIf : If ;
+blocks : Blocks ;
+all : All ;
+predicate : Predicate ;
+score : Score ;
+matches : Matches ;
+keywordIn : In ;
+positioned : Positioned ;
+rotated : Rotated ;
+run : Run ;
+store : Store ;
+result : Result ;
+keywordByte : ByteKey ;
+keywordDouble : DoubleKey ;
+keywordFloat : FloatKey ;
+keywordInt : IntKey ;
+keywordLong : LongKey ;
+keywordShort : ShortKey ;
+success : Success ;
+unless : Unless ;
+experience : ExperienceKey ;
+levels : Levels ;
+points : Points ;
+query : Query ;
+fill : FillKey ;
+destroy : Destroy ;
+hollow : Hollow ;
+keep : Keep ;
+outline : Outline ;
+forceload : ForceloadKey ;
+function : FunctionKey ;
+gamemode : GamemodeKey ;
+gamerule : GameruleKey ;
+announceAdvancements : AnnounceAdvancements ;
+commandBlockOutput : CommandBlockOutput ;
+disableElytraMovementCheck : DisableElytraMovementCheck ;
+disableRaids : DisableRaids ;
+doDaylightCycle : DoDaylightCycle ;
+doEntityDrops : DoEntityDrops ;
+doFireTick : DoFireTick ;
+doImmediateRespawn : DoImmediateRespawn ;
+doInsomnia : DoInsomnia ;
+doLimitedCrafting : DoLimitedCrafting ;
+doMobLoot : DoMobLoot ;
+doMobSpawning : DoMobSpawning ;
+doPatrolSpawning : DoPatrolSpawning ;
+doTileDrops : DoTileDrops ;
+doTraderSpawning : DoTraderSpawning ;
+doWeatherCycle : DoWeatherCycle ;
+drowningDamage : DrowningDamage ;
+fallDamage : FallDamage ;
+fireDamage : FireDamage ;
+keepInventory : KeepInventory ;
+logAdminCommands : LogAdminCommands ;
+maxCommandChainLength : MaxCommandChainLength ;
+maxEntityCramming : MaxEntityCramming ;
+mobGriefing : MobGriefing ;
+naturalRegeneration : NaturalRegeneration ;
+randomTickSpeed : RandomTickSpeed ;
+reducedDebugInfo : ReducedDebugInfo ;
+sendCommandFeedback : SendCommandFeedback ;
+showDeathMessages : ShowDeathMessages ;
+spawnRadius : SpawnRadius ;
+spectatorsGenerateChunks : SpectatorsGenerateChunks ;
+help : HelpKey ;
+kick : KickKey ;
+kill : KillKey ;
+uuids : Uuids ;
+locate : LocateKey ;
+buriedTreasure : BuriedTreasure ;
+desertPyramid : DesertPyramid ;
+endCity : EndCity ;
+fortress : Fortress ;
+igloo : Igloo ;
+junglePyramid : JunglePyramid ;
+mansion : Mansion ;
+mineshaft : Mineshaft ;
+monument : Monument ;
+oceanRuin : OceanRuin ;
+pillagerOutpost : PillagerOutpost ;
+shipwreck : Shipwreck ;
+stronghold : Stronghold ;
+swampHut : SwampHut ;
+village : Village ;
+loot : LootKey ;
+fish : Fish ;
+mainhand : Mainhand ;
+offhand : Offhand ;
+mine : Mine ;
+spawn : Spawn ;
+me : MeKey ;
+msg : MsgKey ;
+op : OpKey ;
+pardon : PardonKey ;
+pardonIp : PardonIpKey ;
+particle : ParticleKey ;
+playsound : PlaysoundKey ;
+ambient : Ambient ;
+hostile : Hostile ;
+master : Master ;
+music : Music ;
+neutral : Neutral ;
+player : Player ;
+record : Record ;
+voice : Voice ;
+weather : WeatherKey ;
+publish : PublishKey ;
+recipe : RecipeKey ;
+take : Take ;
+reload : ReloadKey ;
+replaceitem : ReplaceitemKey ;
+saveAll : SaveAllKey ;
+flush : Flush ;
+saveOff : SaveOffKey ;
+saveOn : SaveOnKey ;
+say : SayKey ;
+schedule : ScheduleKey ;
+scoreboard : ScoreboardKey ;
+objectives : Objectives ;
+displayName : DisplayName ;
+rendertype : Rendertype ;
+hearts : Hearts ;
+integer : Integer ;
+setdisplay : Setdisplay ;
+operation : Operation ;
+reset : Reset ;
+seed : SeedKey ;
+setblock : SetblockKey ;
+setidletimeout : SetidletimeoutKey ;
+setworldspawn : SetworldspawnKey ;
+spawnpoint : SpawnpointKey ;
+spectate : SpectateKey ;
+spreadplayers : SpreadplayersKey ;
+stopsound : StopsoundKey ;
+summon : SummonKey ;
+tag : TagKey ;
+team : TeamKey ;
+empty : Empty ;
+join : Join ;
+leave : Leave ;
+collisionRule : CollisionRule ;
+always : Always ;
+never : Never ;
+pushOtherTeams : PushOtherTeams ;
+pushOwnTeam : PushOwnTeam ;
+deathMessageVisibility : DeathMessageVisibility ;
+hideForOtherTeams : HideForOtherTeams ;
+hideForOwnTeam : HideForOwnTeam ;
+displayNameCamel : DisplayNameCamel ;
+friendlyFire : FriendlyFire ;
+nametagVisibility : NametagVisibility ;
+prefix : Prefix ;
+seeFriendlyInvisibles : SeeFriendlyInvisibles ;
+suffix : Suffix ;
+teammsg : TeammsgKey ;
+teleport : TeleportKey ;
+tell : TellKey ;
+tellraw : TellrawKey ;
+time : TimeKey ;
+day : Day ;
+daytime : Daytime ;
+gametime : Gametime ;
+midnight : Midnight ;
+night : Night ;
+noon : Noon ;
+title : TitleKey ;
+actionbar : Actionbar ;
+subtitle : Subtitle ;
+times : Times ;
+tm : TmKey ;
+tp : TpKey ;
+trigger : TriggerKey ;
+w : WKey ;
+rain : Rain ;
+thunder : Thunder ;
+whitelist : WhitelistKey ;
+off : Off ;
+on : On ;
+worldborder : WorldborderKey ;
+center : Center ;
+damage : DamageKey ;
+amount : Amount ;
+buffer : Buffer ;
+warning : Warning ;
+distance : Distance ;
+xp : XpKey ;
+
+keywordValue
+    : advancement
+    | grant
+    | everything
+    | from
+    | only
+    | through
+    | until
+    | revoke
+    | ban
+    | banIp
+    | banlist
+    | ips
+    | players
+    | bossbar
+    | add
+    | get
+    | max
+    | value
+    | visible
+    | list
+    | remove
+    | set
+    | color
+    | blue
+    | green
+    | pink
+    | purple
+    | red
+    | white
+    | yellow
+    | name
+    | style
+    | notched_10
+    | notched_12
+    | notched_20
+    | notched_6
+    | progress
+    | clear
+    | clone
+    | filtered
+    | force
+    | move
+    | normal
+    | masked
+    | replace
+    | data
+    | block
+    | entity
+    | storage
+    | merge
+    | modify
+    | append
+    | insert
+    | prepend
+    | datapack
+    | disable
+    | enable
+    | after
+    | before
+    | first
+    | last
+    | available
+    | enabled
+    | debug
+    | report
+    | start
+    | stop
+    | defaultgamemode
+    | adventure
+    | creative
+    | spectator
+    | survival
+    | deop
+    | difficulty
+    | easy
+    | hard
+    | peaceful
+    | effect
+    | give
+    | enchant
+    | execute
+    | align
+    | anchored
+    | keywordAs
+    | atLetter
+    | facing
+    | keywordIf
+    | blocks
+    | all
+    | predicate
+    | score
+    | matches
+    | keywordIn
+    | positioned
+    | rotated
+    | run
+    | store
+    | result
+    | keywordByte
+    | keywordDouble
+    | keywordFloat
+    | keywordInt
+    | keywordLong
+    | keywordShort
+    | success
+    | unless
+    | experience
+    | levels
+    | points
+    | query
+    | fill
+    | destroy
+    | hollow
+    | keep
+    | outline
+    | forceload
+    | function
+    | gamemode
+    | gamerule
+    | announceAdvancements
+    | commandBlockOutput
+    | disableElytraMovementCheck
+    | disableRaids
+    | doDaylightCycle
+    | doEntityDrops
+    | doFireTick
+    | doImmediateRespawn
+    | doInsomnia
+    | doLimitedCrafting
+    | doMobLoot
+    | doMobSpawning
+    | doPatrolSpawning
+    | doTileDrops
+    | doTraderSpawning
+    | doWeatherCycle
+    | drowningDamage
+    | fallDamage
+    | fireDamage
+    | keepInventory
+    | logAdminCommands
+    | maxCommandChainLength
+    | maxEntityCramming
+    | mobGriefing
+    | naturalRegeneration
+    | randomTickSpeed
+    | reducedDebugInfo
+    | sendCommandFeedback
+    | showDeathMessages
+    | spawnRadius
+    | spectatorsGenerateChunks
+    | help
+    | kick
+    | kill
+    | uuids
+    | locate
+    | buriedTreasure
+    | desertPyramid
+    | endCity
+    | fortress
+    | igloo
+    | junglePyramid
+    | mansion
+    | mineshaft
+    | monument
+    | oceanRuin
+    | pillagerOutpost
+    | shipwreck
+    | stronghold
+    | swampHut
+    | village
+    | loot
+    | fish
+    | mainhand
+    | offhand
+    | mine
+    | spawn
+    | me
+    | msg
+    | op
+    | pardon
+    | pardonIp
+    | particle
+    | playsound
+    | ambient
+    | hostile
+    | master
+    | music
+    | neutral
+    | player
+    | record
+    | voice
+    | weather
+    | publish
+    | recipe
+    | take
+    | reload
+    | replaceitem
+    | saveAll
+    | flush
+    | saveOff
+    | saveOn
+    | say
+    | schedule
+    | scoreboard
+    | objectives
+    | displayName
+    | rendertype
+    | hearts
+    | integer
+    | setdisplay
+    | operation
+    | reset
+    | seed
+    | setblock
+    | setidletimeout
+    | setworldspawn
+    | spawnpoint
+    | spectate
+    | spreadplayers
+    | stopsound
+    | summon
+    | tag
+    | team
+    | empty
+    | join
+    | leave
+    | collisionRule
+    | always
+    | never
+    | pushOtherTeams
+    | pushOwnTeam
+    | deathMessageVisibility
+    | hideForOtherTeams
+    | hideForOwnTeam
+    | displayNameCamel
+    | friendlyFire
+    | nametagVisibility
+    | prefix
+    | seeFriendlyInvisibles
+    | suffix
+    | teammsg
+    | teleport
+    | tell
+    | tellraw
+    | time
+    | day
+    | daytime
+    | gametime
+    | midnight
+    | night
+    | noon
+    | title
+    | actionbar
+    | subtitle
+    | times
+    | tm
+    | tp
+    | trigger
+    | w
+    | rain
+    | thunder
+    | whitelist
+    | off
+    | on
+    | worldborder
+    | center
+    | damage
+    | amount
+    | buffer
+    | warning
+    | distance
+    | xp
+    ;
+
+advancementKey : AdvancementKey ;
+banKey : BanKey ;
+banIpKey : BanIpKey ;
+banlistKey : BanlistKey ;
+bossbarKey : BossbarKey ;
+clearKey : ClearKey ;
+cloneKey : CloneKey ;
+dataKey : DataKey ;
+datapackKey : DatapackKey ;
+debugKey : DebugKey ;
+defaultgamemodeKey : DefaultgamemodeKey ;
+deopKey : DeopKey ;
+difficultyKey : DifficultyKey ;
+effectKey : EffectKey ;
+enchantKey : EnchantKey ;
+executeKey : ExecuteKey ;
+experienceKey : ExperienceKey ;
+fillKey : FillKey ;
+forceloadKey : ForceloadKey ;
+functionKey : FunctionKey ;
+gamemodeKey : GamemodeKey ;
+gameruleKey : GameruleKey ;
+giveKey : GiveKey ;
+helpKey : HelpKey ;
+kickKey : KickKey ;
+killKey : KillKey ;
+listKey : ListKey ;
+locateKey : LocateKey ;
+lootKey : LootKey ;
+meKey : MeKey ;
+msgKey : MsgKey ;
+opKey : OpKey ;
+pardonKey : PardonKey ;
+pardonIpKey : PardonIpKey ;
+particleKey : ParticleKey ;
+playsoundKey : PlaysoundKey ;
+publishKey : PublishKey ;
+recipeKey : RecipeKey ;
+reloadKey : ReloadKey ;
+replaceitemKey : ReplaceitemKey ;
+saveAllKey : SaveAllKey ;
+saveOffKey : SaveOffKey ;
+saveOnKey : SaveOnKey ;
+sayKey : SayKey ;
+scheduleKey : ScheduleKey ;
+scoreboardKey : ScoreboardKey ;
+seedKey : SeedKey ;
+setblockKey : SetblockKey ;
+setidletimeoutKey : SetidletimeoutKey ;
+setworldspawnKey : SetworldspawnKey ;
+spawnpointKey : SpawnpointKey ;
+spectateKey : SpectateKey ;
+spreadplayersKey : SpreadplayersKey ;
+stopKey : Stop ;
+stopsoundKey : StopsoundKey ;
+summonKey : SummonKey ;
+tagKey : TagKey ;
+teamKey : TeamKey ;
+teammsgKey : TeammsgKey ;
+teleportKey : TeleportKey ;
+tellKey : TellKey ;
+tellrawKey : TellrawKey ;
+timeKey : TimeKey ;
+titleKey : TitleKey ;
+tmKey : TmKey ;
+tpKey : TpKey ;
+triggerKey : TriggerKey ;
+wKey : WKey ;
+weatherKey : WeatherKey ;
+whitelistKey : WhitelistKey ;
+worldborderKey : WorldborderKey ;
+xpKey : XpKey ;
+
+wordValue : Identifier | ResourceLocation | keywordValue | BooleanValue | UUID | IpAddress ;
+resourcePath : Identifier | ResourceLocation | keywordValue ;
+resourceLocationValue : Sharp? (wordValue Colon resourcePath | resourcePath) ;
+resourceIdValue : resourceLocationValue ;
+quotedAtom : String | SingleQuotedString | ResourceLocation | Identifier | keywordValue | Int | FloatNumber | IpAddress ;
+numberValue : Int | FloatNumber | TypedNumber | TimeValue ;
+coordinateValue : Coordinate | Int | FloatNumber ;
+rangeValue : (Int | FloatNumber) (DoubleDot (Int | FloatNumber)?)? | DoubleDot (Int | FloatNumber) ;
+integerArgument : Int ;
+intRangeArgument : Int (DoubleDot Int?)? | DoubleDot Int ;
+floatRangeArgument : rangeValue ;
+doubleArgument : Int | FloatNumber ;
+floatArgument : Int | FloatNumber ;
+timeArgument : Int | FloatNumber | TypedNumber | TimeValue | keywordValue ;
+boolArgument : BooleanValue | keywordValue ;
+uuidArgument : UUID ;
+blockPosArgument : coordinateValue coordinateValue coordinateValue ;
+columnPosArgument : coordinateValue coordinateValue ;
+vec2Argument : coordinateValue coordinateValue ;
+vec3Argument : coordinateValue coordinateValue coordinateValue ;
+rotationArgument : coordinateValue coordinateValue ;
+entityAnchorArgument : wordValue ;
+heightmapArgument : wordValue ;
+swizzleArgument : wordValue ;
+templateMirrorArgument : wordValue ;
+templateRotationArgument : wordValue | Int ;
+swingAnimationArgument : wordValue ;
+teamColorArgument : wordValue ;
+gamemodeArgument : wordValue ;
+teamArgument : wordValue ;
+objectiveArgument : wordValue ;
+objectiveCriteriaArgument : objectiveCriteriaAtom ((Dot | Colon) objectiveCriteriaAtom)* ;
+objectiveCriteriaAtom : Identifier | ResourceLocation | keywordValue | Int | Star | BooleanValue ;
+scoreboardSlotArgument : wordValue (Dot wordValue)* ;
+operationArgument : Equal | AdditionEqual | SubtractionEqual | MultiplicationEqual | DivisionEqual | RemainderEqual | GreaterThanLessThan | LessThanOrEqualTo | GreaterThanOrEqualTo | LeftAngleBracket | RightAngleBracket ;
+resourceLocationArgument : resourceIdValue ;
+resourceArgument : resourceIdValue ;
+resourceOrTagArgument : resourceIdValue ;
+resourceSelectorArgument : resourceIdValue ;
+functionArgument : resourceIdValue ;
+dimensionArgument : resourceIdValue ;
+lootTableArgument : resourceIdValue ;
+lootModifierArgument : resourceIdValue ;
+lootPredicateArgument : resourceIdValue ;
+featureArgument : resourceIdValue ;
+dialogArgument : resourceIdValue ;
+contextFloatProviderArgument : resourceIdValue | numberValue | nbtCompound ;
+contextIntProviderArgument : resourceIdValue | numberValue | nbtCompound ;
+selectorArgument : AtChar selectorName selectorParameter? | wordValue ;
+selectorName : Identifier | keywordValue ;
+selectorParameter : SquareBrackets | LeftSquareBracket (selectorEntry (Comma selectorEntry)*)? RightSquareBracket ;
+selectorEntry : selectorKey Equal selectorValue ;
+selectorKey : wordValue ;
+selectorValue : ExclamationMark? selectorValueAtom ;
+selectorValueAtom : rangeValue | nbtCompound | resourceIdValue | String | SingleQuotedString | wordValue | Coordinate | Star ;
+entityArgument : selectorArgument ;
+gameProfileArgument : selectorArgument ;
+scoreHolderArgument : Star | selectorArgument ;
+particleArgument : resourceIdValue nbtCompound? ;
+styleArgument : nbtCompound | String | SingleQuotedString | wordValue ;
+hexColorArgument : ResourceLocation | Sharp (Identifier | Int | keywordValue)+ ;
+quotedStringArgument : quotedAtom ((Dot | Colon) quotedAtom)* ;
+wordArgument : wordValue ;
+greedyStringArgument : .+ ;
+messageArgument : .+ ;
+componentArgument : .+ ;
+sNbt : nbtCompound ;
+nbtCompoundTagArgument : sNbt ;
+nbtTagArgument : nbtValue ;
+nbtCompound : LeftCurlyBracket (nbtPair (Comma nbtPair)* Comma?)? RightCurlyBracket | CurlyBrackets ;
+nbtPair : nbtKey (Colon | Equal) nbtValue ;
+nbtKey : Identifier | ResourceLocation | String | SingleQuotedString | keywordValue | BooleanValue | Int ;
+nbtList : LeftSquareBracket listTypePrefix? (nbtValue (Comma nbtValue)* Comma?)? RightSquareBracket | SquareBrackets ;
+listTypePrefix : (Identifier | keywordValue) Semicolon ;
+nbtValue : nbtCompound | nbtList | String | SingleQuotedString | rangeValue | numberValue | BooleanValue | keywordValue | Identifier | ResourceLocation | Coordinate | UUID ;
+nbtPath : nbtPathItem (Dot nbtPathItem)* ;
+nbtPathItem : nbtPathKey (nbtCompound | nbtList | LeftSquareBracket Int? RightSquareBracket)? ;
+nbtPathKey : Identifier | ResourceLocation | String | SingleQuotedString | keywordValue | Star | Int ;
+nbtPathArgument : nbtPath ;
+itemId : resourceLocationValue ;
+itemComponentList : SquareBrackets | LeftSquareBracket (itemComponent (Comma itemComponent)* Comma?)? RightSquareBracket ;
+itemComponent : ExclamationMark? itemComponentKey (Equal itemComponentValue)? ;
+itemComponentKey : resourceLocationValue ;
+itemComponentValue : nbtValue | itemComponentList ;
+itemStackArgument : itemId itemComponentList? sNbt? ;
+itemPredicateArgument : ExclamationMark? ((Star | itemId) itemComponentList? sNbt?) ;
+blockId : resourceLocationValue ;
+blockArgument : ExclamationMark? (Star | blockId blockStateList? sNbt?) ;
+blockStateList : SquareBrackets | LeftSquareBracket (blockStateEntry (Comma blockStateEntry)* Comma?)? RightSquareBracket ;
+blockStateEntry : blockStateKey Equal blockStateValue ;
+blockStateKey : resourceLocationValue ;
+blockStateValue : Identifier | ResourceLocation | keywordValue | numberValue | String | SingleQuotedString | BooleanValue ;
+blockStateArgument : blockArgument ;
+blockPredicateArgument : blockArgument ;
+slotSourceArgument : slotRange (Comma slotRange)* ;
+slotRange : Star | slotRangeAtom (Dot slotRangePart)* ;
+slotRangeAtom : Identifier | ResourceLocation | keywordValue ;
+slotRangePart : Identifier | ResourceLocation | keywordValue | Int | SlotRange | Star ;
+itemSlotArgument : slotRange ;
+colorArgument : wordValue ;
+entitySummonArgument : resourceIdValue ;
+itemEnchantmentArgument : resourceIdValue ;
+mobEffectArgument : resourceIdValue ;
+
+// Command rules generated from 1.15.2.json
+advancementRadical : advancementKey (grant entityArgument (everything | from resourceLocationArgument | only resourceLocationArgument (greedyStringArgument)? | through resourceLocationArgument | until resourceLocationArgument) | revoke entityArgument (everything | from resourceLocationArgument | only resourceLocationArgument (greedyStringArgument)? | through resourceLocationArgument | until resourceLocationArgument)) ;
+banRadical : banKey gameProfileArgument (messageArgument)? ;
+banIpRadical : banIpKey wordArgument (messageArgument)? ;
+banlistRadical : banlistKey ((ips | players))? ;
+bossbarRadical : bossbarKey (add resourceLocationArgument componentArgument | get resourceLocationArgument (max | players | value | visible) | list | remove resourceLocationArgument | set resourceLocationArgument (color (blue | green | pink | purple | red | white | yellow) | max integerArgument | name componentArgument | players (entityArgument)? | style (notched_10 | notched_12 | notched_20 | notched_6 | progress) | value integerArgument | visible boolArgument)) ;
+clearRadical : clearKey (entityArgument (itemPredicateArgument (integerArgument)?)?)? ;
+cloneRadical : cloneKey blockPosArgument blockPosArgument blockPosArgument ((filtered blockPredicateArgument ((force | move | normal))? | masked ((force | move | normal))? | replace ((force | move | normal))?))? ;
+dataRadical : dataKey (get (block blockPosArgument (nbtPathArgument (doubleArgument)?)? | entity entityArgument (nbtPathArgument (doubleArgument)?)? | storage resourceLocationArgument (nbtPathArgument (doubleArgument)?)?) | merge (block blockPosArgument nbtCompoundTagArgument | entity entityArgument nbtCompoundTagArgument | storage resourceLocationArgument nbtCompoundTagArgument) | modify (block blockPosArgument nbtPathArgument (append (from (block blockPosArgument (nbtPathArgument)? | entity entityArgument (nbtPathArgument)? | storage resourceLocationArgument (nbtPathArgument)?) | value nbtTagArgument) | insert integerArgument (from (block blockPosArgument (nbtPathArgument)? | entity entityArgument (nbtPathArgument)? | storage resourceLocationArgument (nbtPathArgument)?) | value nbtTagArgument) | merge (from (block blockPosArgument (nbtPathArgument)? | entity entityArgument (nbtPathArgument)? | storage resourceLocationArgument (nbtPathArgument)?) | value nbtTagArgument) | prepend (from (block blockPosArgument (nbtPathArgument)? | entity entityArgument (nbtPathArgument)? | storage resourceLocationArgument (nbtPathArgument)?) | value nbtTagArgument) | set (from (block blockPosArgument (nbtPathArgument)? | entity entityArgument (nbtPathArgument)? | storage resourceLocationArgument (nbtPathArgument)?) | value nbtTagArgument)) | entity entityArgument nbtPathArgument (append (from (block blockPosArgument (nbtPathArgument)? | entity entityArgument (nbtPathArgument)? | storage resourceLocationArgument (nbtPathArgument)?) | value nbtTagArgument) | insert integerArgument (from (block blockPosArgument (nbtPathArgument)? | entity entityArgument (nbtPathArgument)? | storage resourceLocationArgument (nbtPathArgument)?) | value nbtTagArgument) | merge (from (block blockPosArgument (nbtPathArgument)? | entity entityArgument (nbtPathArgument)? | storage resourceLocationArgument (nbtPathArgument)?) | value nbtTagArgument) | prepend (from (block blockPosArgument (nbtPathArgument)? | entity entityArgument (nbtPathArgument)? | storage resourceLocationArgument (nbtPathArgument)?) | value nbtTagArgument) | set (from (block blockPosArgument (nbtPathArgument)? | entity entityArgument (nbtPathArgument)? | storage resourceLocationArgument (nbtPathArgument)?) | value nbtTagArgument)) | storage resourceLocationArgument nbtPathArgument (append (from (block blockPosArgument (nbtPathArgument)? | entity entityArgument (nbtPathArgument)? | storage resourceLocationArgument (nbtPathArgument)?) | value nbtTagArgument) | insert integerArgument (from (block blockPosArgument (nbtPathArgument)? | entity entityArgument (nbtPathArgument)? | storage resourceLocationArgument (nbtPathArgument)?) | value nbtTagArgument) | merge (from (block blockPosArgument (nbtPathArgument)? | entity entityArgument (nbtPathArgument)? | storage resourceLocationArgument (nbtPathArgument)?) | value nbtTagArgument) | prepend (from (block blockPosArgument (nbtPathArgument)? | entity entityArgument (nbtPathArgument)? | storage resourceLocationArgument (nbtPathArgument)?) | value nbtTagArgument) | set (from (block blockPosArgument (nbtPathArgument)? | entity entityArgument (nbtPathArgument)? | storage resourceLocationArgument (nbtPathArgument)?) | value nbtTagArgument))) | remove (block blockPosArgument nbtPathArgument | entity entityArgument nbtPathArgument | storage resourceLocationArgument nbtPathArgument)) ;
+datapackRadical : datapackKey (disable quotedStringArgument | enable quotedStringArgument ((after quotedStringArgument | before quotedStringArgument | first | last))? | list ((available | enabled))?) ;
+debugRadical : debugKey (report | start | stop) ;
+defaultgamemodeRadical : defaultgamemodeKey (adventure | creative | spectator | survival) ;
+deopRadical : deopKey gameProfileArgument ;
+difficultyRadical : difficultyKey ((easy | hard | normal | peaceful))? ;
+effectRadical : effectKey (clear (entityArgument (mobEffectArgument)?)? | give entityArgument mobEffectArgument (integerArgument (integerArgument (boolArgument)?)?)?) ;
+enchantRadical : enchantKey entityArgument itemEnchantmentArgument (integerArgument)? ;
+executeRadical : executeKey executeOptions ;
+experienceRadical : experienceKey experienceBody ;
+fillRadical : fillKey blockPosArgument blockPosArgument blockStateArgument ((destroy | hollow | keep | outline | replace (blockPredicateArgument)?))? ;
+forceloadRadical : forceloadKey (add columnPosArgument (columnPosArgument)? | query (columnPosArgument)? | remove (all | columnPosArgument (columnPosArgument)?)) ;
+functionRadical : functionKey functionArgument ;
+gamemodeRadical : gamemodeKey (adventure (entityArgument)? | creative (entityArgument)? | spectator (entityArgument)? | survival (entityArgument)?) ;
+gameruleRadical : gameruleKey (announceAdvancements (boolArgument)? | commandBlockOutput (boolArgument)? | disableElytraMovementCheck (boolArgument)? | disableRaids (boolArgument)? | doDaylightCycle (boolArgument)? | doEntityDrops (boolArgument)? | doFireTick (boolArgument)? | doImmediateRespawn (boolArgument)? | doInsomnia (boolArgument)? | doLimitedCrafting (boolArgument)? | doMobLoot (boolArgument)? | doMobSpawning (boolArgument)? | doPatrolSpawning (boolArgument)? | doTileDrops (boolArgument)? | doTraderSpawning (boolArgument)? | doWeatherCycle (boolArgument)? | drowningDamage (boolArgument)? | fallDamage (boolArgument)? | fireDamage (boolArgument)? | keepInventory (boolArgument)? | logAdminCommands (boolArgument)? | maxCommandChainLength (integerArgument)? | maxEntityCramming (integerArgument)? | mobGriefing (boolArgument)? | naturalRegeneration (boolArgument)? | randomTickSpeed (integerArgument)? | reducedDebugInfo (boolArgument)? | sendCommandFeedback (boolArgument)? | showDeathMessages (boolArgument)? | spawnRadius (integerArgument)? | spectatorsGenerateChunks (boolArgument)?) ;
+giveRadical : giveKey entityArgument itemStackArgument (integerArgument)? ;
+helpRadical : helpKey (greedyStringArgument)? ;
+kickRadical : kickKey entityArgument (messageArgument)? ;
+killRadical : killKey (entityArgument)? ;
+listRadical : listKey (uuids)? ;
+locateRadical : locateKey (buriedTreasure | desertPyramid | endCity | fortress | igloo | junglePyramid | mansion | mineshaft | monument | oceanRuin | pillagerOutpost | shipwreck | stronghold | swampHut | village) ;
+lootRadical : lootKey (give entityArgument (fish resourceLocationArgument blockPosArgument ((mainhand | offhand | itemStackArgument))? | kill entityArgument | loot resourceLocationArgument | mine blockPosArgument ((mainhand | offhand | itemStackArgument))?) | insert blockPosArgument (fish resourceLocationArgument blockPosArgument ((mainhand | offhand | itemStackArgument))? | kill entityArgument | loot resourceLocationArgument | mine blockPosArgument ((mainhand | offhand | itemStackArgument))?) | replace (block blockPosArgument itemSlotArgument (fish resourceLocationArgument blockPosArgument ((mainhand | offhand | itemStackArgument))? | kill entityArgument | loot resourceLocationArgument | mine blockPosArgument ((mainhand | offhand | itemStackArgument))? | integerArgument (fish resourceLocationArgument blockPosArgument ((mainhand | offhand | itemStackArgument))? | kill entityArgument | loot resourceLocationArgument | mine blockPosArgument ((mainhand | offhand | itemStackArgument))?)) | entity entityArgument itemSlotArgument (fish resourceLocationArgument blockPosArgument ((mainhand | offhand | itemStackArgument))? | kill entityArgument | loot resourceLocationArgument | mine blockPosArgument ((mainhand | offhand | itemStackArgument))? | integerArgument (fish resourceLocationArgument blockPosArgument ((mainhand | offhand | itemStackArgument))? | kill entityArgument | loot resourceLocationArgument | mine blockPosArgument ((mainhand | offhand | itemStackArgument))?))) | spawn vec3Argument (fish resourceLocationArgument blockPosArgument ((mainhand | offhand | itemStackArgument))? | kill entityArgument | loot resourceLocationArgument | mine blockPosArgument ((mainhand | offhand | itemStackArgument))?)) ;
+meRadical : meKey greedyStringArgument ;
+msgRadical : msgKey msgBody ;
+opRadical : opKey gameProfileArgument ;
+pardonRadical : pardonKey gameProfileArgument ;
+pardonIpRadical : pardonIpKey wordArgument ;
+particleRadical : particleKey particleArgument (vec3Argument (vec3Argument floatArgument integerArgument ((force (entityArgument)? | normal (entityArgument)?))?)?)? ;
+playsoundRadical : playsoundKey resourceLocationArgument (ambient entityArgument (vec3Argument (floatArgument (floatArgument (floatArgument)?)?)?)? | block entityArgument (vec3Argument (floatArgument (floatArgument (floatArgument)?)?)?)? | hostile entityArgument (vec3Argument (floatArgument (floatArgument (floatArgument)?)?)?)? | master entityArgument (vec3Argument (floatArgument (floatArgument (floatArgument)?)?)?)? | music entityArgument (vec3Argument (floatArgument (floatArgument (floatArgument)?)?)?)? | neutral entityArgument (vec3Argument (floatArgument (floatArgument (floatArgument)?)?)?)? | player entityArgument (vec3Argument (floatArgument (floatArgument (floatArgument)?)?)?)? | record entityArgument (vec3Argument (floatArgument (floatArgument (floatArgument)?)?)?)? | voice entityArgument (vec3Argument (floatArgument (floatArgument (floatArgument)?)?)?)? | weather entityArgument (vec3Argument (floatArgument (floatArgument (floatArgument)?)?)?)?) ;
+publishRadical : publishKey (integerArgument)? ;
+recipeRadical : recipeKey (give entityArgument (Star | resourceLocationArgument) | take entityArgument (Star | resourceLocationArgument)) ;
+reloadRadical : reloadKey ;
+replaceitemRadical : replaceitemKey (block blockPosArgument itemSlotArgument itemStackArgument (integerArgument)? | entity entityArgument itemSlotArgument itemStackArgument (integerArgument)?) ;
+saveAllRadical : saveAllKey (flush)? ;
+saveOffRadical : saveOffKey ;
+saveOnRadical : saveOnKey ;
+sayRadical : sayKey messageArgument ;
+scheduleRadical : scheduleKey (clear greedyStringArgument | function functionArgument timeArgument ((append | replace))?) ;
+scoreboardRadical : scoreboardKey (objectives (add wordArgument objectiveCriteriaArgument (componentArgument)? | list | modify objectiveArgument (displayName componentArgument | rendertype (hearts | integer)) | remove objectiveArgument | setdisplay scoreboardSlotArgument (objectiveArgument)?) | players (add scoreHolderArgument objectiveArgument integerArgument | enable scoreHolderArgument objectiveArgument | get scoreHolderArgument objectiveArgument | list (scoreHolderArgument)? | operation scoreHolderArgument objectiveArgument operationArgument scoreHolderArgument objectiveArgument | remove scoreHolderArgument objectiveArgument integerArgument | reset scoreHolderArgument (objectiveArgument)? | set scoreHolderArgument objectiveArgument integerArgument)) ;
+seedRadical : seedKey ;
+setblockRadical : setblockKey blockPosArgument blockStateArgument ((destroy | keep | replace))? ;
+setidletimeoutRadical : setidletimeoutKey integerArgument ;
+setworldspawnRadical : setworldspawnKey (blockPosArgument)? ;
+spawnpointRadical : spawnpointKey (entityArgument (blockPosArgument)?)? ;
+spectateRadical : spectateKey (entityArgument (entityArgument)?)? ;
+spreadplayersRadical : spreadplayersKey vec2Argument floatArgument floatArgument boolArgument entityArgument ;
+stopRadical : stopKey ;
+stopsoundRadical : stopsoundKey entityArgument ((Star resourceLocationArgument | ambient (resourceLocationArgument)? | block (resourceLocationArgument)? | hostile (resourceLocationArgument)? | master (resourceLocationArgument)? | music (resourceLocationArgument)? | neutral (resourceLocationArgument)? | player (resourceLocationArgument)? | record (resourceLocationArgument)? | voice (resourceLocationArgument)? | weather (resourceLocationArgument)?))? ;
+summonRadical : summonKey entitySummonArgument (vec3Argument (nbtCompoundTagArgument)?)? ;
+tagRadical : tagKey entityArgument (add wordArgument | list | remove wordArgument) ;
+teamRadical : teamKey (add wordArgument (componentArgument)? | empty teamArgument | join teamArgument (scoreHolderArgument)? | leave scoreHolderArgument | list (teamArgument)? | modify teamArgument (collisionRule (always | never | pushOtherTeams | pushOwnTeam) | color colorArgument | deathMessageVisibility (always | hideForOtherTeams | hideForOwnTeam | never) | displayNameCamel componentArgument | friendlyFire boolArgument | nametagVisibility (always | hideForOtherTeams | hideForOwnTeam | never) | prefix componentArgument | seeFriendlyInvisibles boolArgument | suffix componentArgument) | remove teamArgument) ;
+teammsgRadical : teammsgKey teammsgBody ;
+teleportRadical : teleportKey teleportBody ;
+tellrawRadical : tellrawKey entityArgument componentArgument ;
+timeRadical : timeKey (add timeArgument | query (day | daytime | gametime) | set (day | midnight | night | noon | timeArgument)) ;
+titleRadical : titleKey entityArgument (actionbar componentArgument | clear | reset | subtitle componentArgument | times integerArgument integerArgument integerArgument | title componentArgument) ;
+triggerRadical : triggerKey objectiveArgument ((add integerArgument | set integerArgument))? ;
+weatherRadical : weatherKey (clear (integerArgument)? | rain (integerArgument)? | thunder (integerArgument)?) ;
+whitelistRadical : whitelistKey (add gameProfileArgument | list | off | on | reload | remove gameProfileArgument) ;
+worldborderRadical : worldborderKey (add floatArgument (integerArgument)? | center vec2Argument | damage (amount floatArgument | buffer floatArgument) | get | set floatArgument (integerArgument)? | warning (distance integerArgument | time integerArgument)) ;
+executeOptions : (align swizzleArgument executeOptions | anchored entityAnchorArgument executeOptions | keywordAs entityArgument executeOptions | atLetter entityArgument executeOptions | facing (entity entityArgument entityAnchorArgument executeOptions | vec3Argument executeOptions) | keywordIf (block blockPosArgument blockPredicateArgument (executeOptions)? | blocks blockPosArgument blockPosArgument blockPosArgument (all (executeOptions)? | masked (executeOptions)?) | data (block blockPosArgument nbtPathArgument (executeOptions)? | entity entityArgument nbtPathArgument (executeOptions)? | storage resourceLocationArgument nbtPathArgument (executeOptions)?) | entity entityArgument (executeOptions)? | predicate resourceLocationArgument (executeOptions)? | score scoreHolderArgument objectiveArgument (LeftAngleBracket scoreHolderArgument objectiveArgument (executeOptions)? | LessThanOrEqualTo scoreHolderArgument objectiveArgument (executeOptions)? | Equal scoreHolderArgument objectiveArgument (executeOptions)? | RightAngleBracket scoreHolderArgument objectiveArgument (executeOptions)? | GreaterThanOrEqualTo scoreHolderArgument objectiveArgument (executeOptions)? | matches intRangeArgument (executeOptions)?)) | keywordIn dimensionArgument executeOptions | positioned (keywordAs entityArgument executeOptions | vec3Argument executeOptions) | rotated (keywordAs entityArgument executeOptions | rotationArgument executeOptions) | run commandLine | store (result (block blockPosArgument nbtPathArgument (keywordByte doubleArgument executeOptions | keywordDouble doubleArgument executeOptions | keywordFloat doubleArgument executeOptions | keywordInt doubleArgument executeOptions | keywordLong doubleArgument executeOptions | keywordShort doubleArgument executeOptions) | bossbar resourceLocationArgument (max executeOptions | value executeOptions) | entity entityArgument nbtPathArgument (keywordByte doubleArgument executeOptions | keywordDouble doubleArgument executeOptions | keywordFloat doubleArgument executeOptions | keywordInt doubleArgument executeOptions | keywordLong doubleArgument executeOptions | keywordShort doubleArgument executeOptions) | score scoreHolderArgument objectiveArgument executeOptions | storage resourceLocationArgument nbtPathArgument (keywordByte doubleArgument executeOptions | keywordDouble doubleArgument executeOptions | keywordFloat doubleArgument executeOptions | keywordInt doubleArgument executeOptions | keywordLong doubleArgument executeOptions | keywordShort doubleArgument executeOptions)) | success (block blockPosArgument nbtPathArgument (keywordByte doubleArgument executeOptions | keywordDouble doubleArgument executeOptions | keywordFloat doubleArgument executeOptions | keywordInt doubleArgument executeOptions | keywordLong doubleArgument executeOptions | keywordShort doubleArgument executeOptions) | bossbar resourceLocationArgument (max executeOptions | value executeOptions) | entity entityArgument nbtPathArgument (keywordByte doubleArgument executeOptions | keywordDouble doubleArgument executeOptions | keywordFloat doubleArgument executeOptions | keywordInt doubleArgument executeOptions | keywordLong doubleArgument executeOptions | keywordShort doubleArgument executeOptions) | score scoreHolderArgument objectiveArgument executeOptions | storage resourceLocationArgument nbtPathArgument (keywordByte doubleArgument executeOptions | keywordDouble doubleArgument executeOptions | keywordFloat doubleArgument executeOptions | keywordInt doubleArgument executeOptions | keywordLong doubleArgument executeOptions | keywordShort doubleArgument executeOptions))) | unless (block blockPosArgument blockPredicateArgument (executeOptions)? | blocks blockPosArgument blockPosArgument blockPosArgument (all (executeOptions)? | masked (executeOptions)?) | data (block blockPosArgument nbtPathArgument (executeOptions)? | entity entityArgument nbtPathArgument (executeOptions)? | storage resourceLocationArgument nbtPathArgument (executeOptions)?) | entity entityArgument (executeOptions)? | predicate resourceLocationArgument (executeOptions)? | score scoreHolderArgument objectiveArgument (LeftAngleBracket scoreHolderArgument objectiveArgument (executeOptions)? | LessThanOrEqualTo scoreHolderArgument objectiveArgument (executeOptions)? | Equal scoreHolderArgument objectiveArgument (executeOptions)? | RightAngleBracket scoreHolderArgument objectiveArgument (executeOptions)? | GreaterThanOrEqualTo scoreHolderArgument objectiveArgument (executeOptions)? | matches intRangeArgument (executeOptions)?))) ;
+experienceBody : (add entityArgument integerArgument ((levels | points))? | query entityArgument (levels | points) | set entityArgument integerArgument ((levels | points))?) ;
+msgBody : entityArgument messageArgument ;
+teammsgBody : messageArgument ;
+teleportBody : (entityArgument | vec3Argument | entityArgument (entityArgument | vec3Argument ((facing (entity entityArgument (entityAnchorArgument)? | vec3Argument) | rotationArgument))?)) ;
+tellRadical : tellKey msgBody ;
+tmRadical : tmKey teammsgBody ;
+tpRadical : tpKey teleportBody ;
+wRadical : wKey msgBody ;
+xpRadical : xpKey experienceBody ;

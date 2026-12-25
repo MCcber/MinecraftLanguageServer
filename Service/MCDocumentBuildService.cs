@@ -19,9 +19,11 @@ namespace MinecraftLanguageServer.Service
             DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
             // 如果 DTO 属性名和 JSON 大小写不一致，也顺便放行
             PropertyNameCaseInsensitive = true,
-            //写入时格式化
-            WriteIndented = true
+            // 紧凑输出：缩进会让体积翻倍，白白增加序列化和管道传输的开销
+            WriteIndented = false
         };
+        // 同时在解析的文档数上限：再多只会排队抢 CPU，内存反而翻倍
+        private static readonly SemaphoreSlim RequestSlots = new(Math.Clamp(Environment.ProcessorCount, 4, 8));
         private Task ReciveTask;
         #endregion
 
@@ -69,7 +71,11 @@ namespace MinecraftLanguageServer.Service
                 {
                     try
                     {
-                        await HandleRequest(connection);
+                        await HandleConnection(connection);
+                    }
+                    catch (EndOfStreamException)
+                    {
+                        // 客户端中途断开：不是错误，安静收尾
                     }
                     catch (Exception error)
                     {
@@ -83,38 +89,84 @@ namespace MinecraftLanguageServer.Service
             }
         }
 
-        private async Task HandleRequest(NamedPipeServerStream stream)
+        /// <summary>
+        /// 一条连接可以连续承载多个请求：连接池复用同一根管道，省掉每个文档重新建连的开销。
+        /// 客户端断开（读到 EOF）即结束本连接的处理任务。
+        /// </summary>
+        private async Task HandleConnection(NamedPipeServerStream stream)
         {
-            // 客户端中途死掉时不能把这条连接永远占着
-            using CancellationTokenSource timeout = new(TimeSpan.FromSeconds(30));
             byte[] lengthBuf = new byte[4];
-            await stream.ReadExactlyAsync(lengthBuf, timeout.Token);
-            int pathLength = BitConverter.ToInt32(lengthBuf, 0);
-            if (pathLength <= 0 || pathLength > 64 * 1024 * 1024)
+            while (true)
             {
-                throw new InvalidDataException("帧长度非法：" + pathLength);
+                // 空闲等待下一帧不设超时：连接池会长期占着连接。客户端进程退出时这里读到 EOF，安静结束
+                int read = await stream.ReadAsync(lengthBuf.AsMemory(0, 4));
+                if (read == 0)
+                {
+                    return;
+                }
+
+                // 收到请求后用一个覆盖读完、解析、回写的单请求预算，防止半截帧/卡死的请求把连接永远占住
+                using CancellationTokenSource timeout = new(TimeSpan.FromSeconds(60));
+                while (read < 4)
+                {
+                    int next = await stream.ReadAsync(lengthBuf.AsMemory(read, 4 - read), timeout.Token);
+                    if (next == 0)
+                    {
+                        throw new EndOfStreamException("帧头不完整连接就断开了");
+                    }
+                    read += next;
+                }
+
+                int pathLength = BitConverter.ToInt32(lengthBuf, 0);
+                if (pathLength <= 0 || pathLength > 64 * 1024 * 1024)
+                {
+                    throw new InvalidDataException("帧长度非法：" + pathLength);
+                }
+
+                byte[] pathBuf = new byte[pathLength];
+                await stream.ReadExactlyAsync(pathBuf, timeout.Token);
+                string contentData = Encoding.UTF8.GetString(pathBuf).TrimEnd('\0');
+
+                // 帧最前面可选一行模式前缀："index\n" 只要类型索引；不带前缀的旧客户端按完整模式处理
+                bool indexOnly = false;
+                int newline = contentData.IndexOf('\n');
+                int plus = contentData.IndexOf('+');
+                if (newline > 0 && (plus < 0 || newline < plus))
+                {
+                    indexOnly = contentData.AsSpan(0, newline).SequenceEqual("index");
+                    contentData = contentData.Substring(newline + 1);
+                }
+
+                // 只按第一个 '+' 切：文档内容里可能带 '+'，Split('+') 会把后面的段吞掉
+                int split = contentData.IndexOf('+');
+                if (split <= 0)
+                {
+                    throw new InvalidDataException("帧格式应为 <文档路径>+<文件或内容>");
+                }
+
+                string basePath = contentData.Substring(0, split);
+                string filePath = contentData.Substring(split + 1);
+                bool isFile = File.Exists(filePath);
+                string content = isFile ? File.ReadAllText(filePath) : filePath;
+
+                string json;
+                await RequestSlots.WaitAsync(timeout.Token);
+                try
+                {
+                    json = Service(content, basePath, isFile ? filePath : "", indexOnly);
+                }
+                finally
+                {
+                    RequestSlots.Release();
+                }
+
+                byte[] jsonBytes = Encoding.UTF8.GetBytes(json);
+                byte[] lengthBytes = BitConverter.GetBytes(jsonBytes.Length);
+                await stream.WriteAsync(lengthBytes, timeout.Token);
+                await stream.WriteAsync(jsonBytes, timeout.Token);
+                // 写完必须 Flush，否则响应可能留在缓冲区里，客户端只能等到超时
+                await stream.FlushAsync(timeout.Token);
             }
-
-            byte[] pathBuf = new byte[pathLength];
-            await stream.ReadExactlyAsync(pathBuf, timeout.Token);
-            string contentData = Encoding.UTF8.GetString(pathBuf).TrimEnd('\0');
-            // 只按第一个 '+' 切：文档内容里可能带 '+'，Split('+') 会把后面的段吞掉
-            int split = contentData.IndexOf('+');
-            if (split <= 0)
-            {
-                throw new InvalidDataException("帧格式应为 <文档路径>+<文件或内容>");
-            }
-
-            string basePath = contentData.Substring(0, split);
-            string filePath = contentData.Substring(split + 1);
-            bool isFile = File.Exists(filePath);
-            string content = isFile ? File.ReadAllText(filePath) : filePath;
-            string json = await Service(content, basePath, isFile ? filePath : "");
-
-            byte[] jsonBytes = Encoding.UTF8.GetBytes(json);
-            byte[] lengthBytes = BitConverter.GetBytes(jsonBytes.Length);
-            await stream.WriteAsync(lengthBytes, timeout.Token);
-            await stream.WriteAsync(jsonBytes, timeout.Token);
         }
 
         /// <summary>
@@ -153,7 +205,7 @@ namespace MinecraftLanguageServer.Service
             }
         }
 
-        private async Task<string> Service(string fileData,string basePath,string filePath = "")
+        private string Service(string fileData, string basePath, string filePath = "", bool indexOnly = false)
         {
             AntlrInputStream mcdocInputStream = new(fileData);
             mcdocLexer? mcdocLexer = new(mcdocInputStream);
@@ -170,49 +222,53 @@ namespace MinecraftLanguageServer.Service
             var visitor = new MCDocumentMetaVisitor();
             List<MetaType> metaTypes = (List<MetaType>)visitor.Visit(context);
             List<MetaTypeEditorFieldDTO> metaTypeEditorList = [];
-            //去重只在本次请求内生效：同一个文档可能被反复请求（客户端重启、重载），跨请求去重会让后续请求返回空文档
-            HashSet<string> processedKeys = [];
-            for (int i = 0; i < metaTypes.Count; i++)
-            {
-                string name = "";
-                if(!string.IsNullOrEmpty(metaTypes[i].Name) && metaTypes[i].Name?.Length > 0)
-                {
-                    name = metaTypes[i].Name!;
-                }
-                else if (!string.IsNullOrWhiteSpace(metaTypes[i].MetaTypeName) && metaTypes[i].MetaTypeName?.Length > 0)
-                {
-                    name = metaTypes[i].MetaTypeName!;
-                }
-
-                if (!processedKeys.Add(basePath + "::" + name))
-                {
-                    continue;
-                }
-
-                MetaTypeEditorFieldDTO? result = TryBuildDTO(metaTypes[i], name);
-                if (result is null)
-                {
-                    continue;
-                }
-                metaTypeEditorList.Add(result);
-            }
             //字段里内联声明的具名结构体也随文档返回：它们能被文档内的 use 引用到，客户端需要能寻址
             Dictionary<string, MetaType> namedStructMap = CollectNamedStructs(metaTypes);
-            foreach (var namedStruct in namedStructMap)
+            // index 模式只需要类型索引（UsePathList + TypeDefList），跳过整套 UI 模板 DTO 构建
+            if (!indexOnly)
             {
-                if (!processedKeys.Add($"{basePath}::{namedStruct.Key}"))
+                //去重只在本次请求内生效：同一个文档可能被反复请求（客户端重启、重载），跨请求去重会让后续请求返回空文档
+                HashSet<string> processedKeys = [];
+                for (int i = 0; i < metaTypes.Count; i++)
                 {
-                    continue;
+                    string name = "";
+                    if (!string.IsNullOrEmpty(metaTypes[i].Name) && metaTypes[i].Name?.Length > 0)
+                    {
+                        name = metaTypes[i].Name!;
+                    }
+                    else if (!string.IsNullOrWhiteSpace(metaTypes[i].MetaTypeName) && metaTypes[i].MetaTypeName?.Length > 0)
+                    {
+                        name = metaTypes[i].MetaTypeName!;
+                    }
+
+                    if (!processedKeys.Add(basePath + "::" + name))
+                    {
+                        continue;
+                    }
+
+                    MetaTypeEditorFieldDTO? result = TryBuildDTO(metaTypes[i], name);
+                    if (result is null)
+                    {
+                        continue;
+                    }
+                    metaTypeEditorList.Add(result);
                 }
-                MetaTypeEditorFieldDTO? namedStructDTO = TryBuildDTO(namedStruct.Value, namedStruct.Key);
-                if (namedStructDTO is null)
+                foreach (var namedStruct in namedStructMap)
                 {
-                    continue;
+                    if (!processedKeys.Add($"{basePath}::{namedStruct.Key}"))
+                    {
+                        continue;
+                    }
+                    MetaTypeEditorFieldDTO? namedStructDTO = TryBuildDTO(namedStruct.Value, namedStruct.Key);
+                    if (namedStructDTO is null)
+                    {
+                        continue;
+                    }
+                    //声明所在字段的版本门控属于那个字段，不属于类型本身；否则别处引用该类型会被误判为不可见
+                    namedStructDTO.FeatureMap?.Remove("since");
+                    namedStructDTO.FeatureMap?.Remove("until");
+                    metaTypeEditorList.Add(namedStructDTO);
                 }
-                //声明所在字段的版本门控属于那个字段，不属于类型本身；否则别处引用该类型会被误判为不可见
-                namedStructDTO.FeatureMap?.Remove("since");
-                namedStructDTO.FeatureMap?.Remove("until");
-                metaTypeEditorList.Add(namedStructDTO);
             }
 
             MCDocumentFile mcDocumentFile = new()

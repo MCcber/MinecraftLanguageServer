@@ -31,95 +31,595 @@ using IToken = Antlr4.Runtime.IToken;
 [System.CLSCompliant(false)]
 public interface IMCCommandParserListener : IParseTreeListener {
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.atChar"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.commands"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterAtChar([NotNull] MCCommandParser.AtCharContext context);
+	void EnterCommands([NotNull] MCCommandParser.CommandsContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.atChar"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.commands"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitAtChar([NotNull] MCCommandParser.AtCharContext context);
+	void ExitCommands([NotNull] MCCommandParser.CommandsContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.atLetter"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.commandLine"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterAtLetter([NotNull] MCCommandParser.AtLetterContext context);
+	void EnterCommandLine([NotNull] MCCommandParser.CommandLineContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.atLetter"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.commandLine"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitAtLetter([NotNull] MCCommandParser.AtLetterContext context);
+	void ExitCommandLine([NotNull] MCCommandParser.CommandLineContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.exclamationMark"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.advancement"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterExclamationMark([NotNull] MCCommandParser.ExclamationMarkContext context);
+	void EnterAdvancement([NotNull] MCCommandParser.AdvancementContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.exclamationMark"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.advancement"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitExclamationMark([NotNull] MCCommandParser.ExclamationMarkContext context);
+	void ExitAdvancement([NotNull] MCCommandParser.AdvancementContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.leftSquareBracket"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.grant"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterLeftSquareBracket([NotNull] MCCommandParser.LeftSquareBracketContext context);
+	void EnterGrant([NotNull] MCCommandParser.GrantContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.leftSquareBracket"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.grant"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitLeftSquareBracket([NotNull] MCCommandParser.LeftSquareBracketContext context);
+	void ExitGrant([NotNull] MCCommandParser.GrantContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.rightSquareBracket"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.everything"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterRightSquareBracket([NotNull] MCCommandParser.RightSquareBracketContext context);
+	void EnterEverything([NotNull] MCCommandParser.EverythingContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.rightSquareBracket"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.everything"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitRightSquareBracket([NotNull] MCCommandParser.RightSquareBracketContext context);
+	void ExitEverything([NotNull] MCCommandParser.EverythingContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.leftCurlyBracket"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.from"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterLeftCurlyBracket([NotNull] MCCommandParser.LeftCurlyBracketContext context);
+	void EnterFrom([NotNull] MCCommandParser.FromContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.leftCurlyBracket"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.from"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitLeftCurlyBracket([NotNull] MCCommandParser.LeftCurlyBracketContext context);
+	void ExitFrom([NotNull] MCCommandParser.FromContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.rightCurlyBracket"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.only"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterRightCurlyBracket([NotNull] MCCommandParser.RightCurlyBracketContext context);
+	void EnterOnly([NotNull] MCCommandParser.OnlyContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.rightCurlyBracket"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.only"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitRightCurlyBracket([NotNull] MCCommandParser.RightCurlyBracketContext context);
+	void ExitOnly([NotNull] MCCommandParser.OnlyContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.dimensionId"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.through"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterDimensionId([NotNull] MCCommandParser.DimensionIdContext context);
+	void EnterThrough([NotNull] MCCommandParser.ThroughContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.dimensionId"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.through"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitDimensionId([NotNull] MCCommandParser.DimensionIdContext context);
+	void ExitThrough([NotNull] MCCommandParser.ThroughContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.mobAttribute"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.until"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterMobAttribute([NotNull] MCCommandParser.MobAttributeContext context);
+	void EnterUntil([NotNull] MCCommandParser.UntilContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.mobAttribute"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.until"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitMobAttribute([NotNull] MCCommandParser.MobAttributeContext context);
+	void ExitUntil([NotNull] MCCommandParser.UntilContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.revoke"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRevoke([NotNull] MCCommandParser.RevokeContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.revoke"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRevoke([NotNull] MCCommandParser.RevokeContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.attribute"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterAttribute([NotNull] MCCommandParser.AttributeContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.attribute"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitAttribute([NotNull] MCCommandParser.AttributeContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.keywordBase"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterKeywordBase([NotNull] MCCommandParser.KeywordBaseContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.keywordBase"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitKeywordBase([NotNull] MCCommandParser.KeywordBaseContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.get"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterGet([NotNull] MCCommandParser.GetContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.get"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitGet([NotNull] MCCommandParser.GetContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.reset"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterReset([NotNull] MCCommandParser.ResetContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.reset"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitReset([NotNull] MCCommandParser.ResetContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.set"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSet([NotNull] MCCommandParser.SetContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.set"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSet([NotNull] MCCommandParser.SetContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.modifier"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterModifier([NotNull] MCCommandParser.ModifierContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.modifier"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitModifier([NotNull] MCCommandParser.ModifierContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.add"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterAdd([NotNull] MCCommandParser.AddContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.add"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitAdd([NotNull] MCCommandParser.AddContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.add_multiplied_base"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterAdd_multiplied_base([NotNull] MCCommandParser.Add_multiplied_baseContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.add_multiplied_base"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitAdd_multiplied_base([NotNull] MCCommandParser.Add_multiplied_baseContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.add_multiplied_total"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterAdd_multiplied_total([NotNull] MCCommandParser.Add_multiplied_totalContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.add_multiplied_total"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitAdd_multiplied_total([NotNull] MCCommandParser.Add_multiplied_totalContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.add_value"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterAdd_value([NotNull] MCCommandParser.Add_valueContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.add_value"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitAdd_value([NotNull] MCCommandParser.Add_valueContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.remove"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRemove([NotNull] MCCommandParser.RemoveContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.remove"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRemove([NotNull] MCCommandParser.RemoveContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.value"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterValue([NotNull] MCCommandParser.ValueContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.value"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitValue([NotNull] MCCommandParser.ValueContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.ban"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterBan([NotNull] MCCommandParser.BanContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.ban"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitBan([NotNull] MCCommandParser.BanContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.banIp"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterBanIp([NotNull] MCCommandParser.BanIpContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.banIp"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitBanIp([NotNull] MCCommandParser.BanIpContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.banlist"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterBanlist([NotNull] MCCommandParser.BanlistContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.banlist"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitBanlist([NotNull] MCCommandParser.BanlistContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.ips"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterIps([NotNull] MCCommandParser.IpsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.ips"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitIps([NotNull] MCCommandParser.IpsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.players"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPlayers([NotNull] MCCommandParser.PlayersContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.players"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPlayers([NotNull] MCCommandParser.PlayersContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.bossbar"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterBossbar([NotNull] MCCommandParser.BossbarContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.bossbar"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitBossbar([NotNull] MCCommandParser.BossbarContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.max"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMax([NotNull] MCCommandParser.MaxContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.max"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMax([NotNull] MCCommandParser.MaxContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.visible"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterVisible([NotNull] MCCommandParser.VisibleContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.visible"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitVisible([NotNull] MCCommandParser.VisibleContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.list"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterList([NotNull] MCCommandParser.ListContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.list"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitList([NotNull] MCCommandParser.ListContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.color"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterColor([NotNull] MCCommandParser.ColorContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.color"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitColor([NotNull] MCCommandParser.ColorContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.blue"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterBlue([NotNull] MCCommandParser.BlueContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.blue"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitBlue([NotNull] MCCommandParser.BlueContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.green"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterGreen([NotNull] MCCommandParser.GreenContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.green"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitGreen([NotNull] MCCommandParser.GreenContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.pink"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPink([NotNull] MCCommandParser.PinkContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.pink"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPink([NotNull] MCCommandParser.PinkContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.purple"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPurple([NotNull] MCCommandParser.PurpleContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.purple"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPurple([NotNull] MCCommandParser.PurpleContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.red"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRed([NotNull] MCCommandParser.RedContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.red"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRed([NotNull] MCCommandParser.RedContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.white"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterWhite([NotNull] MCCommandParser.WhiteContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.white"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitWhite([NotNull] MCCommandParser.WhiteContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.yellow"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterYellow([NotNull] MCCommandParser.YellowContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.yellow"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitYellow([NotNull] MCCommandParser.YellowContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.name"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterName([NotNull] MCCommandParser.NameContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.name"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitName([NotNull] MCCommandParser.NameContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.style"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterStyle([NotNull] MCCommandParser.StyleContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.style"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitStyle([NotNull] MCCommandParser.StyleContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.notched_10"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterNotched_10([NotNull] MCCommandParser.Notched_10Context context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.notched_10"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitNotched_10([NotNull] MCCommandParser.Notched_10Context context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.notched_12"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterNotched_12([NotNull] MCCommandParser.Notched_12Context context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.notched_12"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitNotched_12([NotNull] MCCommandParser.Notched_12Context context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.notched_20"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterNotched_20([NotNull] MCCommandParser.Notched_20Context context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.notched_20"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitNotched_20([NotNull] MCCommandParser.Notched_20Context context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.notched_6"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterNotched_6([NotNull] MCCommandParser.Notched_6Context context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.notched_6"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitNotched_6([NotNull] MCCommandParser.Notched_6Context context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.progress"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterProgress([NotNull] MCCommandParser.ProgressContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.progress"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitProgress([NotNull] MCCommandParser.ProgressContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.clear"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterClear([NotNull] MCCommandParser.ClearContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.clear"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitClear([NotNull] MCCommandParser.ClearContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.clone"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterClone([NotNull] MCCommandParser.CloneContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.clone"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitClone([NotNull] MCCommandParser.CloneContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.filtered"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterFiltered([NotNull] MCCommandParser.FilteredContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.filtered"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitFiltered([NotNull] MCCommandParser.FilteredContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.force"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterForce([NotNull] MCCommandParser.ForceContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.force"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitForce([NotNull] MCCommandParser.ForceContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.move"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMove([NotNull] MCCommandParser.MoveContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.move"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMove([NotNull] MCCommandParser.MoveContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.normal"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterNormal([NotNull] MCCommandParser.NormalContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.normal"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitNormal([NotNull] MCCommandParser.NormalContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.masked"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMasked([NotNull] MCCommandParser.MaskedContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.masked"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMasked([NotNull] MCCommandParser.MaskedContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.replace"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterReplace([NotNull] MCCommandParser.ReplaceContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.replace"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitReplace([NotNull] MCCommandParser.ReplaceContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.strict"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterStrict([NotNull] MCCommandParser.StrictContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.strict"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitStrict([NotNull] MCCommandParser.StrictContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.to"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTo([NotNull] MCCommandParser.ToContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.to"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTo([NotNull] MCCommandParser.ToContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.compute"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterCompute([NotNull] MCCommandParser.ComputeContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.compute"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitCompute([NotNull] MCCommandParser.ComputeContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.block"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterBlock([NotNull] MCCommandParser.BlockContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.block"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitBlock([NotNull] MCCommandParser.BlockContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.keywordFloat"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterKeywordFloat([NotNull] MCCommandParser.KeywordFloatContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.keywordFloat"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitKeywordFloat([NotNull] MCCommandParser.KeywordFloatContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.integer"/>.
 	/// </summary>
@@ -131,585 +631,3695 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitInteger([NotNull] MCCommandParser.IntegerContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.intInterval"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.keywordDefault"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterIntInterval([NotNull] MCCommandParser.IntIntervalContext context);
+	void EnterKeywordDefault([NotNull] MCCommandParser.KeywordDefaultContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.intInterval"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.keywordDefault"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitIntInterval([NotNull] MCCommandParser.IntIntervalContext context);
+	void ExitKeywordDefault([NotNull] MCCommandParser.KeywordDefaultContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.double"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.entity"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterDouble([NotNull] MCCommandParser.DoubleContext context);
+	void EnterEntity([NotNull] MCCommandParser.EntityContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.double"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.entity"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitDouble([NotNull] MCCommandParser.DoubleContext context);
+	void ExitEntity([NotNull] MCCommandParser.EntityContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.axeValue"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.damage"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterAxeValue([NotNull] MCCommandParser.AxeValueContext context);
+	void EnterDamage([NotNull] MCCommandParser.DamageContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.axeValue"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.damage"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitAxeValue([NotNull] MCCommandParser.AxeValueContext context);
+	void ExitDamage([NotNull] MCCommandParser.DamageContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.gameTimeValue"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.atLetter"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterGameTimeValue([NotNull] MCCommandParser.GameTimeValueContext context);
+	void EnterAtLetter([NotNull] MCCommandParser.AtLetterContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.gameTimeValue"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.atLetter"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitGameTimeValue([NotNull] MCCommandParser.GameTimeValueContext context);
+	void ExitAtLetter([NotNull] MCCommandParser.AtLetterContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.biomeId"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.by"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterBiomeId([NotNull] MCCommandParser.BiomeIdContext context);
+	void EnterBy([NotNull] MCCommandParser.ByContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.biomeId"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.by"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitBiomeId([NotNull] MCCommandParser.BiomeIdContext context);
+	void ExitBy([NotNull] MCCommandParser.ByContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.bool"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.data"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterBool([NotNull] MCCommandParser.BoolContext context);
+	void EnterData([NotNull] MCCommandParser.DataContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.bool"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.data"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitBool([NotNull] MCCommandParser.BoolContext context);
+	void ExitData([NotNull] MCCommandParser.DataContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.stringValue"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.storage"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterStringValue([NotNull] MCCommandParser.StringValueContext context);
+	void EnterStorage([NotNull] MCCommandParser.StorageContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.stringValue"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.storage"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitStringValue([NotNull] MCCommandParser.StringValueContext context);
+	void ExitStorage([NotNull] MCCommandParser.StorageContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.jsonComponent"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.merge"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterJsonComponent([NotNull] MCCommandParser.JsonComponentContext context);
+	void EnterMerge([NotNull] MCCommandParser.MergeContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.jsonComponent"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.merge"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitJsonComponent([NotNull] MCCommandParser.JsonComponentContext context);
+	void ExitMerge([NotNull] MCCommandParser.MergeContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.uuid"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.modify"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterUuid([NotNull] MCCommandParser.UuidContext context);
+	void EnterModify([NotNull] MCCommandParser.ModifyContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.uuid"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.modify"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitUuid([NotNull] MCCommandParser.UuidContext context);
+	void ExitModify([NotNull] MCCommandParser.ModifyContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.jobject"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.append"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterJobject([NotNull] MCCommandParser.JobjectContext context);
+	void EnterAppend([NotNull] MCCommandParser.AppendContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.jobject"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.append"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitJobject([NotNull] MCCommandParser.JobjectContext context);
+	void ExitAppend([NotNull] MCCommandParser.AppendContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.jarray"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.keywordString"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterJarray([NotNull] MCCommandParser.JarrayContext context);
+	void EnterKeywordString([NotNull] MCCommandParser.KeywordStringContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.jarray"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.keywordString"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitJarray([NotNull] MCCommandParser.JarrayContext context);
+	void ExitKeywordString([NotNull] MCCommandParser.KeywordStringContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.jkey"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.insert"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterJkey([NotNull] MCCommandParser.JkeyContext context);
+	void EnterInsert([NotNull] MCCommandParser.InsertContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.jkey"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.insert"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitJkey([NotNull] MCCommandParser.JkeyContext context);
+	void ExitInsert([NotNull] MCCommandParser.InsertContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.jpair"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.prepend"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterJpair([NotNull] MCCommandParser.JpairContext context);
+	void EnterPrepend([NotNull] MCCommandParser.PrependContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.jpair"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.prepend"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitJpair([NotNull] MCCommandParser.JpairContext context);
+	void ExitPrepend([NotNull] MCCommandParser.PrependContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.sNbt"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.datapack"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterSNbt([NotNull] MCCommandParser.SNbtContext context);
+	void EnterDatapack([NotNull] MCCommandParser.DatapackContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.sNbt"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.datapack"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitSNbt([NotNull] MCCommandParser.SNbtContext context);
+	void ExitDatapack([NotNull] MCCommandParser.DatapackContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.jDouble"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.create"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterJDouble([NotNull] MCCommandParser.JDoubleContext context);
+	void EnterCreate([NotNull] MCCommandParser.CreateContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.jDouble"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.create"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitJDouble([NotNull] MCCommandParser.JDoubleContext context);
+	void ExitCreate([NotNull] MCCommandParser.CreateContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.jFloat"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.disable"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterJFloat([NotNull] MCCommandParser.JFloatContext context);
+	void EnterDisable([NotNull] MCCommandParser.DisableContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.jFloat"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.disable"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitJFloat([NotNull] MCCommandParser.JFloatContext context);
+	void ExitDisable([NotNull] MCCommandParser.DisableContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.jvalue"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.enable"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterJvalue([NotNull] MCCommandParser.JvalueContext context);
+	void EnterEnable([NotNull] MCCommandParser.EnableContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.jvalue"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.enable"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitJvalue([NotNull] MCCommandParser.JvalueContext context);
+	void ExitEnable([NotNull] MCCommandParser.EnableContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.nbtPathItem"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.after"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterNbtPathItem([NotNull] MCCommandParser.NbtPathItemContext context);
+	void EnterAfter([NotNull] MCCommandParser.AfterContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.nbtPathItem"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.after"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitNbtPathItem([NotNull] MCCommandParser.NbtPathItemContext context);
+	void ExitAfter([NotNull] MCCommandParser.AfterContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.nbtObject"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.before"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterNbtObject([NotNull] MCCommandParser.NbtObjectContext context);
+	void EnterBefore([NotNull] MCCommandParser.BeforeContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.nbtObject"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.before"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitNbtObject([NotNull] MCCommandParser.NbtObjectContext context);
+	void ExitBefore([NotNull] MCCommandParser.BeforeContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.nbtArray"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.first"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterNbtArray([NotNull] MCCommandParser.NbtArrayContext context);
+	void EnterFirst([NotNull] MCCommandParser.FirstContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.nbtArray"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.first"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitNbtArray([NotNull] MCCommandParser.NbtArrayContext context);
+	void ExitFirst([NotNull] MCCommandParser.FirstContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.nbtPair"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.last"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterNbtPair([NotNull] MCCommandParser.NbtPairContext context);
+	void EnterLast([NotNull] MCCommandParser.LastContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.nbtPair"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.last"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitNbtPair([NotNull] MCCommandParser.NbtPairContext context);
+	void ExitLast([NotNull] MCCommandParser.LastContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.nbtValue"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.available"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterNbtValue([NotNull] MCCommandParser.NbtValueContext context);
+	void EnterAvailable([NotNull] MCCommandParser.AvailableContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.nbtValue"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.available"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitNbtValue([NotNull] MCCommandParser.NbtValueContext context);
+	void ExitAvailable([NotNull] MCCommandParser.AvailableContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.nbtPath"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.enabled"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterNbtPath([NotNull] MCCommandParser.NbtPathContext context);
+	void EnterEnabled([NotNull] MCCommandParser.EnabledContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.nbtPath"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.enabled"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitNbtPath([NotNull] MCCommandParser.NbtPathContext context);
+	void ExitEnabled([NotNull] MCCommandParser.EnabledContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.dataType"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.debug"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterDataType([NotNull] MCCommandParser.DataTypeContext context);
+	void EnterDebug([NotNull] MCCommandParser.DebugContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.dataType"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.debug"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitDataType([NotNull] MCCommandParser.DataTypeContext context);
+	void ExitDebug([NotNull] MCCommandParser.DebugContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.itemId"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.function"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterItemId([NotNull] MCCommandParser.ItemIdContext context);
+	void EnterFunction([NotNull] MCCommandParser.FunctionContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.itemId"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.function"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitItemId([NotNull] MCCommandParser.ItemIdContext context);
+	void ExitFunction([NotNull] MCCommandParser.FunctionContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.blockState"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.start"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterBlockState([NotNull] MCCommandParser.BlockStateContext context);
+	void EnterStart([NotNull] MCCommandParser.StartContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.blockState"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.start"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitBlockState([NotNull] MCCommandParser.BlockStateContext context);
+	void ExitStart([NotNull] MCCommandParser.StartContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.blockID"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.stop"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterBlockID([NotNull] MCCommandParser.BlockIDContext context);
+	void EnterStop([NotNull] MCCommandParser.StopContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.blockID"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.stop"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitBlockID([NotNull] MCCommandParser.BlockIDContext context);
+	void ExitStop([NotNull] MCCommandParser.StopContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.blockNBT"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.defaultgamemode"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterBlockNBT([NotNull] MCCommandParser.BlockNBTContext context);
+	void EnterDefaultgamemode([NotNull] MCCommandParser.DefaultgamemodeContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.blockNBT"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.defaultgamemode"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitBlockNBT([NotNull] MCCommandParser.BlockNBTContext context);
+	void ExitDefaultgamemode([NotNull] MCCommandParser.DefaultgamemodeContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.entityNBT"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.deop"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterEntityNBT([NotNull] MCCommandParser.EntityNBTContext context);
+	void EnterDeop([NotNull] MCCommandParser.DeopContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.entityNBT"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.deop"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitEntityNBT([NotNull] MCCommandParser.EntityNBTContext context);
+	void ExitDeop([NotNull] MCCommandParser.DeopContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.targetObjective"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.dialog"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterTargetObjective([NotNull] MCCommandParser.TargetObjectiveContext context);
+	void EnterDialog([NotNull] MCCommandParser.DialogContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.targetObjective"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.dialog"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitTargetObjective([NotNull] MCCommandParser.TargetObjectiveContext context);
+	void ExitDialog([NotNull] MCCommandParser.DialogContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.storageId"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.show"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterStorageId([NotNull] MCCommandParser.StorageIdContext context);
+	void EnterShow([NotNull] MCCommandParser.ShowContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.storageId"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.show"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitStorageId([NotNull] MCCommandParser.StorageIdContext context);
+	void ExitShow([NotNull] MCCommandParser.ShowContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.storageIdString"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.difficulty"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterStorageIdString([NotNull] MCCommandParser.StorageIdStringContext context);
+	void EnterDifficulty([NotNull] MCCommandParser.DifficultyContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.storageIdString"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.difficulty"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitStorageIdString([NotNull] MCCommandParser.StorageIdStringContext context);
+	void ExitDifficulty([NotNull] MCCommandParser.DifficultyContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.coordinateX"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.easy"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterCoordinateX([NotNull] MCCommandParser.CoordinateXContext context);
+	void EnterEasy([NotNull] MCCommandParser.EasyContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.coordinateX"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.easy"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitCoordinateX([NotNull] MCCommandParser.CoordinateXContext context);
+	void ExitEasy([NotNull] MCCommandParser.EasyContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.coordinateY"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.hard"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterCoordinateY([NotNull] MCCommandParser.CoordinateYContext context);
+	void EnterHard([NotNull] MCCommandParser.HardContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.coordinateY"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.hard"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitCoordinateY([NotNull] MCCommandParser.CoordinateYContext context);
+	void ExitHard([NotNull] MCCommandParser.HardContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.coordinateZ"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.peaceful"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterCoordinateZ([NotNull] MCCommandParser.CoordinateZContext context);
+	void EnterPeaceful([NotNull] MCCommandParser.PeacefulContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.coordinateZ"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.peaceful"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitCoordinateZ([NotNull] MCCommandParser.CoordinateZContext context);
+	void ExitPeaceful([NotNull] MCCommandParser.PeacefulContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.pos3D"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.effect"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterPos3D([NotNull] MCCommandParser.Pos3DContext context);
+	void EnterEffect([NotNull] MCCommandParser.EffectContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.pos3D"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.effect"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitPos3D([NotNull] MCCommandParser.Pos3DContext context);
+	void ExitEffect([NotNull] MCCommandParser.EffectContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.pos2D"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.give"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterPos2D([NotNull] MCCommandParser.Pos2DContext context);
+	void EnterGive([NotNull] MCCommandParser.GiveContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.pos2D"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.give"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitPos2D([NotNull] MCCommandParser.Pos2DContext context);
+	void ExitGive([NotNull] MCCommandParser.GiveContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.gamemodeValue"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.infinite"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterGamemodeValue([NotNull] MCCommandParser.GamemodeValueContext context);
+	void EnterInfinite([NotNull] MCCommandParser.InfiniteContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.gamemodeValue"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.infinite"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitGamemodeValue([NotNull] MCCommandParser.GamemodeValueContext context);
+	void ExitInfinite([NotNull] MCCommandParser.InfiniteContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.sortValue"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.enchant"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterSortValue([NotNull] MCCommandParser.SortValueContext context);
+	void EnterEnchant([NotNull] MCCommandParser.EnchantContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.sortValue"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.enchant"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitSortValue([NotNull] MCCommandParser.SortValueContext context);
+	void ExitEnchant([NotNull] MCCommandParser.EnchantContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.identifier"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.execute"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterIdentifier([NotNull] MCCommandParser.IdentifierContext context);
+	void EnterExecute([NotNull] MCCommandParser.ExecuteContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.identifier"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.execute"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitIdentifier([NotNull] MCCommandParser.IdentifierContext context);
+	void ExitExecute([NotNull] MCCommandParser.ExecuteContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.viewRotationValue"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.align"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterViewRotationValue([NotNull] MCCommandParser.ViewRotationValueContext context);
+	void EnterAlign([NotNull] MCCommandParser.AlignContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.viewRotationValue"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.align"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitViewRotationValue([NotNull] MCCommandParser.ViewRotationValueContext context);
+	void ExitAlign([NotNull] MCCommandParser.AlignContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.doubleInterval"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.anchored"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterDoubleInterval([NotNull] MCCommandParser.DoubleIntervalContext context);
+	void EnterAnchored([NotNull] MCCommandParser.AnchoredContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.doubleInterval"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.anchored"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitDoubleInterval([NotNull] MCCommandParser.DoubleIntervalContext context);
+	void ExitAnchored([NotNull] MCCommandParser.AnchoredContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.positiveDouble"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.keywordAs"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterPositiveDouble([NotNull] MCCommandParser.PositiveDoubleContext context);
+	void EnterKeywordAs([NotNull] MCCommandParser.KeywordAsContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.positiveDouble"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.keywordAs"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitPositiveDouble([NotNull] MCCommandParser.PositiveDoubleContext context);
+	void ExitKeywordAs([NotNull] MCCommandParser.KeywordAsContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.positiveDoubleInterval"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.facing"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterPositiveDoubleInterval([NotNull] MCCommandParser.PositiveDoubleIntervalContext context);
+	void EnterFacing([NotNull] MCCommandParser.FacingContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.positiveDoubleInterval"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.facing"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitPositiveDoubleInterval([NotNull] MCCommandParser.PositiveDoubleIntervalContext context);
+	void ExitFacing([NotNull] MCCommandParser.FacingContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.levelValue"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.keywordIf"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterLevelValue([NotNull] MCCommandParser.LevelValueContext context);
+	void EnterKeywordIf([NotNull] MCCommandParser.KeywordIfContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.levelValue"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.keywordIf"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitLevelValue([NotNull] MCCommandParser.LevelValueContext context);
+	void ExitKeywordIf([NotNull] MCCommandParser.KeywordIfContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.nameValue"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.biome"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterNameValue([NotNull] MCCommandParser.NameValueContext context);
+	void EnterBiome([NotNull] MCCommandParser.BiomeContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.nameValue"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.biome"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitNameValue([NotNull] MCCommandParser.NameValueContext context);
+	void ExitBiome([NotNull] MCCommandParser.BiomeContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.entityType"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.blocks"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterEntityType([NotNull] MCCommandParser.EntityTypeContext context);
+	void EnterBlocks([NotNull] MCCommandParser.BlocksContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.entityType"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.blocks"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitEntityType([NotNull] MCCommandParser.EntityTypeContext context);
+	void ExitBlocks([NotNull] MCCommandParser.BlocksContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.predicateValue"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.all"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterPredicateValue([NotNull] MCCommandParser.PredicateValueContext context);
+	void EnterAll([NotNull] MCCommandParser.AllContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.predicateValue"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.all"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitPredicateValue([NotNull] MCCommandParser.PredicateValueContext context);
+	void ExitAll([NotNull] MCCommandParser.AllContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.selector"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.dimension"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterSelector([NotNull] MCCommandParser.SelectorContext context);
+	void EnterDimension([NotNull] MCCommandParser.DimensionContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.selector"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.dimension"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitSelector([NotNull] MCCommandParser.SelectorContext context);
+	void ExitDimension([NotNull] MCCommandParser.DimensionContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.selectorName"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.items"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterSelectorName([NotNull] MCCommandParser.SelectorNameContext context);
+	void EnterItems([NotNull] MCCommandParser.ItemsContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.selectorName"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.items"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitSelectorName([NotNull] MCCommandParser.SelectorNameContext context);
+	void ExitItems([NotNull] MCCommandParser.ItemsContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.selectorParameter"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.loaded"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterSelectorParameter([NotNull] MCCommandParser.SelectorParameterContext context);
+	void EnterLoaded([NotNull] MCCommandParser.LoadedContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.selectorParameter"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.loaded"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitSelectorParameter([NotNull] MCCommandParser.SelectorParameterContext context);
+	void ExitLoaded([NotNull] MCCommandParser.LoadedContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.scorePath"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.predicate"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterScorePath([NotNull] MCCommandParser.ScorePathContext context);
+	void EnterPredicate([NotNull] MCCommandParser.PredicateContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.scorePath"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.predicate"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitScorePath([NotNull] MCCommandParser.ScorePathContext context);
+	void ExitPredicate([NotNull] MCCommandParser.PredicateContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.scoreParameter"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.score"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterScoreParameter([NotNull] MCCommandParser.ScoreParameterContext context);
+	void EnterScore([NotNull] MCCommandParser.ScoreContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.scoreParameter"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.score"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitScoreParameter([NotNull] MCCommandParser.ScoreParameterContext context);
+	void ExitScore([NotNull] MCCommandParser.ScoreContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.scoresValue"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.matches"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterScoresValue([NotNull] MCCommandParser.ScoresValueContext context);
+	void EnterMatches([NotNull] MCCommandParser.MatchesContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.scoresValue"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.matches"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitScoresValue([NotNull] MCCommandParser.ScoresValueContext context);
+	void ExitMatches([NotNull] MCCommandParser.MatchesContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.parameter"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.slots"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterParameter([NotNull] MCCommandParser.ParameterContext context);
+	void EnterSlots([NotNull] MCCommandParser.SlotsContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.parameter"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.slots"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitParameter([NotNull] MCCommandParser.ParameterContext context);
+	void ExitSlots([NotNull] MCCommandParser.SlotsContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.commands"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.stopwatch"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterCommands([NotNull] MCCommandParser.CommandsContext context);
+	void EnterStopwatch([NotNull] MCCommandParser.StopwatchContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.commands"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.stopwatch"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitCommands([NotNull] MCCommandParser.CommandsContext context);
+	void ExitStopwatch([NotNull] MCCommandParser.StopwatchContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.axeKey"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.keywordIn"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterAxeKey([NotNull] MCCommandParser.AxeKeyContext context);
+	void EnterKeywordIn([NotNull] MCCommandParser.KeywordInContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.axeKey"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.keywordIn"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitAxeKey([NotNull] MCCommandParser.AxeKeyContext context);
+	void ExitKeywordIn([NotNull] MCCommandParser.KeywordInContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.star"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.on"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterStar([NotNull] MCCommandParser.StarContext context);
+	void EnterOn([NotNull] MCCommandParser.OnContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.star"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.on"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitStar([NotNull] MCCommandParser.StarContext context);
+	void ExitOn([NotNull] MCCommandParser.OnContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.attacker"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterAttacker([NotNull] MCCommandParser.AttackerContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.attacker"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitAttacker([NotNull] MCCommandParser.AttackerContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.controller"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterController([NotNull] MCCommandParser.ControllerContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.controller"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitController([NotNull] MCCommandParser.ControllerContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.leasher"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterLeasher([NotNull] MCCommandParser.LeasherContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.leasher"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitLeasher([NotNull] MCCommandParser.LeasherContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.origin"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterOrigin([NotNull] MCCommandParser.OriginContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.origin"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitOrigin([NotNull] MCCommandParser.OriginContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.owner"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterOwner([NotNull] MCCommandParser.OwnerContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.owner"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitOwner([NotNull] MCCommandParser.OwnerContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.passengers"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPassengers([NotNull] MCCommandParser.PassengersContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.passengers"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPassengers([NotNull] MCCommandParser.PassengersContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.target"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTarget([NotNull] MCCommandParser.TargetContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.target"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTarget([NotNull] MCCommandParser.TargetContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.vehicle"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterVehicle([NotNull] MCCommandParser.VehicleContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.vehicle"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitVehicle([NotNull] MCCommandParser.VehicleContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.positioned"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPositioned([NotNull] MCCommandParser.PositionedContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.positioned"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPositioned([NotNull] MCCommandParser.PositionedContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.over"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterOver([NotNull] MCCommandParser.OverContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.over"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitOver([NotNull] MCCommandParser.OverContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.rotated"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRotated([NotNull] MCCommandParser.RotatedContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.rotated"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRotated([NotNull] MCCommandParser.RotatedContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.run"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRun([NotNull] MCCommandParser.RunContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.run"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRun([NotNull] MCCommandParser.RunContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.store"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterStore([NotNull] MCCommandParser.StoreContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.store"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitStore([NotNull] MCCommandParser.StoreContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.result"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterResult([NotNull] MCCommandParser.ResultContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.result"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitResult([NotNull] MCCommandParser.ResultContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.keywordByte"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterKeywordByte([NotNull] MCCommandParser.KeywordByteContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.keywordByte"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitKeywordByte([NotNull] MCCommandParser.KeywordByteContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.keywordDouble"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterKeywordDouble([NotNull] MCCommandParser.KeywordDoubleContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.keywordDouble"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitKeywordDouble([NotNull] MCCommandParser.KeywordDoubleContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.keywordInt"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterKeywordInt([NotNull] MCCommandParser.KeywordIntContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.keywordInt"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitKeywordInt([NotNull] MCCommandParser.KeywordIntContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.keywordLong"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterKeywordLong([NotNull] MCCommandParser.KeywordLongContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.keywordLong"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitKeywordLong([NotNull] MCCommandParser.KeywordLongContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.keywordShort"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterKeywordShort([NotNull] MCCommandParser.KeywordShortContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.keywordShort"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitKeywordShort([NotNull] MCCommandParser.KeywordShortContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.success"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSuccess([NotNull] MCCommandParser.SuccessContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.success"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSuccess([NotNull] MCCommandParser.SuccessContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.summon"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSummon([NotNull] MCCommandParser.SummonContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.summon"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSummon([NotNull] MCCommandParser.SummonContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.unless"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterUnless([NotNull] MCCommandParser.UnlessContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.unless"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitUnless([NotNull] MCCommandParser.UnlessContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.experience"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterExperience([NotNull] MCCommandParser.ExperienceContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.experience"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitExperience([NotNull] MCCommandParser.ExperienceContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.levels"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterLevels([NotNull] MCCommandParser.LevelsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.levels"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitLevels([NotNull] MCCommandParser.LevelsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.points"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPoints([NotNull] MCCommandParser.PointsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.points"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPoints([NotNull] MCCommandParser.PointsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.query"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterQuery([NotNull] MCCommandParser.QueryContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.query"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitQuery([NotNull] MCCommandParser.QueryContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.fetchprofile"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterFetchprofile([NotNull] MCCommandParser.FetchprofileContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.fetchprofile"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitFetchprofile([NotNull] MCCommandParser.FetchprofileContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.id"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterId([NotNull] MCCommandParser.IdContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.id"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitId([NotNull] MCCommandParser.IdContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.fill"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterFill([NotNull] MCCommandParser.FillContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.fill"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitFill([NotNull] MCCommandParser.FillContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.destroy"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterDestroy([NotNull] MCCommandParser.DestroyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.destroy"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitDestroy([NotNull] MCCommandParser.DestroyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.hollow"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterHollow([NotNull] MCCommandParser.HollowContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.hollow"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitHollow([NotNull] MCCommandParser.HollowContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.keep"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterKeep([NotNull] MCCommandParser.KeepContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.keep"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitKeep([NotNull] MCCommandParser.KeepContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.outline"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterOutline([NotNull] MCCommandParser.OutlineContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.outline"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitOutline([NotNull] MCCommandParser.OutlineContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.fillbiome"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterFillbiome([NotNull] MCCommandParser.FillbiomeContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.fillbiome"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitFillbiome([NotNull] MCCommandParser.FillbiomeContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.forceload"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterForceload([NotNull] MCCommandParser.ForceloadContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.forceload"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitForceload([NotNull] MCCommandParser.ForceloadContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.with"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterWith([NotNull] MCCommandParser.WithContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.with"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitWith([NotNull] MCCommandParser.WithContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.gamemode"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterGamemode([NotNull] MCCommandParser.GamemodeContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.gamemode"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitGamemode([NotNull] MCCommandParser.GamemodeContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.gamerule"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterGamerule([NotNull] MCCommandParser.GameruleContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.gamerule"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitGamerule([NotNull] MCCommandParser.GameruleContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.advance_time"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterAdvance_time([NotNull] MCCommandParser.Advance_timeContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.advance_time"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitAdvance_time([NotNull] MCCommandParser.Advance_timeContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.advance_weather"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterAdvance_weather([NotNull] MCCommandParser.Advance_weatherContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.advance_weather"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitAdvance_weather([NotNull] MCCommandParser.Advance_weatherContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.allow_entering_nether_using_portals"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterAllow_entering_nether_using_portals([NotNull] MCCommandParser.Allow_entering_nether_using_portalsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.allow_entering_nether_using_portals"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitAllow_entering_nether_using_portals([NotNull] MCCommandParser.Allow_entering_nether_using_portalsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.block_drops"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterBlock_drops([NotNull] MCCommandParser.Block_dropsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.block_drops"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitBlock_drops([NotNull] MCCommandParser.Block_dropsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.block_explosion_drop_decay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterBlock_explosion_drop_decay([NotNull] MCCommandParser.Block_explosion_drop_decayContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.block_explosion_drop_decay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitBlock_explosion_drop_decay([NotNull] MCCommandParser.Block_explosion_drop_decayContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.command_block_output"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterCommand_block_output([NotNull] MCCommandParser.Command_block_outputContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.command_block_output"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitCommand_block_output([NotNull] MCCommandParser.Command_block_outputContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.command_blocks_work"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterCommand_blocks_work([NotNull] MCCommandParser.Command_blocks_workContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.command_blocks_work"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitCommand_blocks_work([NotNull] MCCommandParser.Command_blocks_workContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.drowning_damage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterDrowning_damage([NotNull] MCCommandParser.Drowning_damageContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.drowning_damage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitDrowning_damage([NotNull] MCCommandParser.Drowning_damageContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.elytra_movement_check"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterElytra_movement_check([NotNull] MCCommandParser.Elytra_movement_checkContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.elytra_movement_check"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitElytra_movement_check([NotNull] MCCommandParser.Elytra_movement_checkContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.ender_pearls_vanish_on_death"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterEnder_pearls_vanish_on_death([NotNull] MCCommandParser.Ender_pearls_vanish_on_deathContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.ender_pearls_vanish_on_death"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitEnder_pearls_vanish_on_death([NotNull] MCCommandParser.Ender_pearls_vanish_on_deathContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.entity_drops"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterEntity_drops([NotNull] MCCommandParser.Entity_dropsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.entity_drops"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitEntity_drops([NotNull] MCCommandParser.Entity_dropsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.fall_damage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterFall_damage([NotNull] MCCommandParser.Fall_damageContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.fall_damage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitFall_damage([NotNull] MCCommandParser.Fall_damageContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.fire_damage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterFire_damage([NotNull] MCCommandParser.Fire_damageContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.fire_damage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitFire_damage([NotNull] MCCommandParser.Fire_damageContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.fire_spread_radius_around_player"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterFire_spread_radius_around_player([NotNull] MCCommandParser.Fire_spread_radius_around_playerContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.fire_spread_radius_around_player"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitFire_spread_radius_around_player([NotNull] MCCommandParser.Fire_spread_radius_around_playerContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.forgive_dead_players"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterForgive_dead_players([NotNull] MCCommandParser.Forgive_dead_playersContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.forgive_dead_players"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitForgive_dead_players([NotNull] MCCommandParser.Forgive_dead_playersContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.freeze_damage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterFreeze_damage([NotNull] MCCommandParser.Freeze_damageContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.freeze_damage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitFreeze_damage([NotNull] MCCommandParser.Freeze_damageContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.global_sound_events"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterGlobal_sound_events([NotNull] MCCommandParser.Global_sound_eventsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.global_sound_events"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitGlobal_sound_events([NotNull] MCCommandParser.Global_sound_eventsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.immediate_respawn"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterImmediate_respawn([NotNull] MCCommandParser.Immediate_respawnContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.immediate_respawn"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitImmediate_respawn([NotNull] MCCommandParser.Immediate_respawnContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.keep_inventory"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterKeep_inventory([NotNull] MCCommandParser.Keep_inventoryContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.keep_inventory"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitKeep_inventory([NotNull] MCCommandParser.Keep_inventoryContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.lava_source_conversion"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterLava_source_conversion([NotNull] MCCommandParser.Lava_source_conversionContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.lava_source_conversion"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitLava_source_conversion([NotNull] MCCommandParser.Lava_source_conversionContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.limited_crafting"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterLimited_crafting([NotNull] MCCommandParser.Limited_craftingContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.limited_crafting"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitLimited_crafting([NotNull] MCCommandParser.Limited_craftingContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.locator_bar"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterLocator_bar([NotNull] MCCommandParser.Locator_barContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.locator_bar"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitLocator_bar([NotNull] MCCommandParser.Locator_barContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.log_admin_commands"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterLog_admin_commands([NotNull] MCCommandParser.Log_admin_commandsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.log_admin_commands"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitLog_admin_commands([NotNull] MCCommandParser.Log_admin_commandsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.max_block_modifications"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMax_block_modifications([NotNull] MCCommandParser.Max_block_modificationsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.max_block_modifications"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMax_block_modifications([NotNull] MCCommandParser.Max_block_modificationsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.max_command_forks"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMax_command_forks([NotNull] MCCommandParser.Max_command_forksContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.max_command_forks"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMax_command_forks([NotNull] MCCommandParser.Max_command_forksContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.max_command_sequence_length"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMax_command_sequence_length([NotNull] MCCommandParser.Max_command_sequence_lengthContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.max_command_sequence_length"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMax_command_sequence_length([NotNull] MCCommandParser.Max_command_sequence_lengthContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.max_entity_cramming"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMax_entity_cramming([NotNull] MCCommandParser.Max_entity_crammingContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.max_entity_cramming"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMax_entity_cramming([NotNull] MCCommandParser.Max_entity_crammingContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.max_minecart_speed"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMax_minecart_speed([NotNull] MCCommandParser.Max_minecart_speedContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.max_minecart_speed"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMax_minecart_speed([NotNull] MCCommandParser.Max_minecart_speedContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.max_snow_accumulation_height"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMax_snow_accumulation_height([NotNull] MCCommandParser.Max_snow_accumulation_heightContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.max_snow_accumulation_height"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMax_snow_accumulation_height([NotNull] MCCommandParser.Max_snow_accumulation_heightContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftAdvanceTime"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftAdvanceTime([NotNull] MCCommandParser.MinecraftAdvanceTimeContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftAdvanceTime"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftAdvanceTime([NotNull] MCCommandParser.MinecraftAdvanceTimeContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftAdvanceWeather"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftAdvanceWeather([NotNull] MCCommandParser.MinecraftAdvanceWeatherContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftAdvanceWeather"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftAdvanceWeather([NotNull] MCCommandParser.MinecraftAdvanceWeatherContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftAllowEnteringNetherUsingPortals"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftAllowEnteringNetherUsingPortals([NotNull] MCCommandParser.MinecraftAllowEnteringNetherUsingPortalsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftAllowEnteringNetherUsingPortals"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftAllowEnteringNetherUsingPortals([NotNull] MCCommandParser.MinecraftAllowEnteringNetherUsingPortalsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftBlockDrops"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftBlockDrops([NotNull] MCCommandParser.MinecraftBlockDropsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftBlockDrops"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftBlockDrops([NotNull] MCCommandParser.MinecraftBlockDropsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftBlockExplosionDropDecay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftBlockExplosionDropDecay([NotNull] MCCommandParser.MinecraftBlockExplosionDropDecayContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftBlockExplosionDropDecay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftBlockExplosionDropDecay([NotNull] MCCommandParser.MinecraftBlockExplosionDropDecayContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftCommandBlockOutput"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftCommandBlockOutput([NotNull] MCCommandParser.MinecraftCommandBlockOutputContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftCommandBlockOutput"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftCommandBlockOutput([NotNull] MCCommandParser.MinecraftCommandBlockOutputContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftCommandBlocksWork"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftCommandBlocksWork([NotNull] MCCommandParser.MinecraftCommandBlocksWorkContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftCommandBlocksWork"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftCommandBlocksWork([NotNull] MCCommandParser.MinecraftCommandBlocksWorkContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftDrowningDamage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftDrowningDamage([NotNull] MCCommandParser.MinecraftDrowningDamageContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftDrowningDamage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftDrowningDamage([NotNull] MCCommandParser.MinecraftDrowningDamageContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftElytraMovementCheck"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftElytraMovementCheck([NotNull] MCCommandParser.MinecraftElytraMovementCheckContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftElytraMovementCheck"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftElytraMovementCheck([NotNull] MCCommandParser.MinecraftElytraMovementCheckContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftEnderPearlsVanishOnDeath"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftEnderPearlsVanishOnDeath([NotNull] MCCommandParser.MinecraftEnderPearlsVanishOnDeathContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftEnderPearlsVanishOnDeath"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftEnderPearlsVanishOnDeath([NotNull] MCCommandParser.MinecraftEnderPearlsVanishOnDeathContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftEntityDrops"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftEntityDrops([NotNull] MCCommandParser.MinecraftEntityDropsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftEntityDrops"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftEntityDrops([NotNull] MCCommandParser.MinecraftEntityDropsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftFallDamage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftFallDamage([NotNull] MCCommandParser.MinecraftFallDamageContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftFallDamage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftFallDamage([NotNull] MCCommandParser.MinecraftFallDamageContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftFireDamage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftFireDamage([NotNull] MCCommandParser.MinecraftFireDamageContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftFireDamage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftFireDamage([NotNull] MCCommandParser.MinecraftFireDamageContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftFireSpreadRadiusAroundPlayer"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftFireSpreadRadiusAroundPlayer([NotNull] MCCommandParser.MinecraftFireSpreadRadiusAroundPlayerContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftFireSpreadRadiusAroundPlayer"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftFireSpreadRadiusAroundPlayer([NotNull] MCCommandParser.MinecraftFireSpreadRadiusAroundPlayerContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftForgiveDeadPlayers"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftForgiveDeadPlayers([NotNull] MCCommandParser.MinecraftForgiveDeadPlayersContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftForgiveDeadPlayers"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftForgiveDeadPlayers([NotNull] MCCommandParser.MinecraftForgiveDeadPlayersContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftFreezeDamage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftFreezeDamage([NotNull] MCCommandParser.MinecraftFreezeDamageContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftFreezeDamage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftFreezeDamage([NotNull] MCCommandParser.MinecraftFreezeDamageContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftGlobalSoundEvents"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftGlobalSoundEvents([NotNull] MCCommandParser.MinecraftGlobalSoundEventsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftGlobalSoundEvents"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftGlobalSoundEvents([NotNull] MCCommandParser.MinecraftGlobalSoundEventsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftImmediateRespawn"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftImmediateRespawn([NotNull] MCCommandParser.MinecraftImmediateRespawnContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftImmediateRespawn"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftImmediateRespawn([NotNull] MCCommandParser.MinecraftImmediateRespawnContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftKeepInventory"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftKeepInventory([NotNull] MCCommandParser.MinecraftKeepInventoryContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftKeepInventory"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftKeepInventory([NotNull] MCCommandParser.MinecraftKeepInventoryContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftLavaSourceConversion"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftLavaSourceConversion([NotNull] MCCommandParser.MinecraftLavaSourceConversionContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftLavaSourceConversion"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftLavaSourceConversion([NotNull] MCCommandParser.MinecraftLavaSourceConversionContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftLimitedCrafting"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftLimitedCrafting([NotNull] MCCommandParser.MinecraftLimitedCraftingContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftLimitedCrafting"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftLimitedCrafting([NotNull] MCCommandParser.MinecraftLimitedCraftingContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftLocatorBar"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftLocatorBar([NotNull] MCCommandParser.MinecraftLocatorBarContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftLocatorBar"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftLocatorBar([NotNull] MCCommandParser.MinecraftLocatorBarContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftLogAdminCommands"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftLogAdminCommands([NotNull] MCCommandParser.MinecraftLogAdminCommandsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftLogAdminCommands"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftLogAdminCommands([NotNull] MCCommandParser.MinecraftLogAdminCommandsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftMaxBlockModifications"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftMaxBlockModifications([NotNull] MCCommandParser.MinecraftMaxBlockModificationsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftMaxBlockModifications"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftMaxBlockModifications([NotNull] MCCommandParser.MinecraftMaxBlockModificationsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftMaxCommandForks"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftMaxCommandForks([NotNull] MCCommandParser.MinecraftMaxCommandForksContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftMaxCommandForks"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftMaxCommandForks([NotNull] MCCommandParser.MinecraftMaxCommandForksContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftMaxCommandSequenceLength"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftMaxCommandSequenceLength([NotNull] MCCommandParser.MinecraftMaxCommandSequenceLengthContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftMaxCommandSequenceLength"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftMaxCommandSequenceLength([NotNull] MCCommandParser.MinecraftMaxCommandSequenceLengthContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftMaxEntityCramming"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftMaxEntityCramming([NotNull] MCCommandParser.MinecraftMaxEntityCrammingContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftMaxEntityCramming"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftMaxEntityCramming([NotNull] MCCommandParser.MinecraftMaxEntityCrammingContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftMaxMinecartSpeed"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftMaxMinecartSpeed([NotNull] MCCommandParser.MinecraftMaxMinecartSpeedContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftMaxMinecartSpeed"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftMaxMinecartSpeed([NotNull] MCCommandParser.MinecraftMaxMinecartSpeedContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftMaxSnowAccumulationHeight"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftMaxSnowAccumulationHeight([NotNull] MCCommandParser.MinecraftMaxSnowAccumulationHeightContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftMaxSnowAccumulationHeight"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftMaxSnowAccumulationHeight([NotNull] MCCommandParser.MinecraftMaxSnowAccumulationHeightContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftMobDrops"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftMobDrops([NotNull] MCCommandParser.MinecraftMobDropsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftMobDrops"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftMobDrops([NotNull] MCCommandParser.MinecraftMobDropsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftMobExplosionDropDecay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftMobExplosionDropDecay([NotNull] MCCommandParser.MinecraftMobExplosionDropDecayContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftMobExplosionDropDecay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftMobExplosionDropDecay([NotNull] MCCommandParser.MinecraftMobExplosionDropDecayContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftMobGriefing"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftMobGriefing([NotNull] MCCommandParser.MinecraftMobGriefingContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftMobGriefing"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftMobGriefing([NotNull] MCCommandParser.MinecraftMobGriefingContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftNaturalHealthRegeneration"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftNaturalHealthRegeneration([NotNull] MCCommandParser.MinecraftNaturalHealthRegenerationContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftNaturalHealthRegeneration"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftNaturalHealthRegeneration([NotNull] MCCommandParser.MinecraftNaturalHealthRegenerationContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftPlayerMovementCheck"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftPlayerMovementCheck([NotNull] MCCommandParser.MinecraftPlayerMovementCheckContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftPlayerMovementCheck"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftPlayerMovementCheck([NotNull] MCCommandParser.MinecraftPlayerMovementCheckContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftPlayersNetherPortalCreativeDelay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftPlayersNetherPortalCreativeDelay([NotNull] MCCommandParser.MinecraftPlayersNetherPortalCreativeDelayContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftPlayersNetherPortalCreativeDelay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftPlayersNetherPortalCreativeDelay([NotNull] MCCommandParser.MinecraftPlayersNetherPortalCreativeDelayContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftPlayersNetherPortalDefaultDelay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftPlayersNetherPortalDefaultDelay([NotNull] MCCommandParser.MinecraftPlayersNetherPortalDefaultDelayContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftPlayersNetherPortalDefaultDelay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftPlayersNetherPortalDefaultDelay([NotNull] MCCommandParser.MinecraftPlayersNetherPortalDefaultDelayContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftPlayersSleepingPercentage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftPlayersSleepingPercentage([NotNull] MCCommandParser.MinecraftPlayersSleepingPercentageContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftPlayersSleepingPercentage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftPlayersSleepingPercentage([NotNull] MCCommandParser.MinecraftPlayersSleepingPercentageContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftProjectilesCanBreakBlocks"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftProjectilesCanBreakBlocks([NotNull] MCCommandParser.MinecraftProjectilesCanBreakBlocksContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftProjectilesCanBreakBlocks"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftProjectilesCanBreakBlocks([NotNull] MCCommandParser.MinecraftProjectilesCanBreakBlocksContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftPvp"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftPvp([NotNull] MCCommandParser.MinecraftPvpContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftPvp"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftPvp([NotNull] MCCommandParser.MinecraftPvpContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftRaids"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftRaids([NotNull] MCCommandParser.MinecraftRaidsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftRaids"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftRaids([NotNull] MCCommandParser.MinecraftRaidsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftRandomTickSpeed"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftRandomTickSpeed([NotNull] MCCommandParser.MinecraftRandomTickSpeedContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftRandomTickSpeed"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftRandomTickSpeed([NotNull] MCCommandParser.MinecraftRandomTickSpeedContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftReducedDebugInfo"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftReducedDebugInfo([NotNull] MCCommandParser.MinecraftReducedDebugInfoContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftReducedDebugInfo"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftReducedDebugInfo([NotNull] MCCommandParser.MinecraftReducedDebugInfoContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftRespawnRadius"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftRespawnRadius([NotNull] MCCommandParser.MinecraftRespawnRadiusContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftRespawnRadius"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftRespawnRadius([NotNull] MCCommandParser.MinecraftRespawnRadiusContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftSendCommandFeedback"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftSendCommandFeedback([NotNull] MCCommandParser.MinecraftSendCommandFeedbackContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftSendCommandFeedback"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftSendCommandFeedback([NotNull] MCCommandParser.MinecraftSendCommandFeedbackContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftShowAdvancementMessages"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftShowAdvancementMessages([NotNull] MCCommandParser.MinecraftShowAdvancementMessagesContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftShowAdvancementMessages"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftShowAdvancementMessages([NotNull] MCCommandParser.MinecraftShowAdvancementMessagesContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftShowDeathMessages"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftShowDeathMessages([NotNull] MCCommandParser.MinecraftShowDeathMessagesContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftShowDeathMessages"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftShowDeathMessages([NotNull] MCCommandParser.MinecraftShowDeathMessagesContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftSpawnMobs"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftSpawnMobs([NotNull] MCCommandParser.MinecraftSpawnMobsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftSpawnMobs"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftSpawnMobs([NotNull] MCCommandParser.MinecraftSpawnMobsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftSpawnMonsters"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftSpawnMonsters([NotNull] MCCommandParser.MinecraftSpawnMonstersContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftSpawnMonsters"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftSpawnMonsters([NotNull] MCCommandParser.MinecraftSpawnMonstersContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftSpawnPatrols"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftSpawnPatrols([NotNull] MCCommandParser.MinecraftSpawnPatrolsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftSpawnPatrols"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftSpawnPatrols([NotNull] MCCommandParser.MinecraftSpawnPatrolsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftSpawnPhantoms"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftSpawnPhantoms([NotNull] MCCommandParser.MinecraftSpawnPhantomsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftSpawnPhantoms"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftSpawnPhantoms([NotNull] MCCommandParser.MinecraftSpawnPhantomsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftSpawnWanderingTraders"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftSpawnWanderingTraders([NotNull] MCCommandParser.MinecraftSpawnWanderingTradersContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftSpawnWanderingTraders"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftSpawnWanderingTraders([NotNull] MCCommandParser.MinecraftSpawnWanderingTradersContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftSpawnWardens"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftSpawnWardens([NotNull] MCCommandParser.MinecraftSpawnWardensContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftSpawnWardens"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftSpawnWardens([NotNull] MCCommandParser.MinecraftSpawnWardensContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftSpawnerBlocksWork"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftSpawnerBlocksWork([NotNull] MCCommandParser.MinecraftSpawnerBlocksWorkContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftSpawnerBlocksWork"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftSpawnerBlocksWork([NotNull] MCCommandParser.MinecraftSpawnerBlocksWorkContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftSpectatorsGenerateChunks"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftSpectatorsGenerateChunks([NotNull] MCCommandParser.MinecraftSpectatorsGenerateChunksContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftSpectatorsGenerateChunks"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftSpectatorsGenerateChunks([NotNull] MCCommandParser.MinecraftSpectatorsGenerateChunksContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftSpreadVines"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftSpreadVines([NotNull] MCCommandParser.MinecraftSpreadVinesContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftSpreadVines"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftSpreadVines([NotNull] MCCommandParser.MinecraftSpreadVinesContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftTntExplodes"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftTntExplodes([NotNull] MCCommandParser.MinecraftTntExplodesContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftTntExplodes"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftTntExplodes([NotNull] MCCommandParser.MinecraftTntExplodesContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftTntExplosionDropDecay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftTntExplosionDropDecay([NotNull] MCCommandParser.MinecraftTntExplosionDropDecayContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftTntExplosionDropDecay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftTntExplosionDropDecay([NotNull] MCCommandParser.MinecraftTntExplosionDropDecayContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftUniversalAnger"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftUniversalAnger([NotNull] MCCommandParser.MinecraftUniversalAngerContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftUniversalAnger"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftUniversalAnger([NotNull] MCCommandParser.MinecraftUniversalAngerContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.minecraftWaterSourceConversion"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMinecraftWaterSourceConversion([NotNull] MCCommandParser.MinecraftWaterSourceConversionContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.minecraftWaterSourceConversion"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMinecraftWaterSourceConversion([NotNull] MCCommandParser.MinecraftWaterSourceConversionContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.mob_drops"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMob_drops([NotNull] MCCommandParser.Mob_dropsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.mob_drops"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMob_drops([NotNull] MCCommandParser.Mob_dropsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.mob_explosion_drop_decay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMob_explosion_drop_decay([NotNull] MCCommandParser.Mob_explosion_drop_decayContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.mob_explosion_drop_decay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMob_explosion_drop_decay([NotNull] MCCommandParser.Mob_explosion_drop_decayContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.mob_griefing"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMob_griefing([NotNull] MCCommandParser.Mob_griefingContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.mob_griefing"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMob_griefing([NotNull] MCCommandParser.Mob_griefingContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.natural_health_regeneration"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterNatural_health_regeneration([NotNull] MCCommandParser.Natural_health_regenerationContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.natural_health_regeneration"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitNatural_health_regeneration([NotNull] MCCommandParser.Natural_health_regenerationContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.player_movement_check"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPlayer_movement_check([NotNull] MCCommandParser.Player_movement_checkContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.player_movement_check"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPlayer_movement_check([NotNull] MCCommandParser.Player_movement_checkContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.players_nether_portal_creative_delay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPlayers_nether_portal_creative_delay([NotNull] MCCommandParser.Players_nether_portal_creative_delayContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.players_nether_portal_creative_delay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPlayers_nether_portal_creative_delay([NotNull] MCCommandParser.Players_nether_portal_creative_delayContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.players_nether_portal_default_delay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPlayers_nether_portal_default_delay([NotNull] MCCommandParser.Players_nether_portal_default_delayContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.players_nether_portal_default_delay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPlayers_nether_portal_default_delay([NotNull] MCCommandParser.Players_nether_portal_default_delayContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.players_sleeping_percentage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPlayers_sleeping_percentage([NotNull] MCCommandParser.Players_sleeping_percentageContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.players_sleeping_percentage"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPlayers_sleeping_percentage([NotNull] MCCommandParser.Players_sleeping_percentageContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.projectiles_can_break_blocks"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterProjectiles_can_break_blocks([NotNull] MCCommandParser.Projectiles_can_break_blocksContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.projectiles_can_break_blocks"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitProjectiles_can_break_blocks([NotNull] MCCommandParser.Projectiles_can_break_blocksContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.pvp"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPvp([NotNull] MCCommandParser.PvpContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.pvp"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPvp([NotNull] MCCommandParser.PvpContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.raids"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRaids([NotNull] MCCommandParser.RaidsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.raids"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRaids([NotNull] MCCommandParser.RaidsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.random_tick_speed"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRandom_tick_speed([NotNull] MCCommandParser.Random_tick_speedContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.random_tick_speed"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRandom_tick_speed([NotNull] MCCommandParser.Random_tick_speedContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.reduced_debug_info"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterReduced_debug_info([NotNull] MCCommandParser.Reduced_debug_infoContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.reduced_debug_info"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitReduced_debug_info([NotNull] MCCommandParser.Reduced_debug_infoContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.respawn_radius"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRespawn_radius([NotNull] MCCommandParser.Respawn_radiusContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.respawn_radius"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRespawn_radius([NotNull] MCCommandParser.Respawn_radiusContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.send_command_feedback"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSend_command_feedback([NotNull] MCCommandParser.Send_command_feedbackContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.send_command_feedback"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSend_command_feedback([NotNull] MCCommandParser.Send_command_feedbackContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.show_advancement_messages"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterShow_advancement_messages([NotNull] MCCommandParser.Show_advancement_messagesContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.show_advancement_messages"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitShow_advancement_messages([NotNull] MCCommandParser.Show_advancement_messagesContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.show_death_messages"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterShow_death_messages([NotNull] MCCommandParser.Show_death_messagesContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.show_death_messages"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitShow_death_messages([NotNull] MCCommandParser.Show_death_messagesContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.spawn_mobs"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSpawn_mobs([NotNull] MCCommandParser.Spawn_mobsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.spawn_mobs"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSpawn_mobs([NotNull] MCCommandParser.Spawn_mobsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.spawn_monsters"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSpawn_monsters([NotNull] MCCommandParser.Spawn_monstersContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.spawn_monsters"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSpawn_monsters([NotNull] MCCommandParser.Spawn_monstersContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.spawn_patrols"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSpawn_patrols([NotNull] MCCommandParser.Spawn_patrolsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.spawn_patrols"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSpawn_patrols([NotNull] MCCommandParser.Spawn_patrolsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.spawn_phantoms"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSpawn_phantoms([NotNull] MCCommandParser.Spawn_phantomsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.spawn_phantoms"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSpawn_phantoms([NotNull] MCCommandParser.Spawn_phantomsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.spawn_wandering_traders"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSpawn_wandering_traders([NotNull] MCCommandParser.Spawn_wandering_tradersContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.spawn_wandering_traders"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSpawn_wandering_traders([NotNull] MCCommandParser.Spawn_wandering_tradersContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.spawn_wardens"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSpawn_wardens([NotNull] MCCommandParser.Spawn_wardensContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.spawn_wardens"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSpawn_wardens([NotNull] MCCommandParser.Spawn_wardensContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.spawner_blocks_work"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSpawner_blocks_work([NotNull] MCCommandParser.Spawner_blocks_workContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.spawner_blocks_work"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSpawner_blocks_work([NotNull] MCCommandParser.Spawner_blocks_workContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.spectators_generate_chunks"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSpectators_generate_chunks([NotNull] MCCommandParser.Spectators_generate_chunksContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.spectators_generate_chunks"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSpectators_generate_chunks([NotNull] MCCommandParser.Spectators_generate_chunksContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.spread_vines"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSpread_vines([NotNull] MCCommandParser.Spread_vinesContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.spread_vines"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSpread_vines([NotNull] MCCommandParser.Spread_vinesContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.tnt_explodes"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTnt_explodes([NotNull] MCCommandParser.Tnt_explodesContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.tnt_explodes"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTnt_explodes([NotNull] MCCommandParser.Tnt_explodesContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.tnt_explosion_drop_decay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTnt_explosion_drop_decay([NotNull] MCCommandParser.Tnt_explosion_drop_decayContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.tnt_explosion_drop_decay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTnt_explosion_drop_decay([NotNull] MCCommandParser.Tnt_explosion_drop_decayContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.universal_anger"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterUniversal_anger([NotNull] MCCommandParser.Universal_angerContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.universal_anger"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitUniversal_anger([NotNull] MCCommandParser.Universal_angerContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.water_source_conversion"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterWater_source_conversion([NotNull] MCCommandParser.Water_source_conversionContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.water_source_conversion"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitWater_source_conversion([NotNull] MCCommandParser.Water_source_conversionContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.help"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterHelp([NotNull] MCCommandParser.HelpContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.help"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitHelp([NotNull] MCCommandParser.HelpContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.item"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterItem([NotNull] MCCommandParser.ItemContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.item"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitItem([NotNull] MCCommandParser.ItemContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.keywordOverride"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterKeywordOverride([NotNull] MCCommandParser.KeywordOverrideContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.keywordOverride"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitKeywordOverride([NotNull] MCCommandParser.KeywordOverrideContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.jfr"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterJfr([NotNull] MCCommandParser.JfrContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.jfr"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitJfr([NotNull] MCCommandParser.JfrContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.kick"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterKick([NotNull] MCCommandParser.KickContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.kick"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitKick([NotNull] MCCommandParser.KickContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.kill"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterKill([NotNull] MCCommandParser.KillContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.kill"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitKill([NotNull] MCCommandParser.KillContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.uuids"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterUuids([NotNull] MCCommandParser.UuidsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.uuids"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitUuids([NotNull] MCCommandParser.UuidsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.locate"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterLocate([NotNull] MCCommandParser.LocateContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.locate"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitLocate([NotNull] MCCommandParser.LocateContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.poi"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPoi([NotNull] MCCommandParser.PoiContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.poi"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPoi([NotNull] MCCommandParser.PoiContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.structure"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterStructure([NotNull] MCCommandParser.StructureContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.structure"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitStructure([NotNull] MCCommandParser.StructureContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.loot"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterLoot([NotNull] MCCommandParser.LootContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.loot"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitLoot([NotNull] MCCommandParser.LootContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.fish"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterFish([NotNull] MCCommandParser.FishContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.fish"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitFish([NotNull] MCCommandParser.FishContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.mainhand"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMainhand([NotNull] MCCommandParser.MainhandContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.mainhand"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMainhand([NotNull] MCCommandParser.MainhandContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.offhand"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterOffhand([NotNull] MCCommandParser.OffhandContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.offhand"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitOffhand([NotNull] MCCommandParser.OffhandContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.mine"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMine([NotNull] MCCommandParser.MineContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.mine"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMine([NotNull] MCCommandParser.MineContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.spawn"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSpawn([NotNull] MCCommandParser.SpawnContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.spawn"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSpawn([NotNull] MCCommandParser.SpawnContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.me"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMe([NotNull] MCCommandParser.MeContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.me"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMe([NotNull] MCCommandParser.MeContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.msg"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMsg([NotNull] MCCommandParser.MsgContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.msg"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMsg([NotNull] MCCommandParser.MsgContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.op"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterOp([NotNull] MCCommandParser.OpContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.op"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitOp([NotNull] MCCommandParser.OpContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.pardon"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPardon([NotNull] MCCommandParser.PardonContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.pardon"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPardon([NotNull] MCCommandParser.PardonContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.pardonIp"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPardonIp([NotNull] MCCommandParser.PardonIpContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.pardonIp"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPardonIp([NotNull] MCCommandParser.PardonIpContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.particle"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterParticle([NotNull] MCCommandParser.ParticleContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.particle"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitParticle([NotNull] MCCommandParser.ParticleContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.perf"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPerf([NotNull] MCCommandParser.PerfContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.perf"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPerf([NotNull] MCCommandParser.PerfContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.place"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPlace([NotNull] MCCommandParser.PlaceContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.place"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPlace([NotNull] MCCommandParser.PlaceContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.feature"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterFeature([NotNull] MCCommandParser.FeatureContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.feature"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitFeature([NotNull] MCCommandParser.FeatureContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.jigsaw"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterJigsaw([NotNull] MCCommandParser.JigsawContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.jigsaw"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitJigsaw([NotNull] MCCommandParser.JigsawContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.template"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTemplate([NotNull] MCCommandParser.TemplateContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.template"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTemplate([NotNull] MCCommandParser.TemplateContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.playsound"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPlaysound([NotNull] MCCommandParser.PlaysoundContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.playsound"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPlaysound([NotNull] MCCommandParser.PlaysoundContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.ambient"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterAmbient([NotNull] MCCommandParser.AmbientContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.ambient"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitAmbient([NotNull] MCCommandParser.AmbientContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.hostile"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterHostile([NotNull] MCCommandParser.HostileContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.hostile"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitHostile([NotNull] MCCommandParser.HostileContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.master"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMaster([NotNull] MCCommandParser.MasterContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.master"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMaster([NotNull] MCCommandParser.MasterContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.music"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMusic([NotNull] MCCommandParser.MusicContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.music"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMusic([NotNull] MCCommandParser.MusicContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.neutral"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterNeutral([NotNull] MCCommandParser.NeutralContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.neutral"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitNeutral([NotNull] MCCommandParser.NeutralContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.player"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPlayer([NotNull] MCCommandParser.PlayerContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.player"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPlayer([NotNull] MCCommandParser.PlayerContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.record"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRecord([NotNull] MCCommandParser.RecordContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.record"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRecord([NotNull] MCCommandParser.RecordContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.ui"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterUi([NotNull] MCCommandParser.UiContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.ui"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitUi([NotNull] MCCommandParser.UiContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.voice"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterVoice([NotNull] MCCommandParser.VoiceContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.voice"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitVoice([NotNull] MCCommandParser.VoiceContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.weather"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterWeather([NotNull] MCCommandParser.WeatherContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.weather"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitWeather([NotNull] MCCommandParser.WeatherContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.posteffect"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPosteffect([NotNull] MCCommandParser.PosteffectContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.posteffect"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPosteffect([NotNull] MCCommandParser.PosteffectContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.publish"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPublish([NotNull] MCCommandParser.PublishContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.publish"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPublish([NotNull] MCCommandParser.PublishContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.random"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRandom([NotNull] MCCommandParser.RandomContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.random"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRandom([NotNull] MCCommandParser.RandomContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.roll"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRoll([NotNull] MCCommandParser.RollContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.roll"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRoll([NotNull] MCCommandParser.RollContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.recipe"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRecipe([NotNull] MCCommandParser.RecipeContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.recipe"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRecipe([NotNull] MCCommandParser.RecipeContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.take"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTake([NotNull] MCCommandParser.TakeContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.take"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTake([NotNull] MCCommandParser.TakeContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.reload"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterReload([NotNull] MCCommandParser.ReloadContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.reload"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitReload([NotNull] MCCommandParser.ReloadContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.keywordReturn"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterKeywordReturn([NotNull] MCCommandParser.KeywordReturnContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.keywordReturn"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitKeywordReturn([NotNull] MCCommandParser.KeywordReturnContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.fail"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterFail([NotNull] MCCommandParser.FailContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.fail"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitFail([NotNull] MCCommandParser.FailContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.ride"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRide([NotNull] MCCommandParser.RideContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.ride"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRide([NotNull] MCCommandParser.RideContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.dismount"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterDismount([NotNull] MCCommandParser.DismountContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.dismount"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitDismount([NotNull] MCCommandParser.DismountContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.mount"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterMount([NotNull] MCCommandParser.MountContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.mount"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitMount([NotNull] MCCommandParser.MountContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.rotate"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRotate([NotNull] MCCommandParser.RotateContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.rotate"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRotate([NotNull] MCCommandParser.RotateContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.saveAll"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSaveAll([NotNull] MCCommandParser.SaveAllContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.saveAll"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSaveAll([NotNull] MCCommandParser.SaveAllContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.flush"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterFlush([NotNull] MCCommandParser.FlushContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.flush"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitFlush([NotNull] MCCommandParser.FlushContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.saveOff"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSaveOff([NotNull] MCCommandParser.SaveOffContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.saveOff"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSaveOff([NotNull] MCCommandParser.SaveOffContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.saveOn"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSaveOn([NotNull] MCCommandParser.SaveOnContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.saveOn"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSaveOn([NotNull] MCCommandParser.SaveOnContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.say"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSay([NotNull] MCCommandParser.SayContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.say"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSay([NotNull] MCCommandParser.SayContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.schedule"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSchedule([NotNull] MCCommandParser.ScheduleContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.schedule"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSchedule([NotNull] MCCommandParser.ScheduleContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.scoreboard"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterScoreboard([NotNull] MCCommandParser.ScoreboardContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.scoreboard"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitScoreboard([NotNull] MCCommandParser.ScoreboardContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.objectives"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterObjectives([NotNull] MCCommandParser.ObjectivesContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.objectives"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitObjectives([NotNull] MCCommandParser.ObjectivesContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.displayautoupdate"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterDisplayautoupdate([NotNull] MCCommandParser.DisplayautoupdateContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.displayautoupdate"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitDisplayautoupdate([NotNull] MCCommandParser.DisplayautoupdateContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.displayName"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterDisplayName([NotNull] MCCommandParser.DisplayNameContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.displayName"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitDisplayName([NotNull] MCCommandParser.DisplayNameContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.numberformat"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterNumberformat([NotNull] MCCommandParser.NumberformatContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.numberformat"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitNumberformat([NotNull] MCCommandParser.NumberformatContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.blank"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterBlank([NotNull] MCCommandParser.BlankContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.blank"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitBlank([NotNull] MCCommandParser.BlankContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.keywordFixed"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterKeywordFixed([NotNull] MCCommandParser.KeywordFixedContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.keywordFixed"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitKeywordFixed([NotNull] MCCommandParser.KeywordFixedContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.styled"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterStyled([NotNull] MCCommandParser.StyledContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.styled"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitStyled([NotNull] MCCommandParser.StyledContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.rendertype"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRendertype([NotNull] MCCommandParser.RendertypeContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.rendertype"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRendertype([NotNull] MCCommandParser.RendertypeContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.hearts"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterHearts([NotNull] MCCommandParser.HeartsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.hearts"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitHearts([NotNull] MCCommandParser.HeartsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.setdisplay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSetdisplay([NotNull] MCCommandParser.SetdisplayContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.setdisplay"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSetdisplay([NotNull] MCCommandParser.SetdisplayContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.display"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterDisplay([NotNull] MCCommandParser.DisplayContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.display"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitDisplay([NotNull] MCCommandParser.DisplayContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.operation"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterOperation([NotNull] MCCommandParser.OperationContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.operation"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitOperation([NotNull] MCCommandParser.OperationContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.seed"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSeed([NotNull] MCCommandParser.SeedContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.seed"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSeed([NotNull] MCCommandParser.SeedContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.setblock"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSetblock([NotNull] MCCommandParser.SetblockContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.setblock"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSetblock([NotNull] MCCommandParser.SetblockContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.setidletimeout"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSetidletimeout([NotNull] MCCommandParser.SetidletimeoutContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.setidletimeout"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSetidletimeout([NotNull] MCCommandParser.SetidletimeoutContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.setworldspawn"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSetworldspawn([NotNull] MCCommandParser.SetworldspawnContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.setworldspawn"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSetworldspawn([NotNull] MCCommandParser.SetworldspawnContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.spawnpoint"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSpawnpoint([NotNull] MCCommandParser.SpawnpointContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.spawnpoint"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSpawnpoint([NotNull] MCCommandParser.SpawnpointContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.spectate"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSpectate([NotNull] MCCommandParser.SpectateContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.spectate"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSpectate([NotNull] MCCommandParser.SpectateContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.spreadplayers"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSpreadplayers([NotNull] MCCommandParser.SpreadplayersContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.spreadplayers"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSpreadplayers([NotNull] MCCommandParser.SpreadplayersContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.under"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterUnder([NotNull] MCCommandParser.UnderContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.under"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitUnder([NotNull] MCCommandParser.UnderContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.stopsound"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterStopsound([NotNull] MCCommandParser.StopsoundContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.stopsound"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitStopsound([NotNull] MCCommandParser.StopsoundContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.restart"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRestart([NotNull] MCCommandParser.RestartContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.restart"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRestart([NotNull] MCCommandParser.RestartContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.swing"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSwing([NotNull] MCCommandParser.SwingContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.swing"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSwing([NotNull] MCCommandParser.SwingContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.tag"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTag([NotNull] MCCommandParser.TagContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.tag"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTag([NotNull] MCCommandParser.TagContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.team"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTeam([NotNull] MCCommandParser.TeamContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.team"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTeam([NotNull] MCCommandParser.TeamContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.empty"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterEmpty([NotNull] MCCommandParser.EmptyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.empty"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitEmpty([NotNull] MCCommandParser.EmptyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.join"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterJoin([NotNull] MCCommandParser.JoinContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.join"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitJoin([NotNull] MCCommandParser.JoinContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.leave"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterLeave([NotNull] MCCommandParser.LeaveContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.leave"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitLeave([NotNull] MCCommandParser.LeaveContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.collisionRule"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterCollisionRule([NotNull] MCCommandParser.CollisionRuleContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.collisionRule"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitCollisionRule([NotNull] MCCommandParser.CollisionRuleContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.always"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterAlways([NotNull] MCCommandParser.AlwaysContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.always"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitAlways([NotNull] MCCommandParser.AlwaysContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.never"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterNever([NotNull] MCCommandParser.NeverContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.never"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitNever([NotNull] MCCommandParser.NeverContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.pushOtherTeams"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPushOtherTeams([NotNull] MCCommandParser.PushOtherTeamsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.pushOtherTeams"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPushOtherTeams([NotNull] MCCommandParser.PushOtherTeamsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.pushOwnTeam"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPushOwnTeam([NotNull] MCCommandParser.PushOwnTeamContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.pushOwnTeam"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPushOwnTeam([NotNull] MCCommandParser.PushOwnTeamContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.deathMessageVisibility"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterDeathMessageVisibility([NotNull] MCCommandParser.DeathMessageVisibilityContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.deathMessageVisibility"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitDeathMessageVisibility([NotNull] MCCommandParser.DeathMessageVisibilityContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.hideForOtherTeams"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterHideForOtherTeams([NotNull] MCCommandParser.HideForOtherTeamsContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.hideForOtherTeams"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitHideForOtherTeams([NotNull] MCCommandParser.HideForOtherTeamsContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.hideForOwnTeam"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterHideForOwnTeam([NotNull] MCCommandParser.HideForOwnTeamContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.hideForOwnTeam"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitHideForOwnTeam([NotNull] MCCommandParser.HideForOwnTeamContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.displayNameCamel"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterDisplayNameCamel([NotNull] MCCommandParser.DisplayNameCamelContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.displayNameCamel"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitDisplayNameCamel([NotNull] MCCommandParser.DisplayNameCamelContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.friendlyFire"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterFriendlyFire([NotNull] MCCommandParser.FriendlyFireContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.friendlyFire"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitFriendlyFire([NotNull] MCCommandParser.FriendlyFireContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.nametagVisibility"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterNametagVisibility([NotNull] MCCommandParser.NametagVisibilityContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.nametagVisibility"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitNametagVisibility([NotNull] MCCommandParser.NametagVisibilityContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.prefix"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPrefix([NotNull] MCCommandParser.PrefixContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.prefix"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPrefix([NotNull] MCCommandParser.PrefixContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.seeFriendlyInvisibles"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSeeFriendlyInvisibles([NotNull] MCCommandParser.SeeFriendlyInvisiblesContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.seeFriendlyInvisibles"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSeeFriendlyInvisibles([NotNull] MCCommandParser.SeeFriendlyInvisiblesContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.suffix"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSuffix([NotNull] MCCommandParser.SuffixContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.suffix"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSuffix([NotNull] MCCommandParser.SuffixContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.teammsg"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTeammsg([NotNull] MCCommandParser.TeammsgContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.teammsg"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTeammsg([NotNull] MCCommandParser.TeammsgContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.teleport"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTeleport([NotNull] MCCommandParser.TeleportContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.teleport"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTeleport([NotNull] MCCommandParser.TeleportContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.tell"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTell([NotNull] MCCommandParser.TellContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.tell"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTell([NotNull] MCCommandParser.TellContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.tellraw"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTellraw([NotNull] MCCommandParser.TellrawContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.tellraw"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTellraw([NotNull] MCCommandParser.TellrawContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.test"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTest([NotNull] MCCommandParser.TestContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.test"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTest([NotNull] MCCommandParser.TestContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.clearall"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterClearall([NotNull] MCCommandParser.ClearallContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.clearall"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitClearall([NotNull] MCCommandParser.ClearallContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.clearthat"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterClearthat([NotNull] MCCommandParser.ClearthatContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.clearthat"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitClearthat([NotNull] MCCommandParser.ClearthatContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.clearthese"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterClearthese([NotNull] MCCommandParser.CleartheseContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.clearthese"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitClearthese([NotNull] MCCommandParser.CleartheseContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.pos"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPos([NotNull] MCCommandParser.PosContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.pos"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPos([NotNull] MCCommandParser.PosContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.resetclosest"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterResetclosest([NotNull] MCCommandParser.ResetclosestContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.resetclosest"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitResetclosest([NotNull] MCCommandParser.ResetclosestContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.resetthat"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterResetthat([NotNull] MCCommandParser.ResetthatContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.resetthat"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitResetthat([NotNull] MCCommandParser.ResetthatContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.resetthese"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterResetthese([NotNull] MCCommandParser.ResettheseContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.resetthese"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitResetthese([NotNull] MCCommandParser.ResettheseContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.runclosest"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRunclosest([NotNull] MCCommandParser.RunclosestContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.runclosest"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRunclosest([NotNull] MCCommandParser.RunclosestContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.runfailed"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRunfailed([NotNull] MCCommandParser.RunfailedContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.runfailed"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRunfailed([NotNull] MCCommandParser.RunfailedContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.runmultiple"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRunmultiple([NotNull] MCCommandParser.RunmultipleContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.runmultiple"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRunmultiple([NotNull] MCCommandParser.RunmultipleContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.runthat"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRunthat([NotNull] MCCommandParser.RunthatContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.runthat"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRunthat([NotNull] MCCommandParser.RunthatContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.runthese"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRunthese([NotNull] MCCommandParser.RuntheseContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.runthese"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRunthese([NotNull] MCCommandParser.RuntheseContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.verify"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterVerify([NotNull] MCCommandParser.VerifyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.verify"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitVerify([NotNull] MCCommandParser.VerifyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.tick"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTick([NotNull] MCCommandParser.TickContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.tick"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTick([NotNull] MCCommandParser.TickContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.freeze"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterFreeze([NotNull] MCCommandParser.FreezeContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.freeze"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitFreeze([NotNull] MCCommandParser.FreezeContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.rate"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRate([NotNull] MCCommandParser.RateContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.rate"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRate([NotNull] MCCommandParser.RateContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.sprint"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSprint([NotNull] MCCommandParser.SprintContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.sprint"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSprint([NotNull] MCCommandParser.SprintContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.step"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterStep([NotNull] MCCommandParser.StepContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.step"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitStep([NotNull] MCCommandParser.StepContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.unfreeze"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterUnfreeze([NotNull] MCCommandParser.UnfreezeContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.unfreeze"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitUnfreeze([NotNull] MCCommandParser.UnfreezeContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.time"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTime([NotNull] MCCommandParser.TimeContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.time"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTime([NotNull] MCCommandParser.TimeContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.of"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterOf([NotNull] MCCommandParser.OfContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.of"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitOf([NotNull] MCCommandParser.OfContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.pause"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPause([NotNull] MCCommandParser.PauseContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.pause"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPause([NotNull] MCCommandParser.PauseContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.repetition"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRepetition([NotNull] MCCommandParser.RepetitionContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.repetition"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRepetition([NotNull] MCCommandParser.RepetitionContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.resume"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterResume([NotNull] MCCommandParser.ResumeContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.resume"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitResume([NotNull] MCCommandParser.ResumeContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.gametime"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterGametime([NotNull] MCCommandParser.GametimeContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.gametime"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitGametime([NotNull] MCCommandParser.GametimeContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.title"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTitle([NotNull] MCCommandParser.TitleContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.title"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTitle([NotNull] MCCommandParser.TitleContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.actionbar"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterActionbar([NotNull] MCCommandParser.ActionbarContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.actionbar"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitActionbar([NotNull] MCCommandParser.ActionbarContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.subtitle"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSubtitle([NotNull] MCCommandParser.SubtitleContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.subtitle"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSubtitle([NotNull] MCCommandParser.SubtitleContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.times"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTimes([NotNull] MCCommandParser.TimesContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.times"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTimes([NotNull] MCCommandParser.TimesContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.tm"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTm([NotNull] MCCommandParser.TmContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.tm"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTm([NotNull] MCCommandParser.TmContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.tp"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTp([NotNull] MCCommandParser.TpContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.tp"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTp([NotNull] MCCommandParser.TpContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.transfer"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTransfer([NotNull] MCCommandParser.TransferContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.transfer"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTransfer([NotNull] MCCommandParser.TransferContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.trigger"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTrigger([NotNull] MCCommandParser.TriggerContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.trigger"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTrigger([NotNull] MCCommandParser.TriggerContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.unpublish"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterUnpublish([NotNull] MCCommandParser.UnpublishContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.unpublish"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitUnpublish([NotNull] MCCommandParser.UnpublishContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.version"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterVersion([NotNull] MCCommandParser.VersionContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.version"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitVersion([NotNull] MCCommandParser.VersionContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.w"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterW([NotNull] MCCommandParser.WContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.w"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitW([NotNull] MCCommandParser.WContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.waypoint"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterWaypoint([NotNull] MCCommandParser.WaypointContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.waypoint"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitWaypoint([NotNull] MCCommandParser.WaypointContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.hex"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterHex([NotNull] MCCommandParser.HexContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.hex"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitHex([NotNull] MCCommandParser.HexContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.rain"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRain([NotNull] MCCommandParser.RainContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.rain"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRain([NotNull] MCCommandParser.RainContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.thunder"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterThunder([NotNull] MCCommandParser.ThunderContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.thunder"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitThunder([NotNull] MCCommandParser.ThunderContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.whitelist"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterWhitelist([NotNull] MCCommandParser.WhitelistContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.whitelist"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitWhitelist([NotNull] MCCommandParser.WhitelistContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.off"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterOff([NotNull] MCCommandParser.OffContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.off"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitOff([NotNull] MCCommandParser.OffContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.worldborder"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterWorldborder([NotNull] MCCommandParser.WorldborderContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.worldborder"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitWorldborder([NotNull] MCCommandParser.WorldborderContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.center"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterCenter([NotNull] MCCommandParser.CenterContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.center"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitCenter([NotNull] MCCommandParser.CenterContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.amount"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterAmount([NotNull] MCCommandParser.AmountContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.amount"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitAmount([NotNull] MCCommandParser.AmountContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.buffer"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterBuffer([NotNull] MCCommandParser.BufferContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.buffer"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitBuffer([NotNull] MCCommandParser.BufferContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.warning"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterWarning([NotNull] MCCommandParser.WarningContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.warning"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitWarning([NotNull] MCCommandParser.WarningContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.distance"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterDistance([NotNull] MCCommandParser.DistanceContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.distance"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitDistance([NotNull] MCCommandParser.DistanceContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.xp"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterXp([NotNull] MCCommandParser.XpContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.xp"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitXp([NotNull] MCCommandParser.XpContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.keywordValue"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterKeywordValue([NotNull] MCCommandParser.KeywordValueContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.keywordValue"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitKeywordValue([NotNull] MCCommandParser.KeywordValueContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.advancementKey"/>.
 	/// </summary>
@@ -730,6 +4340,36 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitAttributeKey([NotNull] MCCommandParser.AttributeKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.banKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterBanKey([NotNull] MCCommandParser.BanKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.banKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitBanKey([NotNull] MCCommandParser.BanKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.banIpKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterBanIpKey([NotNull] MCCommandParser.BanIpKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.banIpKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitBanIpKey([NotNull] MCCommandParser.BanIpKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.banlistKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterBanlistKey([NotNull] MCCommandParser.BanlistKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.banlistKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitBanlistKey([NotNull] MCCommandParser.BanlistKeyContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.bossbarKey"/>.
 	/// </summary>
@@ -760,6 +4400,16 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitCloneKey([NotNull] MCCommandParser.CloneKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.computeKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterComputeKey([NotNull] MCCommandParser.ComputeKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.computeKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitComputeKey([NotNull] MCCommandParser.ComputeKeyContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.damageKey"/>.
 	/// </summary>
@@ -811,6 +4461,26 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitDefaultgamemodeKey([NotNull] MCCommandParser.DefaultgamemodeKeyContext context);
 	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.deopKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterDeopKey([NotNull] MCCommandParser.DeopKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.deopKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitDeopKey([NotNull] MCCommandParser.DeopKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.dialogKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterDialogKey([NotNull] MCCommandParser.DialogKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.dialogKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitDialogKey([NotNull] MCCommandParser.DialogKeyContext context);
+	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.difficultyKey"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -860,6 +4530,16 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitExperienceKey([NotNull] MCCommandParser.ExperienceKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.fetchprofileKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterFetchprofileKey([NotNull] MCCommandParser.FetchprofileKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.fetchprofileKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitFetchprofileKey([NotNull] MCCommandParser.FetchprofileKeyContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.fillKey"/>.
 	/// </summary>
@@ -1031,6 +4711,36 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitMsgKey([NotNull] MCCommandParser.MsgKeyContext context);
 	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.opKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterOpKey([NotNull] MCCommandParser.OpKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.opKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitOpKey([NotNull] MCCommandParser.OpKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.pardonKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPardonKey([NotNull] MCCommandParser.PardonKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.pardonKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPardonKey([NotNull] MCCommandParser.PardonKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.pardonIpKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPardonIpKey([NotNull] MCCommandParser.PardonIpKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.pardonIpKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPardonIpKey([NotNull] MCCommandParser.PardonIpKeyContext context);
+	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.particleKey"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -1040,6 +4750,16 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitParticleKey([NotNull] MCCommandParser.ParticleKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.perfKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPerfKey([NotNull] MCCommandParser.PerfKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.perfKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPerfKey([NotNull] MCCommandParser.PerfKeyContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.placeKey"/>.
 	/// </summary>
@@ -1061,6 +4781,16 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitPlaysoundKey([NotNull] MCCommandParser.PlaysoundKeyContext context);
 	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.posteffectKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPosteffectKey([NotNull] MCCommandParser.PosteffectKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.posteffectKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPosteffectKey([NotNull] MCCommandParser.PosteffectKeyContext context);
+	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.publishKey"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -1070,6 +4800,16 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitPublishKey([NotNull] MCCommandParser.PublishKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.randomKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRandomKey([NotNull] MCCommandParser.RandomKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.randomKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRandomKey([NotNull] MCCommandParser.RandomKeyContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.recipeKey"/>.
 	/// </summary>
@@ -1110,6 +4850,46 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitRideKey([NotNull] MCCommandParser.RideKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.rotateKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterRotateKey([NotNull] MCCommandParser.RotateKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.rotateKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitRotateKey([NotNull] MCCommandParser.RotateKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.saveAllKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSaveAllKey([NotNull] MCCommandParser.SaveAllKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.saveAllKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSaveAllKey([NotNull] MCCommandParser.SaveAllKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.saveOffKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSaveOffKey([NotNull] MCCommandParser.SaveOffKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.saveOffKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSaveOffKey([NotNull] MCCommandParser.SaveOffKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.saveOnKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSaveOnKey([NotNull] MCCommandParser.SaveOnKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.saveOnKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSaveOnKey([NotNull] MCCommandParser.SaveOnKeyContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.sayKey"/>.
 	/// </summary>
@@ -1161,6 +4941,16 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitSetblockKey([NotNull] MCCommandParser.SetblockKeyContext context);
 	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.setidletimeoutKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSetidletimeoutKey([NotNull] MCCommandParser.SetidletimeoutKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.setidletimeoutKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSetidletimeoutKey([NotNull] MCCommandParser.SetidletimeoutKeyContext context);
+	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.setworldspawnKey"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -1201,6 +4991,16 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitSpreadplayersKey([NotNull] MCCommandParser.SpreadplayersKeyContext context);
 	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.stopKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterStopKey([NotNull] MCCommandParser.StopKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.stopKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitStopKey([NotNull] MCCommandParser.StopKeyContext context);
+	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.stopsoundKey"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -1211,6 +5011,16 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitStopsoundKey([NotNull] MCCommandParser.StopsoundKeyContext context);
 	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.stopwatchKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterStopwatchKey([NotNull] MCCommandParser.StopwatchKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.stopwatchKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitStopwatchKey([NotNull] MCCommandParser.StopwatchKeyContext context);
+	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.summonKey"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -1220,6 +5030,16 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitSummonKey([NotNull] MCCommandParser.SummonKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.swingKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSwingKey([NotNull] MCCommandParser.SwingKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.swingKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSwingKey([NotNull] MCCommandParser.SwingKeyContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.tagKey"/>.
 	/// </summary>
@@ -1281,6 +5101,26 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitTellrawKey([NotNull] MCCommandParser.TellrawKeyContext context);
 	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.testKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTestKey([NotNull] MCCommandParser.TestKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.testKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTestKey([NotNull] MCCommandParser.TestKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.tickKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTickKey([NotNull] MCCommandParser.TickKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.tickKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTickKey([NotNull] MCCommandParser.TickKeyContext context);
+	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.timeKey"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -1321,6 +5161,16 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitTpKey([NotNull] MCCommandParser.TpKeyContext context);
 	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.transferKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTransferKey([NotNull] MCCommandParser.TransferKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.transferKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTransferKey([NotNull] MCCommandParser.TransferKeyContext context);
+	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.triggerKey"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -1331,6 +5181,46 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitTriggerKey([NotNull] MCCommandParser.TriggerKeyContext context);
 	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.unpublishKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterUnpublishKey([NotNull] MCCommandParser.UnpublishKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.unpublishKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitUnpublishKey([NotNull] MCCommandParser.UnpublishKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.versionKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterVersionKey([NotNull] MCCommandParser.VersionKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.versionKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitVersionKey([NotNull] MCCommandParser.VersionKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.wKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterWKey([NotNull] MCCommandParser.WKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.wKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitWKey([NotNull] MCCommandParser.WKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.waypointKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterWaypointKey([NotNull] MCCommandParser.WaypointKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.waypointKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitWaypointKey([NotNull] MCCommandParser.WaypointKeyContext context);
+	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.weatherKey"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -1340,6 +5230,16 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitWeatherKey([NotNull] MCCommandParser.WeatherKeyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.whitelistKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterWhitelistKey([NotNull] MCCommandParser.WhitelistKeyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.whitelistKey"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitWhitelistKey([NotNull] MCCommandParser.WhitelistKeyContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.worldborderKey"/>.
 	/// </summary>
@@ -1361,1885 +5261,995 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitXpKey([NotNull] MCCommandParser.XpKeyContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.axeLengthKey"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.wordValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterAxeLengthKey([NotNull] MCCommandParser.AxeLengthKeyContext context);
+	void EnterWordValue([NotNull] MCCommandParser.WordValueContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.axeLengthKey"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.wordValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitAxeLengthKey([NotNull] MCCommandParser.AxeLengthKeyContext context);
+	void ExitWordValue([NotNull] MCCommandParser.WordValueContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.viewRotationKey"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.resourcePath"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterViewRotationKey([NotNull] MCCommandParser.ViewRotationKeyContext context);
+	void EnterResourcePath([NotNull] MCCommandParser.ResourcePathContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.viewRotationKey"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.resourcePath"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitViewRotationKey([NotNull] MCCommandParser.ViewRotationKeyContext context);
+	void ExitResourcePath([NotNull] MCCommandParser.ResourcePathContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.level"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.resourceLocationValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterLevel([NotNull] MCCommandParser.LevelContext context);
+	void EnterResourceLocationValue([NotNull] MCCommandParser.ResourceLocationValueContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.level"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.resourceLocationValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitLevel([NotNull] MCCommandParser.LevelContext context);
+	void ExitResourceLocationValue([NotNull] MCCommandParser.ResourceLocationValueContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.scoreKey"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.resourceIdValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterScoreKey([NotNull] MCCommandParser.ScoreKeyContext context);
+	void EnterResourceIdValue([NotNull] MCCommandParser.ResourceIdValueContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.scoreKey"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.resourceIdValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitScoreKey([NotNull] MCCommandParser.ScoreKeyContext context);
+	void ExitResourceIdValue([NotNull] MCCommandParser.ResourceIdValueContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.limit"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.quotedAtom"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterLimit([NotNull] MCCommandParser.LimitContext context);
+	void EnterQuotedAtom([NotNull] MCCommandParser.QuotedAtomContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.limit"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.quotedAtom"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitLimit([NotNull] MCCommandParser.LimitContext context);
+	void ExitQuotedAtom([NotNull] MCCommandParser.QuotedAtomContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.typeKey"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.numberValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterTypeKey([NotNull] MCCommandParser.TypeKeyContext context);
+	void EnterNumberValue([NotNull] MCCommandParser.NumberValueContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.typeKey"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.numberValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitTypeKey([NotNull] MCCommandParser.TypeKeyContext context);
+	void ExitNumberValue([NotNull] MCCommandParser.NumberValueContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.nbt"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.coordinateValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterNbt([NotNull] MCCommandParser.NbtContext context);
+	void EnterCoordinateValue([NotNull] MCCommandParser.CoordinateValueContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.nbt"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.coordinateValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitNbt([NotNull] MCCommandParser.NbtContext context);
+	void ExitCoordinateValue([NotNull] MCCommandParser.CoordinateValueContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.sortKey"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.rangeValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterSortKey([NotNull] MCCommandParser.SortKeyContext context);
+	void EnterRangeValue([NotNull] MCCommandParser.RangeValueContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.sortKey"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.rangeValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitSortKey([NotNull] MCCommandParser.SortKeyContext context);
+	void ExitRangeValue([NotNull] MCCommandParser.RangeValueContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.divisionEqual"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.integerArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterDivisionEqual([NotNull] MCCommandParser.DivisionEqualContext context);
+	void EnterIntegerArgument([NotNull] MCCommandParser.IntegerArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.divisionEqual"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.integerArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitDivisionEqual([NotNull] MCCommandParser.DivisionEqualContext context);
+	void ExitIntegerArgument([NotNull] MCCommandParser.IntegerArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.multiplicationEqual"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.intRangeArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterMultiplicationEqual([NotNull] MCCommandParser.MultiplicationEqualContext context);
+	void EnterIntRangeArgument([NotNull] MCCommandParser.IntRangeArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.multiplicationEqual"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.intRangeArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitMultiplicationEqual([NotNull] MCCommandParser.MultiplicationEqualContext context);
+	void ExitIntRangeArgument([NotNull] MCCommandParser.IntRangeArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.additionEqual"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.floatRangeArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterAdditionEqual([NotNull] MCCommandParser.AdditionEqualContext context);
+	void EnterFloatRangeArgument([NotNull] MCCommandParser.FloatRangeArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.additionEqual"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.floatRangeArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitAdditionEqual([NotNull] MCCommandParser.AdditionEqualContext context);
+	void ExitFloatRangeArgument([NotNull] MCCommandParser.FloatRangeArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.subtractionEqual"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.doubleArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterSubtractionEqual([NotNull] MCCommandParser.SubtractionEqualContext context);
+	void EnterDoubleArgument([NotNull] MCCommandParser.DoubleArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.subtractionEqual"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.doubleArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitSubtractionEqual([NotNull] MCCommandParser.SubtractionEqualContext context);
+	void ExitDoubleArgument([NotNull] MCCommandParser.DoubleArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.remainderEqual"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.floatArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterRemainderEqual([NotNull] MCCommandParser.RemainderEqualContext context);
+	void EnterFloatArgument([NotNull] MCCommandParser.FloatArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.remainderEqual"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.floatArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitRemainderEqual([NotNull] MCCommandParser.RemainderEqualContext context);
+	void ExitFloatArgument([NotNull] MCCommandParser.FloatArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.lessThan"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.timeArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterLessThan([NotNull] MCCommandParser.LessThanContext context);
+	void EnterTimeArgument([NotNull] MCCommandParser.TimeArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.lessThan"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.timeArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitLessThan([NotNull] MCCommandParser.LessThanContext context);
+	void ExitTimeArgument([NotNull] MCCommandParser.TimeArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.lessThanOrEqualTo"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.boolArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterLessThanOrEqualTo([NotNull] MCCommandParser.LessThanOrEqualToContext context);
+	void EnterBoolArgument([NotNull] MCCommandParser.BoolArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.lessThanOrEqualTo"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.boolArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitLessThanOrEqualTo([NotNull] MCCommandParser.LessThanOrEqualToContext context);
+	void ExitBoolArgument([NotNull] MCCommandParser.BoolArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.equal"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.uuidArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterEqual([NotNull] MCCommandParser.EqualContext context);
+	void EnterUuidArgument([NotNull] MCCommandParser.UuidArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.equal"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.uuidArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitEqual([NotNull] MCCommandParser.EqualContext context);
+	void ExitUuidArgument([NotNull] MCCommandParser.UuidArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.greaterThan"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.blockPosArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterGreaterThan([NotNull] MCCommandParser.GreaterThanContext context);
+	void EnterBlockPosArgument([NotNull] MCCommandParser.BlockPosArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.greaterThan"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.blockPosArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitGreaterThan([NotNull] MCCommandParser.GreaterThanContext context);
+	void ExitBlockPosArgument([NotNull] MCCommandParser.BlockPosArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.greaterThanOrEqualTo"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.columnPosArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterGreaterThanOrEqualTo([NotNull] MCCommandParser.GreaterThanOrEqualToContext context);
+	void EnterColumnPosArgument([NotNull] MCCommandParser.ColumnPosArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.greaterThanOrEqualTo"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.columnPosArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitGreaterThanOrEqualTo([NotNull] MCCommandParser.GreaterThanOrEqualToContext context);
+	void ExitColumnPosArgument([NotNull] MCCommandParser.ColumnPosArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.greaterThanLessThan"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.vec2Argument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterGreaterThanLessThan([NotNull] MCCommandParser.GreaterThanLessThanContext context);
+	void EnterVec2Argument([NotNull] MCCommandParser.Vec2ArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.greaterThanLessThan"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.vec2Argument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitGreaterThanLessThan([NotNull] MCCommandParser.GreaterThanLessThanContext context);
+	void ExitVec2Argument([NotNull] MCCommandParser.Vec2ArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.add"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.vec3Argument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterAdd([NotNull] MCCommandParser.AddContext context);
+	void EnterVec3Argument([NotNull] MCCommandParser.Vec3ArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.add"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.vec3Argument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitAdd([NotNull] MCCommandParser.AddContext context);
+	void ExitVec3Argument([NotNull] MCCommandParser.Vec3ArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.remove"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.rotationArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterRemove([NotNull] MCCommandParser.RemoveContext context);
+	void EnterRotationArgument([NotNull] MCCommandParser.RotationArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.remove"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.rotationArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitRemove([NotNull] MCCommandParser.RemoveContext context);
+	void ExitRotationArgument([NotNull] MCCommandParser.RotationArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.value"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.entityAnchorArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterValue([NotNull] MCCommandParser.ValueContext context);
+	void EnterEntityAnchorArgument([NotNull] MCCommandParser.EntityAnchorArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.value"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.entityAnchorArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitValue([NotNull] MCCommandParser.ValueContext context);
+	void ExitEntityAnchorArgument([NotNull] MCCommandParser.EntityAnchorArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.set"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.heightmapArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterSet([NotNull] MCCommandParser.SetContext context);
+	void EnterHeightmapArgument([NotNull] MCCommandParser.HeightmapArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.set"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.heightmapArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitSet([NotNull] MCCommandParser.SetContext context);
+	void ExitHeightmapArgument([NotNull] MCCommandParser.HeightmapArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.multiply"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.swizzleArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterMultiply([NotNull] MCCommandParser.MultiplyContext context);
+	void EnterSwizzleArgument([NotNull] MCCommandParser.SwizzleArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.multiply"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.swizzleArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitMultiply([NotNull] MCCommandParser.MultiplyContext context);
+	void ExitSwizzleArgument([NotNull] MCCommandParser.SwizzleArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.multiply_base"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.templateMirrorArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterMultiply_base([NotNull] MCCommandParser.Multiply_baseContext context);
+	void EnterTemplateMirrorArgument([NotNull] MCCommandParser.TemplateMirrorArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.multiply_base"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.templateMirrorArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitMultiply_base([NotNull] MCCommandParser.Multiply_baseContext context);
+	void ExitTemplateMirrorArgument([NotNull] MCCommandParser.TemplateMirrorArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.max"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.templateRotationArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterMax([NotNull] MCCommandParser.MaxContext context);
+	void EnterTemplateRotationArgument([NotNull] MCCommandParser.TemplateRotationArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.max"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.templateRotationArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitMax([NotNull] MCCommandParser.MaxContext context);
+	void ExitTemplateRotationArgument([NotNull] MCCommandParser.TemplateRotationArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.players"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.swingAnimationArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterPlayers([NotNull] MCCommandParser.PlayersContext context);
+	void EnterSwingAnimationArgument([NotNull] MCCommandParser.SwingAnimationArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.players"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.swingAnimationArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitPlayers([NotNull] MCCommandParser.PlayersContext context);
+	void ExitSwingAnimationArgument([NotNull] MCCommandParser.SwingAnimationArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.visible"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.teamColorArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterVisible([NotNull] MCCommandParser.VisibleContext context);
+	void EnterTeamColorArgument([NotNull] MCCommandParser.TeamColorArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.visible"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.teamColorArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitVisible([NotNull] MCCommandParser.VisibleContext context);
+	void ExitTeamColorArgument([NotNull] MCCommandParser.TeamColorArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.color"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.gamemodeArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterColor([NotNull] MCCommandParser.ColorContext context);
+	void EnterGamemodeArgument([NotNull] MCCommandParser.GamemodeArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.color"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.gamemodeArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitColor([NotNull] MCCommandParser.ColorContext context);
+	void ExitGamemodeArgument([NotNull] MCCommandParser.GamemodeArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.name"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.teamArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterName([NotNull] MCCommandParser.NameContext context);
+	void EnterTeamArgument([NotNull] MCCommandParser.TeamArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.name"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.teamArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitName([NotNull] MCCommandParser.NameContext context);
+	void ExitTeamArgument([NotNull] MCCommandParser.TeamArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.style"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.objectiveArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterStyle([NotNull] MCCommandParser.StyleContext context);
+	void EnterObjectiveArgument([NotNull] MCCommandParser.ObjectiveArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.style"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.objectiveArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitStyle([NotNull] MCCommandParser.StyleContext context);
+	void ExitObjectiveArgument([NotNull] MCCommandParser.ObjectiveArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.filtered"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.objectiveCriteriaArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterFiltered([NotNull] MCCommandParser.FilteredContext context);
+	void EnterObjectiveCriteriaArgument([NotNull] MCCommandParser.ObjectiveCriteriaArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.filtered"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.objectiveCriteriaArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitFiltered([NotNull] MCCommandParser.FilteredContext context);
+	void ExitObjectiveCriteriaArgument([NotNull] MCCommandParser.ObjectiveCriteriaArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.masked"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.objectiveCriteriaAtom"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterMasked([NotNull] MCCommandParser.MaskedContext context);
+	void EnterObjectiveCriteriaAtom([NotNull] MCCommandParser.ObjectiveCriteriaAtomContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.masked"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.objectiveCriteriaAtom"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitMasked([NotNull] MCCommandParser.MaskedContext context);
+	void ExitObjectiveCriteriaAtom([NotNull] MCCommandParser.ObjectiveCriteriaAtomContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.replace"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.scoreboardSlotArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterReplace([NotNull] MCCommandParser.ReplaceContext context);
+	void EnterScoreboardSlotArgument([NotNull] MCCommandParser.ScoreboardSlotArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.replace"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.scoreboardSlotArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitReplace([NotNull] MCCommandParser.ReplaceContext context);
+	void ExitScoreboardSlotArgument([NotNull] MCCommandParser.ScoreboardSlotArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.force"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.operationArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterForce([NotNull] MCCommandParser.ForceContext context);
+	void EnterOperationArgument([NotNull] MCCommandParser.OperationArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.force"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.operationArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitForce([NotNull] MCCommandParser.ForceContext context);
+	void ExitOperationArgument([NotNull] MCCommandParser.OperationArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.move"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.resourceLocationArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterMove([NotNull] MCCommandParser.MoveContext context);
+	void EnterResourceLocationArgument([NotNull] MCCommandParser.ResourceLocationArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.move"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.resourceLocationArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitMove([NotNull] MCCommandParser.MoveContext context);
+	void ExitResourceLocationArgument([NotNull] MCCommandParser.ResourceLocationArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.normal"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.resourceArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterNormal([NotNull] MCCommandParser.NormalContext context);
+	void EnterResourceArgument([NotNull] MCCommandParser.ResourceArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.normal"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.resourceArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitNormal([NotNull] MCCommandParser.NormalContext context);
+	void ExitResourceArgument([NotNull] MCCommandParser.ResourceArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.to"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.resourceOrTagArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterTo([NotNull] MCCommandParser.ToContext context);
+	void EnterResourceOrTagArgument([NotNull] MCCommandParser.ResourceOrTagArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.to"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.resourceOrTagArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitTo([NotNull] MCCommandParser.ToContext context);
+	void ExitResourceOrTagArgument([NotNull] MCCommandParser.ResourceOrTagArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.by"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.resourceSelectorArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterBy([NotNull] MCCommandParser.ByContext context);
+	void EnterResourceSelectorArgument([NotNull] MCCommandParser.ResourceSelectorArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.by"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.resourceSelectorArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitBy([NotNull] MCCommandParser.ByContext context);
+	void ExitResourceSelectorArgument([NotNull] MCCommandParser.ResourceSelectorArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.merge"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.functionArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterMerge([NotNull] MCCommandParser.MergeContext context);
+	void EnterFunctionArgument([NotNull] MCCommandParser.FunctionArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.merge"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.functionArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitMerge([NotNull] MCCommandParser.MergeContext context);
+	void ExitFunctionArgument([NotNull] MCCommandParser.FunctionArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.modify"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.dimensionArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterModify([NotNull] MCCommandParser.ModifyContext context);
+	void EnterDimensionArgument([NotNull] MCCommandParser.DimensionArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.modify"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.dimensionArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitModify([NotNull] MCCommandParser.ModifyContext context);
+	void ExitDimensionArgument([NotNull] MCCommandParser.DimensionArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.block"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.lootTableArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterBlock([NotNull] MCCommandParser.BlockContext context);
+	void EnterLootTableArgument([NotNull] MCCommandParser.LootTableArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.block"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.lootTableArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitBlock([NotNull] MCCommandParser.BlockContext context);
+	void ExitLootTableArgument([NotNull] MCCommandParser.LootTableArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.entity"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.lootModifierArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterEntity([NotNull] MCCommandParser.EntityContext context);
+	void EnterLootModifierArgument([NotNull] MCCommandParser.LootModifierArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.entity"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.lootModifierArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitEntity([NotNull] MCCommandParser.EntityContext context);
+	void ExitLootModifierArgument([NotNull] MCCommandParser.LootModifierArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.storage"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.lootPredicateArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterStorage([NotNull] MCCommandParser.StorageContext context);
+	void EnterLootPredicateArgument([NotNull] MCCommandParser.LootPredicateArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.storage"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.lootPredicateArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitStorage([NotNull] MCCommandParser.StorageContext context);
+	void ExitLootPredicateArgument([NotNull] MCCommandParser.LootPredicateArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.stringKey"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.featureArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterStringKey([NotNull] MCCommandParser.StringKeyContext context);
+	void EnterFeatureArgument([NotNull] MCCommandParser.FeatureArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.stringKey"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.featureArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitStringKey([NotNull] MCCommandParser.StringKeyContext context);
+	void ExitFeatureArgument([NotNull] MCCommandParser.FeatureArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.as"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.dialogArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterAs([NotNull] MCCommandParser.AsContext context);
+	void EnterDialogArgument([NotNull] MCCommandParser.DialogArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.as"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.dialogArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitAs([NotNull] MCCommandParser.AsContext context);
+	void ExitDialogArgument([NotNull] MCCommandParser.DialogArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.grant"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.contextFloatProviderArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterGrant([NotNull] MCCommandParser.GrantContext context);
+	void EnterContextFloatProviderArgument([NotNull] MCCommandParser.ContextFloatProviderArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.grant"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.contextFloatProviderArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitGrant([NotNull] MCCommandParser.GrantContext context);
+	void ExitContextFloatProviderArgument([NotNull] MCCommandParser.ContextFloatProviderArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.revoke"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.contextIntProviderArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterRevoke([NotNull] MCCommandParser.RevokeContext context);
+	void EnterContextIntProviderArgument([NotNull] MCCommandParser.ContextIntProviderArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.revoke"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.contextIntProviderArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitRevoke([NotNull] MCCommandParser.RevokeContext context);
+	void ExitContextIntProviderArgument([NotNull] MCCommandParser.ContextIntProviderArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.everything"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.selectorArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterEverything([NotNull] MCCommandParser.EverythingContext context);
+	void EnterSelectorArgument([NotNull] MCCommandParser.SelectorArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.everything"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.selectorArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitEverything([NotNull] MCCommandParser.EverythingContext context);
+	void ExitSelectorArgument([NotNull] MCCommandParser.SelectorArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.only"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.selectorName"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterOnly([NotNull] MCCommandParser.OnlyContext context);
+	void EnterSelectorName([NotNull] MCCommandParser.SelectorNameContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.only"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.selectorName"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitOnly([NotNull] MCCommandParser.OnlyContext context);
+	void ExitSelectorName([NotNull] MCCommandParser.SelectorNameContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.from"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.selectorParameter"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterFrom([NotNull] MCCommandParser.FromContext context);
+	void EnterSelectorParameter([NotNull] MCCommandParser.SelectorParameterContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.from"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.selectorParameter"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitFrom([NotNull] MCCommandParser.FromContext context);
+	void ExitSelectorParameter([NotNull] MCCommandParser.SelectorParameterContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.through"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.selectorEntry"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterThrough([NotNull] MCCommandParser.ThroughContext context);
+	void EnterSelectorEntry([NotNull] MCCommandParser.SelectorEntryContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.through"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.selectorEntry"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitThrough([NotNull] MCCommandParser.ThroughContext context);
+	void ExitSelectorEntry([NotNull] MCCommandParser.SelectorEntryContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.until"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.selectorKey"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterUntil([NotNull] MCCommandParser.UntilContext context);
+	void EnterSelectorKey([NotNull] MCCommandParser.SelectorKeyContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.until"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.selectorKey"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitUntil([NotNull] MCCommandParser.UntilContext context);
+	void ExitSelectorKey([NotNull] MCCommandParser.SelectorKeyContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.base"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.selectorValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterBase([NotNull] MCCommandParser.BaseContext context);
+	void EnterSelectorValue([NotNull] MCCommandParser.SelectorValueContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.base"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.selectorValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitBase([NotNull] MCCommandParser.BaseContext context);
+	void ExitSelectorValue([NotNull] MCCommandParser.SelectorValueContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.get"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.selectorValueAtom"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterGet([NotNull] MCCommandParser.GetContext context);
+	void EnterSelectorValueAtom([NotNull] MCCommandParser.SelectorValueAtomContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.get"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.selectorValueAtom"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitGet([NotNull] MCCommandParser.GetContext context);
+	void ExitSelectorValueAtom([NotNull] MCCommandParser.SelectorValueAtomContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.modifier"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.entityArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterModifier([NotNull] MCCommandParser.ModifierContext context);
+	void EnterEntityArgument([NotNull] MCCommandParser.EntityArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.modifier"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.entityArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitModifier([NotNull] MCCommandParser.ModifierContext context);
+	void ExitEntityArgument([NotNull] MCCommandParser.EntityArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.available"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.gameProfileArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterAvailable([NotNull] MCCommandParser.AvailableContext context);
+	void EnterGameProfileArgument([NotNull] MCCommandParser.GameProfileArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.available"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.gameProfileArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitAvailable([NotNull] MCCommandParser.AvailableContext context);
+	void ExitGameProfileArgument([NotNull] MCCommandParser.GameProfileArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.enable"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.scoreHolderArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterEnable([NotNull] MCCommandParser.EnableContext context);
+	void EnterScoreHolderArgument([NotNull] MCCommandParser.ScoreHolderArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.enable"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.scoreHolderArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitEnable([NotNull] MCCommandParser.EnableContext context);
+	void ExitScoreHolderArgument([NotNull] MCCommandParser.ScoreHolderArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.after"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.particleArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterAfter([NotNull] MCCommandParser.AfterContext context);
+	void EnterParticleArgument([NotNull] MCCommandParser.ParticleArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.after"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.particleArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitAfter([NotNull] MCCommandParser.AfterContext context);
+	void ExitParticleArgument([NotNull] MCCommandParser.ParticleArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.before"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.styleArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterBefore([NotNull] MCCommandParser.BeforeContext context);
+	void EnterStyleArgument([NotNull] MCCommandParser.StyleArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.before"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.styleArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitBefore([NotNull] MCCommandParser.BeforeContext context);
+	void ExitStyleArgument([NotNull] MCCommandParser.StyleArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.first"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.hexColorArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterFirst([NotNull] MCCommandParser.FirstContext context);
+	void EnterHexColorArgument([NotNull] MCCommandParser.HexColorArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.first"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.hexColorArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitFirst([NotNull] MCCommandParser.FirstContext context);
+	void ExitHexColorArgument([NotNull] MCCommandParser.HexColorArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.last"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.quotedStringArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterLast([NotNull] MCCommandParser.LastContext context);
+	void EnterQuotedStringArgument([NotNull] MCCommandParser.QuotedStringArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.last"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.quotedStringArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitLast([NotNull] MCCommandParser.LastContext context);
+	void ExitQuotedStringArgument([NotNull] MCCommandParser.QuotedStringArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.disable"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.wordArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterDisable([NotNull] MCCommandParser.DisableContext context);
+	void EnterWordArgument([NotNull] MCCommandParser.WordArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.disable"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.wordArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitDisable([NotNull] MCCommandParser.DisableContext context);
+	void ExitWordArgument([NotNull] MCCommandParser.WordArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.start"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.greedyStringArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterStart([NotNull] MCCommandParser.StartContext context);
+	void EnterGreedyStringArgument([NotNull] MCCommandParser.GreedyStringArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.start"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.greedyStringArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitStart([NotNull] MCCommandParser.StartContext context);
+	void ExitGreedyStringArgument([NotNull] MCCommandParser.GreedyStringArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.stop"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.messageArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterStop([NotNull] MCCommandParser.StopContext context);
+	void EnterMessageArgument([NotNull] MCCommandParser.MessageArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.stop"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.messageArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitStop([NotNull] MCCommandParser.StopContext context);
+	void ExitMessageArgument([NotNull] MCCommandParser.MessageArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.infinite"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.componentArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterInfinite([NotNull] MCCommandParser.InfiniteContext context);
+	void EnterComponentArgument([NotNull] MCCommandParser.ComponentArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.infinite"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.componentArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitInfinite([NotNull] MCCommandParser.InfiniteContext context);
+	void ExitComponentArgument([NotNull] MCCommandParser.ComponentArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.easy"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.sNbt"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterEasy([NotNull] MCCommandParser.EasyContext context);
+	void EnterSNbt([NotNull] MCCommandParser.SNbtContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.easy"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.sNbt"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitEasy([NotNull] MCCommandParser.EasyContext context);
+	void ExitSNbt([NotNull] MCCommandParser.SNbtContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.hard"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.nbtCompoundTagArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterHard([NotNull] MCCommandParser.HardContext context);
+	void EnterNbtCompoundTagArgument([NotNull] MCCommandParser.NbtCompoundTagArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.hard"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.nbtCompoundTagArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitHard([NotNull] MCCommandParser.HardContext context);
+	void ExitNbtCompoundTagArgument([NotNull] MCCommandParser.NbtCompoundTagArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.peaceful"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.nbtTagArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterPeaceful([NotNull] MCCommandParser.PeacefulContext context);
+	void EnterNbtTagArgument([NotNull] MCCommandParser.NbtTagArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.peaceful"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.nbtTagArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitPeaceful([NotNull] MCCommandParser.PeacefulContext context);
+	void ExitNbtTagArgument([NotNull] MCCommandParser.NbtTagArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.eyes"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.nbtCompound"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterEyes([NotNull] MCCommandParser.EyesContext context);
+	void EnterNbtCompound([NotNull] MCCommandParser.NbtCompoundContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.eyes"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.nbtCompound"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitEyes([NotNull] MCCommandParser.EyesContext context);
+	void ExitNbtCompound([NotNull] MCCommandParser.NbtCompoundContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.feet"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.nbtPair"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterFeet([NotNull] MCCommandParser.FeetContext context);
+	void EnterNbtPair([NotNull] MCCommandParser.NbtPairContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.feet"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.nbtPair"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitFeet([NotNull] MCCommandParser.FeetContext context);
+	void ExitNbtPair([NotNull] MCCommandParser.NbtPairContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.all"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.nbtKey"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterAll([NotNull] MCCommandParser.AllContext context);
+	void EnterNbtKey([NotNull] MCCommandParser.NbtKeyContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.all"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.nbtKey"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitAll([NotNull] MCCommandParser.AllContext context);
+	void ExitNbtKey([NotNull] MCCommandParser.NbtKeyContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.biome"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.nbtList"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterBiome([NotNull] MCCommandParser.BiomeContext context);
+	void EnterNbtList([NotNull] MCCommandParser.NbtListContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.biome"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.nbtList"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitBiome([NotNull] MCCommandParser.BiomeContext context);
+	void ExitNbtList([NotNull] MCCommandParser.NbtListContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.blocks"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.listTypePrefix"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterBlocks([NotNull] MCCommandParser.BlocksContext context);
+	void EnterListTypePrefix([NotNull] MCCommandParser.ListTypePrefixContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.blocks"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.listTypePrefix"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitBlocks([NotNull] MCCommandParser.BlocksContext context);
+	void ExitListTypePrefix([NotNull] MCCommandParser.ListTypePrefixContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.dimension"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.nbtValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterDimension([NotNull] MCCommandParser.DimensionContext context);
+	void EnterNbtValue([NotNull] MCCommandParser.NbtValueContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.dimension"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.nbtValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitDimension([NotNull] MCCommandParser.DimensionContext context);
+	void ExitNbtValue([NotNull] MCCommandParser.NbtValueContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.loaded"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.nbtPath"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterLoaded([NotNull] MCCommandParser.LoadedContext context);
+	void EnterNbtPath([NotNull] MCCommandParser.NbtPathContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.loaded"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.nbtPath"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitLoaded([NotNull] MCCommandParser.LoadedContext context);
+	void ExitNbtPath([NotNull] MCCommandParser.NbtPathContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.predicate"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.nbtPathItem"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterPredicate([NotNull] MCCommandParser.PredicateContext context);
+	void EnterNbtPathItem([NotNull] MCCommandParser.NbtPathItemContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.predicate"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.nbtPathItem"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitPredicate([NotNull] MCCommandParser.PredicateContext context);
+	void ExitNbtPathItem([NotNull] MCCommandParser.NbtPathItemContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.score"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.nbtPathKey"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterScore([NotNull] MCCommandParser.ScoreContext context);
+	void EnterNbtPathKey([NotNull] MCCommandParser.NbtPathKeyContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.score"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.nbtPathKey"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitScore([NotNull] MCCommandParser.ScoreContext context);
+	void ExitNbtPathKey([NotNull] MCCommandParser.NbtPathKeyContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.matches"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.nbtPathArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterMatches([NotNull] MCCommandParser.MatchesContext context);
+	void EnterNbtPathArgument([NotNull] MCCommandParser.NbtPathArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.matches"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.nbtPathArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitMatches([NotNull] MCCommandParser.MatchesContext context);
+	void ExitNbtPathArgument([NotNull] MCCommandParser.NbtPathArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.attacker"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.itemId"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterAttacker([NotNull] MCCommandParser.AttackerContext context);
+	void EnterItemId([NotNull] MCCommandParser.ItemIdContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.attacker"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.itemId"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitAttacker([NotNull] MCCommandParser.AttackerContext context);
+	void ExitItemId([NotNull] MCCommandParser.ItemIdContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.controller"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.itemComponentList"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterController([NotNull] MCCommandParser.ControllerContext context);
+	void EnterItemComponentList([NotNull] MCCommandParser.ItemComponentListContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.controller"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.itemComponentList"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitController([NotNull] MCCommandParser.ControllerContext context);
+	void ExitItemComponentList([NotNull] MCCommandParser.ItemComponentListContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.leasher"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.itemComponent"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterLeasher([NotNull] MCCommandParser.LeasherContext context);
+	void EnterItemComponent([NotNull] MCCommandParser.ItemComponentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.leasher"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.itemComponent"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitLeasher([NotNull] MCCommandParser.LeasherContext context);
+	void ExitItemComponent([NotNull] MCCommandParser.ItemComponentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.origin"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.itemComponentKey"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterOrigin([NotNull] MCCommandParser.OriginContext context);
+	void EnterItemComponentKey([NotNull] MCCommandParser.ItemComponentKeyContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.origin"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.itemComponentKey"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitOrigin([NotNull] MCCommandParser.OriginContext context);
+	void ExitItemComponentKey([NotNull] MCCommandParser.ItemComponentKeyContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.owner"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.itemComponentValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterOwner([NotNull] MCCommandParser.OwnerContext context);
+	void EnterItemComponentValue([NotNull] MCCommandParser.ItemComponentValueContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.owner"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.itemComponentValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitOwner([NotNull] MCCommandParser.OwnerContext context);
+	void ExitItemComponentValue([NotNull] MCCommandParser.ItemComponentValueContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.passengers"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.itemStackArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterPassengers([NotNull] MCCommandParser.PassengersContext context);
+	void EnterItemStackArgument([NotNull] MCCommandParser.ItemStackArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.passengers"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.itemStackArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitPassengers([NotNull] MCCommandParser.PassengersContext context);
+	void ExitItemStackArgument([NotNull] MCCommandParser.ItemStackArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.target"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.itemPredicateArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterTarget([NotNull] MCCommandParser.TargetContext context);
+	void EnterItemPredicateArgument([NotNull] MCCommandParser.ItemPredicateArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.target"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.itemPredicateArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitTarget([NotNull] MCCommandParser.TargetContext context);
+	void ExitItemPredicateArgument([NotNull] MCCommandParser.ItemPredicateArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.vehicle"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.blockId"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterVehicle([NotNull] MCCommandParser.VehicleContext context);
+	void EnterBlockId([NotNull] MCCommandParser.BlockIdContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.vehicle"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.blockId"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitVehicle([NotNull] MCCommandParser.VehicleContext context);
+	void ExitBlockId([NotNull] MCCommandParser.BlockIdContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.motion_blocking"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.blockArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterMotion_blocking([NotNull] MCCommandParser.Motion_blockingContext context);
+	void EnterBlockArgument([NotNull] MCCommandParser.BlockArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.motion_blocking"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.blockArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitMotion_blocking([NotNull] MCCommandParser.Motion_blockingContext context);
+	void ExitBlockArgument([NotNull] MCCommandParser.BlockArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.motion_blocking_no_leaves"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.blockStateList"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterMotion_blocking_no_leaves([NotNull] MCCommandParser.Motion_blocking_no_leavesContext context);
+	void EnterBlockStateList([NotNull] MCCommandParser.BlockStateListContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.motion_blocking_no_leaves"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.blockStateList"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitMotion_blocking_no_leaves([NotNull] MCCommandParser.Motion_blocking_no_leavesContext context);
+	void ExitBlockStateList([NotNull] MCCommandParser.BlockStateListContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.ocean_floor"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.blockStateEntry"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterOcean_floor([NotNull] MCCommandParser.Ocean_floorContext context);
+	void EnterBlockStateEntry([NotNull] MCCommandParser.BlockStateEntryContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.ocean_floor"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.blockStateEntry"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitOcean_floor([NotNull] MCCommandParser.Ocean_floorContext context);
+	void ExitBlockStateEntry([NotNull] MCCommandParser.BlockStateEntryContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.world_surface"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.blockStateKey"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterWorld_surface([NotNull] MCCommandParser.World_surfaceContext context);
+	void EnterBlockStateKey([NotNull] MCCommandParser.BlockStateKeyContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.world_surface"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.blockStateKey"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitWorld_surface([NotNull] MCCommandParser.World_surfaceContext context);
+	void ExitBlockStateKey([NotNull] MCCommandParser.BlockStateKeyContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.over"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.blockStateValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterOver([NotNull] MCCommandParser.OverContext context);
+	void EnterBlockStateValue([NotNull] MCCommandParser.BlockStateValueContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.over"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.blockStateValue"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitOver([NotNull] MCCommandParser.OverContext context);
+	void ExitBlockStateValue([NotNull] MCCommandParser.BlockStateValueContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.result"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.blockStateArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterResult([NotNull] MCCommandParser.ResultContext context);
+	void EnterBlockStateArgument([NotNull] MCCommandParser.BlockStateArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.result"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.blockStateArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitResult([NotNull] MCCommandParser.ResultContext context);
+	void ExitBlockStateArgument([NotNull] MCCommandParser.BlockStateArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.success"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.blockPredicateArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterSuccess([NotNull] MCCommandParser.SuccessContext context);
+	void EnterBlockPredicateArgument([NotNull] MCCommandParser.BlockPredicateArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.success"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.blockPredicateArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitSuccess([NotNull] MCCommandParser.SuccessContext context);
+	void ExitBlockPredicateArgument([NotNull] MCCommandParser.BlockPredicateArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.align"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.slotSourceArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterAlign([NotNull] MCCommandParser.AlignContext context);
+	void EnterSlotSourceArgument([NotNull] MCCommandParser.SlotSourceArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.align"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.slotSourceArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitAlign([NotNull] MCCommandParser.AlignContext context);
+	void ExitSlotSourceArgument([NotNull] MCCommandParser.SlotSourceArgumentContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.anchored"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.slotRange"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterAnchored([NotNull] MCCommandParser.AnchoredContext context);
+	void EnterSlotRange([NotNull] MCCommandParser.SlotRangeContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.anchored"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.slotRange"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitAnchored([NotNull] MCCommandParser.AnchoredContext context);
+	void ExitSlotRange([NotNull] MCCommandParser.SlotRangeContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.if"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.slotRangeAtom"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterIf([NotNull] MCCommandParser.IfContext context);
+	void EnterSlotRangeAtom([NotNull] MCCommandParser.SlotRangeAtomContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.if"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.slotRangeAtom"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitIf([NotNull] MCCommandParser.IfContext context);
+	void ExitSlotRangeAtom([NotNull] MCCommandParser.SlotRangeAtomContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.unless"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.slotRangePart"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterUnless([NotNull] MCCommandParser.UnlessContext context);
+	void EnterSlotRangePart([NotNull] MCCommandParser.SlotRangePartContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.unless"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.slotRangePart"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitUnless([NotNull] MCCommandParser.UnlessContext context);
+	void ExitSlotRangePart([NotNull] MCCommandParser.SlotRangePartContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.in"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.itemSlotArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterIn([NotNull] MCCommandParser.InContext context);
+	void EnterItemSlotArgument([NotNull] MCCommandParser.ItemSlotArgumentContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.in"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.itemSlotArgument"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitIn([NotNull] MCCommandParser.InContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.on"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterOn([NotNull] MCCommandParser.OnContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.on"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitOn([NotNull] MCCommandParser.OnContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.positioned"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterPositioned([NotNull] MCCommandParser.PositionedContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.positioned"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitPositioned([NotNull] MCCommandParser.PositionedContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.rotated"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterRotated([NotNull] MCCommandParser.RotatedContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.rotated"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitRotated([NotNull] MCCommandParser.RotatedContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.run"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterRun([NotNull] MCCommandParser.RunContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.run"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitRun([NotNull] MCCommandParser.RunContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.store"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterStore([NotNull] MCCommandParser.StoreContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.store"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitStore([NotNull] MCCommandParser.StoreContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.query"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterQuery([NotNull] MCCommandParser.QueryContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.query"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitQuery([NotNull] MCCommandParser.QueryContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.levels"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterLevels([NotNull] MCCommandParser.LevelsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.levels"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitLevels([NotNull] MCCommandParser.LevelsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.points"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterPoints([NotNull] MCCommandParser.PointsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.points"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitPoints([NotNull] MCCommandParser.PointsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.destroy"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDestroy([NotNull] MCCommandParser.DestroyContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.destroy"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDestroy([NotNull] MCCommandParser.DestroyContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.hollow"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterHollow([NotNull] MCCommandParser.HollowContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.hollow"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitHollow([NotNull] MCCommandParser.HollowContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.keep"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterKeep([NotNull] MCCommandParser.KeepContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.keep"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitKeep([NotNull] MCCommandParser.KeepContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.outline"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterOutline([NotNull] MCCommandParser.OutlineContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.outline"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitOutline([NotNull] MCCommandParser.OutlineContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.uuids"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterUuids([NotNull] MCCommandParser.UuidsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.uuids"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitUuids([NotNull] MCCommandParser.UuidsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.poi"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterPoi([NotNull] MCCommandParser.PoiContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.poi"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitPoi([NotNull] MCCommandParser.PoiContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.structure"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterStructure([NotNull] MCCommandParser.StructureContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.structure"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitStructure([NotNull] MCCommandParser.StructureContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.insert"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterInsert([NotNull] MCCommandParser.InsertContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.insert"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitInsert([NotNull] MCCommandParser.InsertContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.spawn"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterSpawn([NotNull] MCCommandParser.SpawnContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.spawn"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitSpawn([NotNull] MCCommandParser.SpawnContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.fish"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterFish([NotNull] MCCommandParser.FishContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.fish"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitFish([NotNull] MCCommandParser.FishContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.mine"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterMine([NotNull] MCCommandParser.MineContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.mine"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitMine([NotNull] MCCommandParser.MineContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.feature"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterFeature([NotNull] MCCommandParser.FeatureContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.feature"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitFeature([NotNull] MCCommandParser.FeatureContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.jigsaw"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterJigsaw([NotNull] MCCommandParser.JigsawContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.jigsaw"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitJigsaw([NotNull] MCCommandParser.JigsawContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.template"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTemplate([NotNull] MCCommandParser.TemplateContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.template"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTemplate([NotNull] MCCommandParser.TemplateContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.front_back"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterFront_back([NotNull] MCCommandParser.Front_backContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.front_back"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitFront_back([NotNull] MCCommandParser.Front_backContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.left_right"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterLeft_right([NotNull] MCCommandParser.Left_rightContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.left_right"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitLeft_right([NotNull] MCCommandParser.Left_rightContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.none"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterNone([NotNull] MCCommandParser.NoneContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.none"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitNone([NotNull] MCCommandParser.NoneContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.clockwise_90"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterClockwise_90([NotNull] MCCommandParser.Clockwise_90Context context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.clockwise_90"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitClockwise_90([NotNull] MCCommandParser.Clockwise_90Context context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.counterclockwise_90"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterCounterclockwise_90([NotNull] MCCommandParser.Counterclockwise_90Context context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.counterclockwise_90"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitCounterclockwise_90([NotNull] MCCommandParser.Counterclockwise_90Context context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.ambient"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterAmbient([NotNull] MCCommandParser.AmbientContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.ambient"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitAmbient([NotNull] MCCommandParser.AmbientContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.hostile"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterHostile([NotNull] MCCommandParser.HostileContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.hostile"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitHostile([NotNull] MCCommandParser.HostileContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.master"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterMaster([NotNull] MCCommandParser.MasterContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.master"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitMaster([NotNull] MCCommandParser.MasterContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.music"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterMusic([NotNull] MCCommandParser.MusicContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.music"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitMusic([NotNull] MCCommandParser.MusicContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.neutral"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterNeutral([NotNull] MCCommandParser.NeutralContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.neutral"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitNeutral([NotNull] MCCommandParser.NeutralContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.player"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterPlayer([NotNull] MCCommandParser.PlayerContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.player"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitPlayer([NotNull] MCCommandParser.PlayerContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.record"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterRecord([NotNull] MCCommandParser.RecordContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.record"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitRecord([NotNull] MCCommandParser.RecordContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.voice"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterVoice([NotNull] MCCommandParser.VoiceContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.voice"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitVoice([NotNull] MCCommandParser.VoiceContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.append"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterAppend([NotNull] MCCommandParser.AppendContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.append"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitAppend([NotNull] MCCommandParser.AppendContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.dismount"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDismount([NotNull] MCCommandParser.DismountContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.dismount"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDismount([NotNull] MCCommandParser.DismountContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.mount"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterMount([NotNull] MCCommandParser.MountContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.mount"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitMount([NotNull] MCCommandParser.MountContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.objectives"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterObjectives([NotNull] MCCommandParser.ObjectivesContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.objectives"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitObjectives([NotNull] MCCommandParser.ObjectivesContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.hearts"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterHearts([NotNull] MCCommandParser.HeartsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.hearts"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitHearts([NotNull] MCCommandParser.HeartsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.rendertype"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterRendertype([NotNull] MCCommandParser.RendertypeContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.rendertype"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitRendertype([NotNull] MCCommandParser.RendertypeContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.setdisplay"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterSetdisplay([NotNull] MCCommandParser.SetdisplayContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.setdisplay"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitSetdisplay([NotNull] MCCommandParser.SetdisplayContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.operation"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterOperation([NotNull] MCCommandParser.OperationContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.operation"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitOperation([NotNull] MCCommandParser.OperationContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.reset"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterReset([NotNull] MCCommandParser.ResetContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.reset"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitReset([NotNull] MCCommandParser.ResetContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.under"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterUnder([NotNull] MCCommandParser.UnderContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.under"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitUnder([NotNull] MCCommandParser.UnderContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.actionbar"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterActionbar([NotNull] MCCommandParser.ActionbarContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.actionbar"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitActionbar([NotNull] MCCommandParser.ActionbarContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.subtitle"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterSubtitle([NotNull] MCCommandParser.SubtitleContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.subtitle"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitSubtitle([NotNull] MCCommandParser.SubtitleContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.times"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTimes([NotNull] MCCommandParser.TimesContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.times"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTimes([NotNull] MCCommandParser.TimesContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.fadeIn"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterFadeIn([NotNull] MCCommandParser.FadeInContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.fadeIn"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitFadeIn([NotNull] MCCommandParser.FadeInContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.stay"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterStay([NotNull] MCCommandParser.StayContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.stay"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitStay([NotNull] MCCommandParser.StayContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.fadeOut"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterFadeOut([NotNull] MCCommandParser.FadeOutContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.fadeOut"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitFadeOut([NotNull] MCCommandParser.FadeOutContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.center"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterCenter([NotNull] MCCommandParser.CenterContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.center"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitCenter([NotNull] MCCommandParser.CenterContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.warning"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterWarning([NotNull] MCCommandParser.WarningContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.warning"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitWarning([NotNull] MCCommandParser.WarningContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.amount"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterAmount([NotNull] MCCommandParser.AmountContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.amount"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitAmount([NotNull] MCCommandParser.AmountContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.buffer"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterBuffer([NotNull] MCCommandParser.BufferContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.buffer"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitBuffer([NotNull] MCCommandParser.BufferContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.facing"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterFacing([NotNull] MCCommandParser.FacingContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.facing"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitFacing([NotNull] MCCommandParser.FacingContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.prepend"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterPrepend([NotNull] MCCommandParser.PrependContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.prepend"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitPrepend([NotNull] MCCommandParser.PrependContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.with"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterWith([NotNull] MCCommandParser.WithContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.with"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitWith([NotNull] MCCommandParser.WithContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.mainhand"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterMainhand([NotNull] MCCommandParser.MainhandContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.mainhand"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitMainhand([NotNull] MCCommandParser.MainhandContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.offhand"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterOffhand([NotNull] MCCommandParser.OffhandContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.offhand"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitOffhand([NotNull] MCCommandParser.OffhandContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.take"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTake([NotNull] MCCommandParser.TakeContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.take"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTake([NotNull] MCCommandParser.TakeContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.always"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterAlways([NotNull] MCCommandParser.AlwaysContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.always"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitAlways([NotNull] MCCommandParser.AlwaysContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.never"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterNever([NotNull] MCCommandParser.NeverContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.never"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitNever([NotNull] MCCommandParser.NeverContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.pushOtherTeams"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterPushOtherTeams([NotNull] MCCommandParser.PushOtherTeamsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.pushOtherTeams"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitPushOtherTeams([NotNull] MCCommandParser.PushOtherTeamsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.pushOwnTeam"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterPushOwnTeam([NotNull] MCCommandParser.PushOwnTeamContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.pushOwnTeam"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitPushOwnTeam([NotNull] MCCommandParser.PushOwnTeamContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.hideForOtherTeams"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterHideForOtherTeams([NotNull] MCCommandParser.HideForOtherTeamsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.hideForOtherTeams"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitHideForOtherTeams([NotNull] MCCommandParser.HideForOtherTeamsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.hideForOwnTeam"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterHideForOwnTeam([NotNull] MCCommandParser.HideForOwnTeamContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.hideForOwnTeam"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitHideForOwnTeam([NotNull] MCCommandParser.HideForOwnTeamContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.friendlyFire"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterFriendlyFire([NotNull] MCCommandParser.FriendlyFireContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.friendlyFire"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitFriendlyFire([NotNull] MCCommandParser.FriendlyFireContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.nametagVisibility"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterNametagVisibility([NotNull] MCCommandParser.NametagVisibilityContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.nametagVisibility"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitNametagVisibility([NotNull] MCCommandParser.NametagVisibilityContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.seeFriendlyInvisibles"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterSeeFriendlyInvisibles([NotNull] MCCommandParser.SeeFriendlyInvisiblesContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.seeFriendlyInvisibles"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitSeeFriendlyInvisibles([NotNull] MCCommandParser.SeeFriendlyInvisiblesContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.rain"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterRain([NotNull] MCCommandParser.RainContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.rain"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitRain([NotNull] MCCommandParser.RainContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.thunder"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterThunder([NotNull] MCCommandParser.ThunderContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.thunder"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitThunder([NotNull] MCCommandParser.ThunderContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.day"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDay([NotNull] MCCommandParser.DayContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.day"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDay([NotNull] MCCommandParser.DayContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.midnight"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterMidnight([NotNull] MCCommandParser.MidnightContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.midnight"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitMidnight([NotNull] MCCommandParser.MidnightContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.night"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterNight([NotNull] MCCommandParser.NightContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.night"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitNight([NotNull] MCCommandParser.NightContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.daytime"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDaytime([NotNull] MCCommandParser.DaytimeContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.daytime"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDaytime([NotNull] MCCommandParser.DaytimeContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.noon"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterNoon([NotNull] MCCommandParser.NoonContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.noon"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitNoon([NotNull] MCCommandParser.NoonContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.gametime"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterGametime([NotNull] MCCommandParser.GametimeContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.gametime"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitGametime([NotNull] MCCommandParser.GametimeContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.distance"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDistance([NotNull] MCCommandParser.DistanceContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.distance"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDistance([NotNull] MCCommandParser.DistanceContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.empty"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterEmpty([NotNull] MCCommandParser.EmptyContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.empty"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitEmpty([NotNull] MCCommandParser.EmptyContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.join"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterJoin([NotNull] MCCommandParser.JoinContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.join"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitJoin([NotNull] MCCommandParser.JoinContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.leave"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterLeave([NotNull] MCCommandParser.LeaveContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.leave"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitLeave([NotNull] MCCommandParser.LeaveContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.collisionRule"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterCollisionRule([NotNull] MCCommandParser.CollisionRuleContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.collisionRule"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitCollisionRule([NotNull] MCCommandParser.CollisionRuleContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.deathMessageVisibility"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDeathMessageVisibility([NotNull] MCCommandParser.DeathMessageVisibilityContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.deathMessageVisibility"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDeathMessageVisibility([NotNull] MCCommandParser.DeathMessageVisibilityContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.prefix"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterPrefix([NotNull] MCCommandParser.PrefixContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.prefix"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitPrefix([NotNull] MCCommandParser.PrefixContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.suffix"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterSuffix([NotNull] MCCommandParser.SuffixContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.suffix"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitSuffix([NotNull] MCCommandParser.SuffixContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.displayName"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDisplayName([NotNull] MCCommandParser.DisplayNameContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.displayName"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDisplayName([NotNull] MCCommandParser.DisplayNameContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.booleanValue"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterBooleanValue([NotNull] MCCommandParser.BooleanValueContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.booleanValue"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitBooleanValue([NotNull] MCCommandParser.BooleanValueContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.oneHundredAndEighty"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterOneHundredAndEighty([NotNull] MCCommandParser.OneHundredAndEightyContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.oneHundredAndEighty"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitOneHundredAndEighty([NotNull] MCCommandParser.OneHundredAndEightyContext context);
+	void ExitItemSlotArgument([NotNull] MCCommandParser.ItemSlotArgumentContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.advancementRadical"/>.
 	/// </summary>
@@ -3251,46 +6261,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitAdvancementRadical([NotNull] MCCommandParser.AdvancementRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.advancementCriterion"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterAdvancementCriterion([NotNull] MCCommandParser.AdvancementCriterionContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.advancementCriterion"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitAdvancementCriterion([NotNull] MCCommandParser.AdvancementCriterionContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.advancementCriterionBlock"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterAdvancementCriterionBlock([NotNull] MCCommandParser.AdvancementCriterionBlockContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.advancementCriterionBlock"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitAdvancementCriterionBlock([NotNull] MCCommandParser.AdvancementCriterionBlockContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.advancementValue"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterAdvancementValue([NotNull] MCCommandParser.AdvancementValueContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.advancementValue"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitAdvancementValue([NotNull] MCCommandParser.AdvancementValueContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.advancementModes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterAdvancementModes([NotNull] MCCommandParser.AdvancementModesContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.advancementModes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitAdvancementModes([NotNull] MCCommandParser.AdvancementModesContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.attributeRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -3301,45 +6271,35 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitAttributeRadical([NotNull] MCCommandParser.AttributeRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.attributeOptions"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.banRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterAttributeOptions([NotNull] MCCommandParser.AttributeOptionsContext context);
+	void EnterBanRadical([NotNull] MCCommandParser.BanRadicalContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.attributeOptions"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.banRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitAttributeOptions([NotNull] MCCommandParser.AttributeOptionsContext context);
+	void ExitBanRadical([NotNull] MCCommandParser.BanRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.baseModifier"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.banIpRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterBaseModifier([NotNull] MCCommandParser.BaseModifierContext context);
+	void EnterBanIpRadical([NotNull] MCCommandParser.BanIpRadicalContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.baseModifier"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.banIpRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitBaseModifier([NotNull] MCCommandParser.BaseModifierContext context);
+	void ExitBanIpRadical([NotNull] MCCommandParser.BanIpRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.modifierOptions"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.banlistRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterModifierOptions([NotNull] MCCommandParser.ModifierOptionsContext context);
+	void EnterBanlistRadical([NotNull] MCCommandParser.BanlistRadicalContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.modifierOptions"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.banlistRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitModifierOptions([NotNull] MCCommandParser.ModifierOptionsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.modifierModes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterModifierModes([NotNull] MCCommandParser.ModifierModesContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.modifierModes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitModifierModes([NotNull] MCCommandParser.ModifierModesContext context);
+	void ExitBanlistRadical([NotNull] MCCommandParser.BanlistRadicalContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.bossbarRadical"/>.
 	/// </summary>
@@ -3351,66 +6311,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitBossbarRadical([NotNull] MCCommandParser.BossbarRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.bossbarID"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterBossbarID([NotNull] MCCommandParser.BossbarIDContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.bossbarID"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitBossbarID([NotNull] MCCommandParser.BossbarIDContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.bossbarOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterBossbarOptions([NotNull] MCCommandParser.BossbarOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.bossbarOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitBossbarOptions([NotNull] MCCommandParser.BossbarOptionsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.bossbarStyle"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterBossbarStyle([NotNull] MCCommandParser.BossbarStyleContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.bossbarStyle"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitBossbarStyle([NotNull] MCCommandParser.BossbarStyleContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.bossbarColor"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterBossbarColor([NotNull] MCCommandParser.BossbarColorContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.bossbarColor"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitBossbarColor([NotNull] MCCommandParser.BossbarColorContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.bossbarGetTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterBossbarGetTarget([NotNull] MCCommandParser.BossbarGetTargetContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.bossbarGetTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitBossbarGetTarget([NotNull] MCCommandParser.BossbarGetTargetContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.bossbarAttributes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterBossbarAttributes([NotNull] MCCommandParser.BossbarAttributesContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.bossbarAttributes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitBossbarAttributes([NotNull] MCCommandParser.BossbarAttributesContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.clearRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -3420,16 +6320,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitClearRadical([NotNull] MCCommandParser.ClearRadicalContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.count"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterCount([NotNull] MCCommandParser.CountContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.count"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitCount([NotNull] MCCommandParser.CountContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.cloneRadical"/>.
 	/// </summary>
@@ -3441,75 +6331,15 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitCloneRadical([NotNull] MCCommandParser.CloneRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.cloneSource"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.computeRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterCloneSource([NotNull] MCCommandParser.CloneSourceContext context);
+	void EnterComputeRadical([NotNull] MCCommandParser.ComputeRadicalContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.cloneSource"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.computeRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitCloneSource([NotNull] MCCommandParser.CloneSourceContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.cloneBegin"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterCloneBegin([NotNull] MCCommandParser.CloneBeginContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.cloneBegin"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitCloneBegin([NotNull] MCCommandParser.CloneBeginContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.cloneEnd"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterCloneEnd([NotNull] MCCommandParser.CloneEndContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.cloneEnd"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitCloneEnd([NotNull] MCCommandParser.CloneEndContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.cloneDestination"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterCloneDestination([NotNull] MCCommandParser.CloneDestinationContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.cloneDestination"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitCloneDestination([NotNull] MCCommandParser.CloneDestinationContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.destinationPos"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDestinationPos([NotNull] MCCommandParser.DestinationPosContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.destinationPos"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDestinationPos([NotNull] MCCommandParser.DestinationPosContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.cloneMode"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterCloneMode([NotNull] MCCommandParser.CloneModeContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.cloneMode"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitCloneMode([NotNull] MCCommandParser.CloneModeContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.cloneBehavior"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterCloneBehavior([NotNull] MCCommandParser.CloneBehaviorContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.cloneBehavior"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitCloneBehavior([NotNull] MCCommandParser.CloneBehaviorContext context);
+	void ExitComputeRadical([NotNull] MCCommandParser.ComputeRadicalContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.damageRadical"/>.
 	/// </summary>
@@ -3521,26 +6351,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitDamageRadical([NotNull] MCCommandParser.DamageRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.damageType"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDamageType([NotNull] MCCommandParser.DamageTypeContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.damageType"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDamageType([NotNull] MCCommandParser.DamageTypeContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.damageOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDamageOptions([NotNull] MCCommandParser.DamageOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.damageOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDamageOptions([NotNull] MCCommandParser.DamageOptionsContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.dataRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -3550,116 +6360,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitDataRadical([NotNull] MCCommandParser.DataRadicalContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.dataStringStart"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDataStringStart([NotNull] MCCommandParser.DataStringStartContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.dataStringStart"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDataStringStart([NotNull] MCCommandParser.DataStringStartContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.dataStringEnd"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDataStringEnd([NotNull] MCCommandParser.DataStringEndContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.dataStringEnd"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDataStringEnd([NotNull] MCCommandParser.DataStringEndContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.dataOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDataOptions([NotNull] MCCommandParser.DataOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.dataOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDataOptions([NotNull] MCCommandParser.DataOptionsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.dataGetTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDataGetTarget([NotNull] MCCommandParser.DataGetTargetContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.dataGetTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDataGetTarget([NotNull] MCCommandParser.DataGetTargetContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.dataMergeTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDataMergeTarget([NotNull] MCCommandParser.DataMergeTargetContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.dataMergeTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDataMergeTarget([NotNull] MCCommandParser.DataMergeTargetContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.dataModifyStringTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDataModifyStringTarget([NotNull] MCCommandParser.DataModifyStringTargetContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.dataModifyStringTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDataModifyStringTarget([NotNull] MCCommandParser.DataModifyStringTargetContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.dataModifyFromTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDataModifyFromTarget([NotNull] MCCommandParser.DataModifyFromTargetContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.dataModifyFromTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDataModifyFromTarget([NotNull] MCCommandParser.DataModifyFromTargetContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.dataModifyBehaviors"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDataModifyBehaviors([NotNull] MCCommandParser.DataModifyBehaviorsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.dataModifyBehaviors"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDataModifyBehaviors([NotNull] MCCommandParser.DataModifyBehaviorsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.dataModifyOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDataModifyOptions([NotNull] MCCommandParser.DataModifyOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.dataModifyOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDataModifyOptions([NotNull] MCCommandParser.DataModifyOptionsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.dataModifyTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDataModifyTarget([NotNull] MCCommandParser.DataModifyTargetContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.dataModifyTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDataModifyTarget([NotNull] MCCommandParser.DataModifyTargetContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.dataRemoveTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDataRemoveTarget([NotNull] MCCommandParser.DataRemoveTargetContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.dataRemoveTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDataRemoveTarget([NotNull] MCCommandParser.DataRemoveTargetContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.datapackRadical"/>.
 	/// </summary>
@@ -3671,46 +6371,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitDatapackRadical([NotNull] MCCommandParser.DatapackRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.datapackState"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDatapackState([NotNull] MCCommandParser.DatapackStateContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.datapackState"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDatapackState([NotNull] MCCommandParser.DatapackStateContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.datapackId"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDatapackId([NotNull] MCCommandParser.DatapackIdContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.datapackId"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDatapackId([NotNull] MCCommandParser.DatapackIdContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.datapackBehaviors"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDatapackBehaviors([NotNull] MCCommandParser.DatapackBehaviorsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.datapackBehaviors"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDatapackBehaviors([NotNull] MCCommandParser.DatapackBehaviorsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.datapackOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDatapackOptions([NotNull] MCCommandParser.DatapackOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.datapackOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDatapackOptions([NotNull] MCCommandParser.DatapackOptionsContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.debugRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -3720,16 +6380,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitDebugRadical([NotNull] MCCommandParser.DebugRadicalContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.debugOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDebugOptions([NotNull] MCCommandParser.DebugOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.debugOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDebugOptions([NotNull] MCCommandParser.DebugOptionsContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.defaultgamemodeRadical"/>.
 	/// </summary>
@@ -3741,6 +6391,26 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitDefaultgamemodeRadical([NotNull] MCCommandParser.DefaultgamemodeRadicalContext context);
 	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.deopRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterDeopRadical([NotNull] MCCommandParser.DeopRadicalContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.deopRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitDeopRadical([NotNull] MCCommandParser.DeopRadicalContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.dialogRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterDialogRadical([NotNull] MCCommandParser.DialogRadicalContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.dialogRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitDialogRadical([NotNull] MCCommandParser.DialogRadicalContext context);
+	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.difficultyRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -3750,16 +6420,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitDifficultyRadical([NotNull] MCCommandParser.DifficultyRadicalContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.difficultyValues"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterDifficultyValues([NotNull] MCCommandParser.DifficultyValuesContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.difficultyValues"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitDifficultyValues([NotNull] MCCommandParser.DifficultyValuesContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.effectRadical"/>.
 	/// </summary>
@@ -3771,66 +6431,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitEffectRadical([NotNull] MCCommandParser.EffectRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.effectOption"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterEffectOption([NotNull] MCCommandParser.EffectOptionContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.effectOption"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitEffectOption([NotNull] MCCommandParser.EffectOptionContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.effectID"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterEffectID([NotNull] MCCommandParser.EffectIDContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.effectID"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitEffectID([NotNull] MCCommandParser.EffectIDContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.effectTime"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterEffectTime([NotNull] MCCommandParser.EffectTimeContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.effectTime"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitEffectTime([NotNull] MCCommandParser.EffectTimeContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.seconds"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterSeconds([NotNull] MCCommandParser.SecondsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.seconds"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitSeconds([NotNull] MCCommandParser.SecondsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.amplifier"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterAmplifier([NotNull] MCCommandParser.AmplifierContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.amplifier"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitAmplifier([NotNull] MCCommandParser.AmplifierContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.hideParticles"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterHideParticles([NotNull] MCCommandParser.HideParticlesContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.hideParticles"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitHideParticles([NotNull] MCCommandParser.HideParticlesContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.enchantRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -3840,176 +6440,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitEnchantRadical([NotNull] MCCommandParser.EnchantRadicalContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.enchantLevel"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterEnchantLevel([NotNull] MCCommandParser.EnchantLevelContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.enchantLevel"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitEnchantLevel([NotNull] MCCommandParser.EnchantLevelContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.enchantID"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterEnchantID([NotNull] MCCommandParser.EnchantIDContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.enchantID"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitEnchantID([NotNull] MCCommandParser.EnchantIDContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.executeRadical"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterExecuteRadical([NotNull] MCCommandParser.ExecuteRadicalContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.executeRadical"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitExecuteRadical([NotNull] MCCommandParser.ExecuteRadicalContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.executeEyesOrFeet"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterExecuteEyesOrFeet([NotNull] MCCommandParser.ExecuteEyesOrFeetContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.executeEyesOrFeet"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitExecuteEyesOrFeet([NotNull] MCCommandParser.ExecuteEyesOrFeetContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.axes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterAxes([NotNull] MCCommandParser.AxesContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.axes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitAxes([NotNull] MCCommandParser.AxesContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.executeAllOrMasked"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterExecuteAllOrMasked([NotNull] MCCommandParser.ExecuteAllOrMaskedContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.executeAllOrMasked"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitExecuteAllOrMasked([NotNull] MCCommandParser.ExecuteAllOrMaskedContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.executeMaxOrValue"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterExecuteMaxOrValue([NotNull] MCCommandParser.ExecuteMaxOrValueContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.executeMaxOrValue"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitExecuteMaxOrValue([NotNull] MCCommandParser.ExecuteMaxOrValueContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.executeJudgeDataOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterExecuteJudgeDataOptions([NotNull] MCCommandParser.ExecuteJudgeDataOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.executeJudgeDataOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitExecuteJudgeDataOptions([NotNull] MCCommandParser.ExecuteJudgeDataOptionsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.executeJudgementOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterExecuteJudgementOptions([NotNull] MCCommandParser.ExecuteJudgementOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.executeJudgementOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitExecuteJudgementOptions([NotNull] MCCommandParser.ExecuteJudgementOptionsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.executeOperations"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterExecuteOperations([NotNull] MCCommandParser.ExecuteOperationsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.executeOperations"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitExecuteOperations([NotNull] MCCommandParser.ExecuteOperationsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.executeOn"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterExecuteOn([NotNull] MCCommandParser.ExecuteOnContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.executeOn"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitExecuteOn([NotNull] MCCommandParser.ExecuteOnContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.executeOver"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterExecuteOver([NotNull] MCCommandParser.ExecuteOverContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.executeOver"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitExecuteOver([NotNull] MCCommandParser.ExecuteOverContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.executePositioned"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterExecutePositioned([NotNull] MCCommandParser.ExecutePositionedContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.executePositioned"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitExecutePositioned([NotNull] MCCommandParser.ExecutePositionedContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.executeStoreTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterExecuteStoreTarget([NotNull] MCCommandParser.ExecuteStoreTargetContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.executeStoreTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitExecuteStoreTarget([NotNull] MCCommandParser.ExecuteStoreTargetContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.executeStore"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterExecuteStore([NotNull] MCCommandParser.ExecuteStoreContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.executeStore"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitExecuteStore([NotNull] MCCommandParser.ExecuteStoreContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.executeFacing"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterExecuteFacing([NotNull] MCCommandParser.ExecuteFacingContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.executeFacing"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitExecuteFacing([NotNull] MCCommandParser.ExecuteFacingContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.executeOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterExecuteOptions([NotNull] MCCommandParser.ExecuteOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.executeOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitExecuteOptions([NotNull] MCCommandParser.ExecuteOptionsContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.experienceRadical"/>.
 	/// </summary>
@@ -4021,35 +6451,15 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitExperienceRadical([NotNull] MCCommandParser.ExperienceRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.experienceAmount"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.fetchprofileRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterExperienceAmount([NotNull] MCCommandParser.ExperienceAmountContext context);
+	void EnterFetchprofileRadical([NotNull] MCCommandParser.FetchprofileRadicalContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.experienceAmount"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.fetchprofileRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitExperienceAmount([NotNull] MCCommandParser.ExperienceAmountContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.expreienceType"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterExpreienceType([NotNull] MCCommandParser.ExpreienceTypeContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.expreienceType"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitExpreienceType([NotNull] MCCommandParser.ExpreienceTypeContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.experienceOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterExperienceOptions([NotNull] MCCommandParser.ExperienceOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.experienceOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitExperienceOptions([NotNull] MCCommandParser.ExperienceOptionsContext context);
+	void ExitFetchprofileRadical([NotNull] MCCommandParser.FetchprofileRadicalContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.fillRadical"/>.
 	/// </summary>
@@ -4061,16 +6471,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitFillRadical([NotNull] MCCommandParser.FillRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.fillOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterFillOptions([NotNull] MCCommandParser.FillOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.fillOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitFillOptions([NotNull] MCCommandParser.FillOptionsContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.fillbiomeRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -4081,16 +6481,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitFillbiomeRadical([NotNull] MCCommandParser.FillbiomeRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.fillBiomeOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterFillBiomeOptions([NotNull] MCCommandParser.FillBiomeOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.fillBiomeOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitFillBiomeOptions([NotNull] MCCommandParser.FillBiomeOptionsContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.forceloadRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -4100,26 +6490,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitForceloadRadical([NotNull] MCCommandParser.ForceloadRadicalContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.forceloadRemoveObjectives"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterForceloadRemoveObjectives([NotNull] MCCommandParser.ForceloadRemoveObjectivesContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.forceloadRemoveObjectives"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitForceloadRemoveObjectives([NotNull] MCCommandParser.ForceloadRemoveObjectivesContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.forceloadOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterForceloadOptions([NotNull] MCCommandParser.ForceloadOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.forceloadOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitForceloadOptions([NotNull] MCCommandParser.ForceloadOptionsContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.functionRadical"/>.
 	/// </summary>
@@ -4151,26 +6521,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitGameruleRadical([NotNull] MCCommandParser.GameruleRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.gameruleName"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterGameruleName([NotNull] MCCommandParser.GameruleNameContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.gameruleName"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitGameruleName([NotNull] MCCommandParser.GameruleNameContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.gameruleValue"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterGameruleValue([NotNull] MCCommandParser.GameruleValueContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.gameruleValue"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitGameruleValue([NotNull] MCCommandParser.GameruleValueContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.giveRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -4191,16 +6541,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitHelpRadical([NotNull] MCCommandParser.HelpRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.commandList"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterCommandList([NotNull] MCCommandParser.CommandListContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.commandList"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitCommandList([NotNull] MCCommandParser.CommandListContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.itemRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -4210,66 +6550,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitItemRadical([NotNull] MCCommandParser.ItemRadicalContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.itemSlot"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterItemSlot([NotNull] MCCommandParser.ItemSlotContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.itemSlot"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitItemSlot([NotNull] MCCommandParser.ItemSlotContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.itemModifierFile"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterItemModifierFile([NotNull] MCCommandParser.ItemModifierFileContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.itemModifierFile"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitItemModifierFile([NotNull] MCCommandParser.ItemModifierFileContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.itemOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterItemOptions([NotNull] MCCommandParser.ItemOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.itemOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitItemOptions([NotNull] MCCommandParser.ItemOptionsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.itemBehaviors"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterItemBehaviors([NotNull] MCCommandParser.ItemBehaviorsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.itemBehaviors"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitItemBehaviors([NotNull] MCCommandParser.ItemBehaviorsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.itemModifyTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterItemModifyTarget([NotNull] MCCommandParser.ItemModifyTargetContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.itemModifyTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitItemModifyTarget([NotNull] MCCommandParser.ItemModifyTargetContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.itemReplaceTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterItemReplaceTarget([NotNull] MCCommandParser.ItemReplaceTargetContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.itemReplaceTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitItemReplaceTarget([NotNull] MCCommandParser.ItemReplaceTargetContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.jfrRadical"/>.
 	/// </summary>
@@ -4281,16 +6561,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitJfrRadical([NotNull] MCCommandParser.JfrRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.jfrStartOrStop"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterJfrStartOrStop([NotNull] MCCommandParser.JfrStartOrStopContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.jfrStartOrStop"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitJfrStartOrStop([NotNull] MCCommandParser.JfrStartOrStopContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.kickRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -4300,16 +6570,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitKickRadical([NotNull] MCCommandParser.KickRadicalContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.reason"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterReason([NotNull] MCCommandParser.ReasonContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.reason"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitReason([NotNull] MCCommandParser.ReasonContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.killRadical"/>.
 	/// </summary>
@@ -4341,36 +6601,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitLocateRadical([NotNull] MCCommandParser.LocateRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.poiId"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterPoiId([NotNull] MCCommandParser.PoiIdContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.poiId"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitPoiId([NotNull] MCCommandParser.PoiIdContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.structureId"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterStructureId([NotNull] MCCommandParser.StructureIdContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.structureId"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitStructureId([NotNull] MCCommandParser.StructureIdContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.locateOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterLocateOptions([NotNull] MCCommandParser.LocateOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.locateOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitLocateOptions([NotNull] MCCommandParser.LocateOptionsContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.lootRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -4380,56 +6610,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitLootRadical([NotNull] MCCommandParser.LootRadicalContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.lootFilePath"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterLootFilePath([NotNull] MCCommandParser.LootFilePathContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.lootFilePath"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitLootFilePath([NotNull] MCCommandParser.LootFilePathContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.lootTool"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterLootTool([NotNull] MCCommandParser.LootToolContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.lootTool"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitLootTool([NotNull] MCCommandParser.LootToolContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.lootOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterLootOptions([NotNull] MCCommandParser.LootOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.lootOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitLootOptions([NotNull] MCCommandParser.LootOptionsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.lootReplace"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterLootReplace([NotNull] MCCommandParser.LootReplaceContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.lootReplace"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitLootReplace([NotNull] MCCommandParser.LootReplaceContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.lootModes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterLootModes([NotNull] MCCommandParser.LootModesContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.lootModes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitLootModes([NotNull] MCCommandParser.LootModesContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.meRadical"/>.
 	/// </summary>
@@ -4441,16 +6621,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitMeRadical([NotNull] MCCommandParser.MeRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.action"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterAction([NotNull] MCCommandParser.ActionContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.action"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitAction([NotNull] MCCommandParser.ActionContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.msgRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -4461,15 +6631,35 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitMsgRadical([NotNull] MCCommandParser.MsgRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.msgMessage"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.opRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterMsgMessage([NotNull] MCCommandParser.MsgMessageContext context);
+	void EnterOpRadical([NotNull] MCCommandParser.OpRadicalContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.msgMessage"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.opRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitMsgMessage([NotNull] MCCommandParser.MsgMessageContext context);
+	void ExitOpRadical([NotNull] MCCommandParser.OpRadicalContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.pardonRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPardonRadical([NotNull] MCCommandParser.PardonRadicalContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.pardonRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPardonRadical([NotNull] MCCommandParser.PardonRadicalContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.pardonIpRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterPardonIpRadical([NotNull] MCCommandParser.PardonIpRadicalContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.pardonIpRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitPardonIpRadical([NotNull] MCCommandParser.PardonIpRadicalContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.particleRadical"/>.
 	/// </summary>
@@ -4481,65 +6671,15 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitParticleRadical([NotNull] MCCommandParser.ParticleRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.particleSpeed"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.perfRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterParticleSpeed([NotNull] MCCommandParser.ParticleSpeedContext context);
+	void EnterPerfRadical([NotNull] MCCommandParser.PerfRadicalContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.particleSpeed"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.perfRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitParticleSpeed([NotNull] MCCommandParser.ParticleSpeedContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.particleCount"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterParticleCount([NotNull] MCCommandParser.ParticleCountContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.particleCount"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitParticleCount([NotNull] MCCommandParser.ParticleCountContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.particleDelta"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterParticleDelta([NotNull] MCCommandParser.ParticleDeltaContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.particleDelta"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitParticleDelta([NotNull] MCCommandParser.ParticleDeltaContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.particleOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterParticleOptions([NotNull] MCCommandParser.ParticleOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.particleOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitParticleOptions([NotNull] MCCommandParser.ParticleOptionsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.particleId"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterParticleId([NotNull] MCCommandParser.ParticleIdContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.particleId"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitParticleId([NotNull] MCCommandParser.ParticleIdContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.particleIDString"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterParticleIDString([NotNull] MCCommandParser.ParticleIDStringContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.particleIDString"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitParticleIDString([NotNull] MCCommandParser.ParticleIDStringContext context);
+	void ExitPerfRadical([NotNull] MCCommandParser.PerfRadicalContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.placeRadical"/>.
 	/// </summary>
@@ -4551,76 +6691,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitPlaceRadical([NotNull] MCCommandParser.PlaceRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.featureId"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterFeatureId([NotNull] MCCommandParser.FeatureIdContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.featureId"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitFeatureId([NotNull] MCCommandParser.FeatureIdContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.jigsawTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterJigsawTarget([NotNull] MCCommandParser.JigsawTargetContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.jigsawTarget"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitJigsawTarget([NotNull] MCCommandParser.JigsawTargetContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.jigsawFilePath"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterJigsawFilePath([NotNull] MCCommandParser.JigsawFilePathContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.jigsawFilePath"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitJigsawFilePath([NotNull] MCCommandParser.JigsawFilePathContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.templateFilePath"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTemplateFilePath([NotNull] MCCommandParser.TemplateFilePathContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.templateFilePath"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTemplateFilePath([NotNull] MCCommandParser.TemplateFilePathContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.placeModes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterPlaceModes([NotNull] MCCommandParser.PlaceModesContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.placeModes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitPlaceModes([NotNull] MCCommandParser.PlaceModesContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.placeMirrorItems"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterPlaceMirrorItems([NotNull] MCCommandParser.PlaceMirrorItemsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.placeMirrorItems"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitPlaceMirrorItems([NotNull] MCCommandParser.PlaceMirrorItemsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.placeRotationModes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterPlaceRotationModes([NotNull] MCCommandParser.PlaceRotationModesContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.placeRotationModes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitPlaceRotationModes([NotNull] MCCommandParser.PlaceRotationModesContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.playsoundRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -4631,45 +6701,15 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitPlaysoundRadical([NotNull] MCCommandParser.PlaysoundRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.volume"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.posteffectRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterVolume([NotNull] MCCommandParser.VolumeContext context);
+	void EnterPosteffectRadical([NotNull] MCCommandParser.PosteffectRadicalContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.volume"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.posteffectRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitVolume([NotNull] MCCommandParser.VolumeContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.pitch"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterPitch([NotNull] MCCommandParser.PitchContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.pitch"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitPitch([NotNull] MCCommandParser.PitchContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.minVolume"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterMinVolume([NotNull] MCCommandParser.MinVolumeContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.minVolume"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitMinVolume([NotNull] MCCommandParser.MinVolumeContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.soundTypes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterSoundTypes([NotNull] MCCommandParser.SoundTypesContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.soundTypes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitSoundTypes([NotNull] MCCommandParser.SoundTypesContext context);
+	void ExitPosteffectRadical([NotNull] MCCommandParser.PosteffectRadicalContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.publishRadical"/>.
 	/// </summary>
@@ -4681,15 +6721,15 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitPublishRadical([NotNull] MCCommandParser.PublishRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.port"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.randomRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterPort([NotNull] MCCommandParser.PortContext context);
+	void EnterRandomRadical([NotNull] MCCommandParser.RandomRadicalContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.port"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.randomRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitPort([NotNull] MCCommandParser.PortContext context);
+	void ExitRandomRadical([NotNull] MCCommandParser.RandomRadicalContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.recipeRadical"/>.
 	/// </summary>
@@ -4700,26 +6740,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitRecipeRadical([NotNull] MCCommandParser.RecipeRadicalContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.recipeFilePath"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterRecipeFilePath([NotNull] MCCommandParser.RecipeFilePathContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.recipeFilePath"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitRecipeFilePath([NotNull] MCCommandParser.RecipeFilePathContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.recipeGiveOrTake"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterRecipeGiveOrTake([NotNull] MCCommandParser.RecipeGiveOrTakeContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.recipeGiveOrTake"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitRecipeGiveOrTake([NotNull] MCCommandParser.RecipeGiveOrTakeContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.reloadRadical"/>.
 	/// </summary>
@@ -4751,15 +6771,45 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitRideRadical([NotNull] MCCommandParser.RideRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.rideModes"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.rotateRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterRideModes([NotNull] MCCommandParser.RideModesContext context);
+	void EnterRotateRadical([NotNull] MCCommandParser.RotateRadicalContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.rideModes"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.rotateRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitRideModes([NotNull] MCCommandParser.RideModesContext context);
+	void ExitRotateRadical([NotNull] MCCommandParser.RotateRadicalContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.saveAllRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSaveAllRadical([NotNull] MCCommandParser.SaveAllRadicalContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.saveAllRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSaveAllRadical([NotNull] MCCommandParser.SaveAllRadicalContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.saveOffRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSaveOffRadical([NotNull] MCCommandParser.SaveOffRadicalContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.saveOffRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSaveOffRadical([NotNull] MCCommandParser.SaveOffRadicalContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.saveOnRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSaveOnRadical([NotNull] MCCommandParser.SaveOnRadicalContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.saveOnRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSaveOnRadical([NotNull] MCCommandParser.SaveOnRadicalContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.sayRadical"/>.
 	/// </summary>
@@ -4771,16 +6821,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitSayRadical([NotNull] MCCommandParser.SayRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.sayMessage"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterSayMessage([NotNull] MCCommandParser.SayMessageContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.sayMessage"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitSayMessage([NotNull] MCCommandParser.SayMessageContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.scheduleRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -4791,36 +6831,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitScheduleRadical([NotNull] MCCommandParser.ScheduleRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.functionId"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterFunctionId([NotNull] MCCommandParser.FunctionIdContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.functionId"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitFunctionId([NotNull] MCCommandParser.FunctionIdContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.scheduleAppendOrReplace"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterScheduleAppendOrReplace([NotNull] MCCommandParser.ScheduleAppendOrReplaceContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.scheduleAppendOrReplace"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitScheduleAppendOrReplace([NotNull] MCCommandParser.ScheduleAppendOrReplaceContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.scheduleModes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterScheduleModes([NotNull] MCCommandParser.ScheduleModesContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.scheduleModes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitScheduleModes([NotNull] MCCommandParser.ScheduleModesContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.scoreboardRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -4830,86 +6840,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitScoreboardRadical([NotNull] MCCommandParser.ScoreboardRadicalContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.scoreboardOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterScoreboardOptions([NotNull] MCCommandParser.ScoreboardOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.scoreboardOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitScoreboardOptions([NotNull] MCCommandParser.ScoreboardOptionsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.scoreboardObjective"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterScoreboardObjective([NotNull] MCCommandParser.ScoreboardObjectiveContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.scoreboardObjective"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitScoreboardObjective([NotNull] MCCommandParser.ScoreboardObjectiveContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.scoreboardType"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterScoreboardType([NotNull] MCCommandParser.ScoreboardTypeContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.scoreboardType"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitScoreboardType([NotNull] MCCommandParser.ScoreboardTypeContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.scoreboardHeartsOrInteger"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterScoreboardHeartsOrInteger([NotNull] MCCommandParser.ScoreboardHeartsOrIntegerContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.scoreboardHeartsOrInteger"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitScoreboardHeartsOrInteger([NotNull] MCCommandParser.ScoreboardHeartsOrIntegerContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.scoreboardOperator"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterScoreboardOperator([NotNull] MCCommandParser.ScoreboardOperatorContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.scoreboardOperator"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitScoreboardOperator([NotNull] MCCommandParser.ScoreboardOperatorContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.scoreboardSlots"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterScoreboardSlots([NotNull] MCCommandParser.ScoreboardSlotsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.scoreboardSlots"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitScoreboardSlots([NotNull] MCCommandParser.ScoreboardSlotsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.scoreboardObjectivesBehaviors"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterScoreboardObjectivesBehaviors([NotNull] MCCommandParser.ScoreboardObjectivesBehaviorsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.scoreboardObjectivesBehaviors"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitScoreboardObjectivesBehaviors([NotNull] MCCommandParser.ScoreboardObjectivesBehaviorsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.scoreboardPlayersBehaviors"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterScoreboardPlayersBehaviors([NotNull] MCCommandParser.ScoreboardPlayersBehaviorsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.scoreboardPlayersBehaviors"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitScoreboardPlayersBehaviors([NotNull] MCCommandParser.ScoreboardPlayersBehaviorsContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.seedRadical"/>.
 	/// </summary>
@@ -4931,15 +6861,15 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitSetblockRadical([NotNull] MCCommandParser.SetblockRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.setblockModes"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.setidletimeoutRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterSetblockModes([NotNull] MCCommandParser.SetblockModesContext context);
+	void EnterSetidletimeoutRadical([NotNull] MCCommandParser.SetidletimeoutRadicalContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.setblockModes"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.setidletimeoutRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitSetblockModes([NotNull] MCCommandParser.SetblockModesContext context);
+	void ExitSetidletimeoutRadical([NotNull] MCCommandParser.SetidletimeoutRadicalContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.setworldspawnRadical"/>.
 	/// </summary>
@@ -4981,45 +6911,15 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitSpreadplayersRadical([NotNull] MCCommandParser.SpreadplayersRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.spreadplayersOptions"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.stopRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterSpreadplayersOptions([NotNull] MCCommandParser.SpreadplayersOptionsContext context);
+	void EnterStopRadical([NotNull] MCCommandParser.StopRadicalContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.spreadplayersOptions"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.stopRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitSpreadplayersOptions([NotNull] MCCommandParser.SpreadplayersOptionsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.spreadDistance"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterSpreadDistance([NotNull] MCCommandParser.SpreadDistanceContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.spreadDistance"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitSpreadDistance([NotNull] MCCommandParser.SpreadDistanceContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.maxRange"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterMaxRange([NotNull] MCCommandParser.MaxRangeContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.maxRange"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitMaxRange([NotNull] MCCommandParser.MaxRangeContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.respectTeams"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterRespectTeams([NotNull] MCCommandParser.RespectTeamsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.respectTeams"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitRespectTeams([NotNull] MCCommandParser.RespectTeamsContext context);
+	void ExitStopRadical([NotNull] MCCommandParser.StopRadicalContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.stopsoundRadical"/>.
 	/// </summary>
@@ -5031,25 +6931,15 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitStopsoundRadical([NotNull] MCCommandParser.StopsoundRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.soundId"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.stopwatchRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterSoundId([NotNull] MCCommandParser.SoundIdContext context);
+	void EnterStopwatchRadical([NotNull] MCCommandParser.StopwatchRadicalContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.soundId"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.stopwatchRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitSoundId([NotNull] MCCommandParser.SoundIdContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.stopsoundTypes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterStopsoundTypes([NotNull] MCCommandParser.StopsoundTypesContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.stopsoundTypes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitStopsoundTypes([NotNull] MCCommandParser.StopsoundTypesContext context);
+	void ExitStopwatchRadical([NotNull] MCCommandParser.StopwatchRadicalContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.summonRadical"/>.
 	/// </summary>
@@ -5061,6 +6951,16 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitSummonRadical([NotNull] MCCommandParser.SummonRadicalContext context);
 	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.swingRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterSwingRadical([NotNull] MCCommandParser.SwingRadicalContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.swingRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitSwingRadical([NotNull] MCCommandParser.SwingRadicalContext context);
+	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.tagRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -5070,26 +6970,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitTagRadical([NotNull] MCCommandParser.TagRadicalContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.tagOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTagOptions([NotNull] MCCommandParser.TagOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.tagOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTagOptions([NotNull] MCCommandParser.TagOptionsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.tagValue"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTagValue([NotNull] MCCommandParser.TagValueContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.tagValue"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTagValue([NotNull] MCCommandParser.TagValueContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.teamRadical"/>.
 	/// </summary>
@@ -5101,76 +6981,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitTeamRadical([NotNull] MCCommandParser.TeamRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.teamId"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTeamId([NotNull] MCCommandParser.TeamIdContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.teamId"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTeamId([NotNull] MCCommandParser.TeamIdContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.teamName"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTeamName([NotNull] MCCommandParser.TeamNameContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.teamName"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTeamName([NotNull] MCCommandParser.TeamNameContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.teamCollisionRule"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTeamCollisionRule([NotNull] MCCommandParser.TeamCollisionRuleContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.teamCollisionRule"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTeamCollisionRule([NotNull] MCCommandParser.TeamCollisionRuleContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.teamColor"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTeamColor([NotNull] MCCommandParser.TeamColorContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.teamColor"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTeamColor([NotNull] MCCommandParser.TeamColorContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.teamVisibility"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTeamVisibility([NotNull] MCCommandParser.TeamVisibilityContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.teamVisibility"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTeamVisibility([NotNull] MCCommandParser.TeamVisibilityContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.teamOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTeamOptions([NotNull] MCCommandParser.TeamOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.teamOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTeamOptions([NotNull] MCCommandParser.TeamOptionsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.teamAttributes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTeamAttributes([NotNull] MCCommandParser.TeamAttributesContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.teamAttributes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTeamAttributes([NotNull] MCCommandParser.TeamAttributesContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.teammsgRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -5180,16 +6990,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitTeammsgRadical([NotNull] MCCommandParser.TeammsgRadicalContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.teamMessage"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTeamMessage([NotNull] MCCommandParser.TeamMessageContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.teamMessage"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTeamMessage([NotNull] MCCommandParser.TeamMessageContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.teleportRadical"/>.
 	/// </summary>
@@ -5201,46 +7001,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitTeleportRadical([NotNull] MCCommandParser.TeleportRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.teleportEyesOrFeet"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTeleportEyesOrFeet([NotNull] MCCommandParser.TeleportEyesOrFeetContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.teleportEyesOrFeet"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTeleportEyesOrFeet([NotNull] MCCommandParser.TeleportEyesOrFeetContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.teleportOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTeleportOptions([NotNull] MCCommandParser.TeleportOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.teleportOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTeleportOptions([NotNull] MCCommandParser.TeleportOptionsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.tellRadical"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTellRadical([NotNull] MCCommandParser.TellRadicalContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.tellRadical"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTellRadical([NotNull] MCCommandParser.TellRadicalContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.tellMessage"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTellMessage([NotNull] MCCommandParser.TellMessageContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.tellMessage"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTellMessage([NotNull] MCCommandParser.TellMessageContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.tellrawRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -5250,6 +7010,26 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
 	void ExitTellrawRadical([NotNull] MCCommandParser.TellrawRadicalContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.testRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTestRadical([NotNull] MCCommandParser.TestRadicalContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.testRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTestRadical([NotNull] MCCommandParser.TestRadicalContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.tickRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTickRadical([NotNull] MCCommandParser.TickRadicalContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.tickRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTickRadical([NotNull] MCCommandParser.TickRadicalContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.timeRadical"/>.
 	/// </summary>
@@ -5261,36 +7041,6 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitTimeRadical([NotNull] MCCommandParser.TimeRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.timeDataTypes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTimeDataTypes([NotNull] MCCommandParser.TimeDataTypesContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.timeDataTypes"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTimeDataTypes([NotNull] MCCommandParser.TimeDataTypesContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.timeTimePoints"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTimeTimePoints([NotNull] MCCommandParser.TimeTimePointsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.timeTimePoints"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTimeTimePoints([NotNull] MCCommandParser.TimeTimePointsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.timeOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTimeOptions([NotNull] MCCommandParser.TimeOptionsContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.timeOptions"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTimeOptions([NotNull] MCCommandParser.TimeOptionsContext context);
-	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.titleRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
@@ -5301,55 +7051,15 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitTitleRadical([NotNull] MCCommandParser.TitleRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.titleBehaviors"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.transferRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterTitleBehaviors([NotNull] MCCommandParser.TitleBehaviorsContext context);
+	void EnterTransferRadical([NotNull] MCCommandParser.TransferRadicalContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.titleBehaviors"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.transferRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitTitleBehaviors([NotNull] MCCommandParser.TitleBehaviorsContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.faedIn"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterFaedIn([NotNull] MCCommandParser.FaedInContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.faedIn"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitFaedIn([NotNull] MCCommandParser.FaedInContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.tmRadical"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTmRadical([NotNull] MCCommandParser.TmRadicalContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.tmRadical"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTmRadical([NotNull] MCCommandParser.TmRadicalContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.tmMessage"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTmMessage([NotNull] MCCommandParser.TmMessageContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.tmMessage"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTmMessage([NotNull] MCCommandParser.TmMessageContext context);
-	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.tpRadical"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void EnterTpRadical([NotNull] MCCommandParser.TpRadicalContext context);
-	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.tpRadical"/>.
-	/// </summary>
-	/// <param name="context">The parse tree.</param>
-	void ExitTpRadical([NotNull] MCCommandParser.TpRadicalContext context);
+	void ExitTransferRadical([NotNull] MCCommandParser.TransferRadicalContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.triggerRadical"/>.
 	/// </summary>
@@ -5361,25 +7071,35 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitTriggerRadical([NotNull] MCCommandParser.TriggerRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.triggerObjective"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.unpublishRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterTriggerObjective([NotNull] MCCommandParser.TriggerObjectiveContext context);
+	void EnterUnpublishRadical([NotNull] MCCommandParser.UnpublishRadicalContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.triggerObjective"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.unpublishRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitTriggerObjective([NotNull] MCCommandParser.TriggerObjectiveContext context);
+	void ExitUnpublishRadical([NotNull] MCCommandParser.UnpublishRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.triggerBehaviors"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.versionRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterTriggerBehaviors([NotNull] MCCommandParser.TriggerBehaviorsContext context);
+	void EnterVersionRadical([NotNull] MCCommandParser.VersionRadicalContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.triggerBehaviors"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.versionRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitTriggerBehaviors([NotNull] MCCommandParser.TriggerBehaviorsContext context);
+	void ExitVersionRadical([NotNull] MCCommandParser.VersionRadicalContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.waypointRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterWaypointRadical([NotNull] MCCommandParser.WaypointRadicalContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.waypointRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitWaypointRadical([NotNull] MCCommandParser.WaypointRadicalContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.weatherRadical"/>.
 	/// </summary>
@@ -5391,15 +7111,15 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitWeatherRadical([NotNull] MCCommandParser.WeatherRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.weatherMembers"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.whitelistRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterWeatherMembers([NotNull] MCCommandParser.WeatherMembersContext context);
+	void EnterWhitelistRadical([NotNull] MCCommandParser.WhitelistRadicalContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.weatherMembers"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.whitelistRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitWeatherMembers([NotNull] MCCommandParser.WeatherMembersContext context);
+	void ExitWhitelistRadical([NotNull] MCCommandParser.WhitelistRadicalContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.worldborderRadical"/>.
 	/// </summary>
@@ -5411,35 +7131,105 @@ public interface IMCCommandParserListener : IParseTreeListener {
 	/// <param name="context">The parse tree.</param>
 	void ExitWorldborderRadical([NotNull] MCCommandParser.WorldborderRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.worldborderOptions"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.executeRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterWorldborderOptions([NotNull] MCCommandParser.WorldborderOptionsContext context);
+	void EnterExecuteRadical([NotNull] MCCommandParser.ExecuteRadicalContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.worldborderOptions"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.executeRadical"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitWorldborderOptions([NotNull] MCCommandParser.WorldborderOptionsContext context);
+	void ExitExecuteRadical([NotNull] MCCommandParser.ExecuteRadicalContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.worldborderWarningTypes"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.executeOptions"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterWorldborderWarningTypes([NotNull] MCCommandParser.WorldborderWarningTypesContext context);
+	void EnterExecuteOptions([NotNull] MCCommandParser.ExecuteOptionsContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.worldborderWarningTypes"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.executeOptions"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitWorldborderWarningTypes([NotNull] MCCommandParser.WorldborderWarningTypesContext context);
+	void ExitExecuteOptions([NotNull] MCCommandParser.ExecuteOptionsContext context);
 	/// <summary>
-	/// Enter a parse tree produced by <see cref="MCCommandParser.worldborderModes"/>.
+	/// Enter a parse tree produced by <see cref="MCCommandParser.msgBody"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void EnterWorldborderModes([NotNull] MCCommandParser.WorldborderModesContext context);
+	void EnterMsgBody([NotNull] MCCommandParser.MsgBodyContext context);
 	/// <summary>
-	/// Exit a parse tree produced by <see cref="MCCommandParser.worldborderModes"/>.
+	/// Exit a parse tree produced by <see cref="MCCommandParser.msgBody"/>.
 	/// </summary>
 	/// <param name="context">The parse tree.</param>
-	void ExitWorldborderModes([NotNull] MCCommandParser.WorldborderModesContext context);
+	void ExitMsgBody([NotNull] MCCommandParser.MsgBodyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.teammsgBody"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTeammsgBody([NotNull] MCCommandParser.TeammsgBodyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.teammsgBody"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTeammsgBody([NotNull] MCCommandParser.TeammsgBodyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.teleportBody"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTeleportBody([NotNull] MCCommandParser.TeleportBodyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.teleportBody"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTeleportBody([NotNull] MCCommandParser.TeleportBodyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.experienceBody"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterExperienceBody([NotNull] MCCommandParser.ExperienceBodyContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.experienceBody"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitExperienceBody([NotNull] MCCommandParser.ExperienceBodyContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.tellRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTellRadical([NotNull] MCCommandParser.TellRadicalContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.tellRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTellRadical([NotNull] MCCommandParser.TellRadicalContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.tmRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTmRadical([NotNull] MCCommandParser.TmRadicalContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.tmRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTmRadical([NotNull] MCCommandParser.TmRadicalContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.tpRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterTpRadical([NotNull] MCCommandParser.TpRadicalContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.tpRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitTpRadical([NotNull] MCCommandParser.TpRadicalContext context);
+	/// <summary>
+	/// Enter a parse tree produced by <see cref="MCCommandParser.wRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void EnterWRadical([NotNull] MCCommandParser.WRadicalContext context);
+	/// <summary>
+	/// Exit a parse tree produced by <see cref="MCCommandParser.wRadical"/>.
+	/// </summary>
+	/// <param name="context">The parse tree.</param>
+	void ExitWRadical([NotNull] MCCommandParser.WRadicalContext context);
 	/// <summary>
 	/// Enter a parse tree produced by <see cref="MCCommandParser.xpRadical"/>.
 	/// </summary>
