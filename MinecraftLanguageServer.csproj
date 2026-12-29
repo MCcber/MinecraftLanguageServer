@@ -15,4 +15,8 @@
     <ProjectReference Include="..\MinecraftLanguageModelLibrary\MinecraftLanguageModelLibrary.csproj" />
   </ItemGroup>
 
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="robocopy &quot;D:\C#Project\MinecraftLanguageServer\bin\$(Configuration)\net8.0&quot; &quot;D:\C#Project\CommandHelper-EfficiencyV\CBHK\bin\$(Configuration)\net8.0-windows10.0.22621.0&quot; &quot;MinecraftLanguageServer.*&quot; /NJH /NJS /NDL /NC /NS /NP&#xD;&#xA;if errorlevel 8 exit 8&#xD;&#xA;exit 0" />
+  </Target>
+
 </Project>
